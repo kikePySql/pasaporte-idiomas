@@ -12,13 +12,14 @@
   const boton = (t, fn, prim) => el('button', { class: 'btn' + (prim ? ' prim' : ''), type: 'button', onclick: fn }, t);
   const centro = (...h) => el('div', { class: 'fila centro' }, ...h);
   const altavoz = (t, voz, txt) => { let ult = 0; return boton(txt || '🔊 Oír', () => { const lento = Date.now() - ult < 4000; ult = lento ? 0 : Date.now(); di(t, null, lento, voz); }); };
+  const aj = k => (typeof AJ === 'undefined' ? undefined : AJ[k]);   // ajustes de la app; en las guías HTML no existen
   const azarVoz = () => Math.floor(Math.random() * 12);
   const barraR = () => { const i = el('i'), d = el('div', { class: 'id-barra' }, i); d.pon = (a, b) => { i.style.width = Math.round(100 * a / Math.max(1, b)) + '%'; }; return d; };
 
   /* Comparar lo escrito: no importan mayúsculas, puntuación ni contracciones (I'd = I would). */
   const CONTR = [[/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bcannot\b/g, 'can not'], [/n't\b/g, ' not'], [/\bi'm\b/g, 'i am'], [/'re\b/g, ' are'],
-    [/'ll\b/g, ' will'], [/'ve\b/g, ' have'], [/\b(i|you|he|she|we|they)'d\b/g, '$1 would'], [/\b(it|that|what|where|he|she|here|there|how)'s\b/g, '$1 is']];
-  const limpia = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,;:!?¡¿"«»“”。、！？]/g, ' ').replace(/\s+/g, ' ').trim();
+    [/'ll\b/g, ' will'], [/'ve\b/g, ' have'], [/\b(i|you|he|she|we|they)'d\b/g, '$1 would'], [/\b(it|that|what|where|who|when|he|she|here|there|how)'s\b/g, '$1 is']];
+  const limpia = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,;:!?¡¿"«»“”。、！？–-]/g, ' ').replace(/\s+/g, ' ').trim();
   const normal = s => {
     let r = limpia(s);
     if (ingles) CONTR.forEach(([a, b]) => { r = r.replace(a, b); });
@@ -70,7 +71,7 @@
   BLOQUES_EXTRA.dia = b => {
     const w = el('div', { class: 'widget id-dia' }, ...cabWidget('documento', 'Repaso del día', b.titulo || 'Lo que tu memoria está por soltar',
       b.instr || 'Trata de recordar <b>antes</b> de mirar. La guía decide qué día vuelve a salir cada palabra.'));
-    const zona = el('div'), TOPE = b.tope || 20;
+    const zona = el('div'), TOPE = b.tope || aj('tope') || 20;
     let hechas = 0, jugando = false;
     const portada = () => {
       jugando = false;
@@ -320,7 +321,7 @@
   };
 
   // la traducción va tapada: primero se intenta entender y, si hace falta, se destapa
-  const quedice = (es, rotulo) => { const b = el('button', { class: 'id-tr', type: 'button', onclick: () => b.replaceWith(el('span', { class: 'id-es' }, es)) }, rotulo || '¿qué dice?'); return b; };
+  const quedice = (es, rotulo) => { if (aj('trad')) return el('span', { class: 'id-es' }, es); const b = el('button', { class: 'id-tr', type: 'button', onclick: () => b.replaceWith(el('span', { class: 'id-es' }, es)) }, rotulo || '¿qué dice?'); return b; };
 
   /* ——— dilo: hablar y ver qué se entendió ———
      Usa el reconocimiento de voz del navegador (necesita internet y permiso de micrófono). Si no se puede, queda el plan B:
@@ -341,7 +342,7 @@
   }
   BLOQUES_EXTRA.habla = b => {
     const w = el('div', { class: 'widget id-habla' }, ...cabWidget('nota', 'Dilo', b.titulo, b.instr || 'Oye el modelo, toca el micrófono y di la frase. Verás lo que se entendió, tal cual.')), zona = el('div'), bar = barraR();
-    let k = 0, teclado = !REC, rec = null, claras = 0;
+    let k = 0, teclado = !REC || !!aj('tec'), rec = null, claras = 0;
     const para = () => { if (rec) { const r = rec; rec = null; try { r.abort(); } catch (e) {} } };
     const ronda = () => {
       const it = b.items[k], res = el('div', { 'aria-live': 'polite' }), mandos = el('div');
@@ -389,6 +390,99 @@
     };
     ronda();
     w.append(bar, zona, el('p', { class: 'id-aviso' }, 'Opcional. Con el micrófono, el navegador manda tu voz a su servicio para transcribirla; aquí no se guarda. A veces adivina lo que quisiste decir, así que úsalo como pista y no como nota.'));
+    return w;
+  };
+
+  /* ——— tablero: cosas para reconocer (números, letras, días, colores…). Se toca para oír y luego se busca lo que suena ———
+     items: [{ t: lo que suena, v: lo que se ve en la ficha, es?, c?: color de muestra }], rondas? */
+  BLOQUES_EXTRA.tablero = b => {
+    const w = el('div', { class: 'widget id-tablero' }, ...cabWidget('lupa', 'Tablero', b.titulo, null)), instr = el('p', { class: 'instr' }), bar = barraR(), info = el('div', { class: 'id-info', 'aria-live': 'polite' }), pie = centro(), N = b.rondas || 8;
+    const vistos = new Set(), MIN = Math.min(b.items.length, b.min || 10);
+    let cola = null, bien = 0, fallo = false, quieto = false;
+    const bots = b.items.map(x => el('button', { class: 'id-tec' + (String(x.v).length > 5 ? ' larga' : ''), type: 'button', 'aria-label': x.t, onclick: () => toca(x) }, x.c ? el('i', { style: 'background:' + x.c }) : null, x.v, x.s ? el('small', {}, x.s) : null));
+    const ficha = x => bots[b.items.indexOf(x)], muestra = x => { info.innerHTML = ''; info.append(el('b', { class: 'id-grande' }, x.t), x.es ? el('span', { class: 'id-es' }, x.es) : ''); };
+    const ver = () => { cola = null; info.innerHTML = ''; pie.innerHTML = ''; instr.innerHTML = b.instr || 'Toca las fichas para oírlas. No hay que aprendérselas de memoria: con reconocerlas basta.'; bar.pon(vistos.size, MIN); ofrece(); };
+    const ofrece = () => { if (vistos.size >= MIN && !pie.childNodes.length) pie.append(boton('▶ Buscar lo que suena', juega, true)); };
+    const juega = () => { cola = baraja(b.items).slice(0, N); bien = 0; instr.innerHTML = 'Escucha y toca la ficha correcta.'; pie.innerHTML = ''; pie.append(boton('🔊 Otra vez', () => cola.length && di(cola[0].t, null, false, b.voz), true), boton('🐢 Lento', () => cola.length && di(cola[0].t, null, true, b.voz))); pide(); };
+    const pide = () => { quieto = false; fallo = false; info.innerHTML = '<span class="id-onda">🎧 …</span>'; bar.pon(N - cola.length, N); di(cola[0].t, null, false, b.voz); };
+    const toca = x => {
+      if (!cola) { di(x.t, null, false, b.voz); vistos.add(x); ficha(x).classList.add('visto'); muestra(x); bar.pon(Math.min(vistos.size, MIN), MIN); ofrece(); return; }
+      if (quieto || !cola.length) return;
+      if (x === cola[0]) {
+        quieto = true; ficha(x).classList.add('bien'); sonido('ok'); muestra(x); if (!fallo) bien++; cola.shift();
+        espera(() => { ficha(x).classList.remove('bien'); if (!cola) return; if (cola.length) pide(); else fin(); }, 1100);
+      } else { fallo = true; ficha(x).classList.add('mal'); sonido('mal'); info.innerHTML = `<span>Tocaste <b>${escapa(x.t)}</b>. Escucha otra vez.</span>`; const esta = cola[0]; espera(() => { ficha(x).classList.remove('mal'); if (cola && cola[0] === esta && !quieto) di(esta.t, null, false, b.voz); }, 900); }
+    };
+    const fin = () => { bar.pon(1, 1); cola = null; info.innerHTML = ''; info.append(exp(true, `A la primera: <b>${bien} de ${N}</b>.`)); pie.innerHTML = ''; pie.append(boton('↺ Otra ronda', juega), boton('Ver el tablero', ver)); completa(b, '¡Buen oído! +15 pts'); };
+    w.append(instr, bar, el('div', { class: 'id-teclas' }, bots), info, pie); ver();
+    return w;
+  };
+
+  /* ——— formulario: pasar datos de una nota a un formulario en el idioma que se estudia ———
+     nota: html con los datos; campos: [{ r: rótulo, es, v: respuesta, alt?: [] }] */
+  BLOQUES_EXTRA.formulario = b => {
+    const w = el('div', { class: 'widget id-form' }, ...cabWidget('documento', 'Formulario', b.titulo, b.instr || 'Pasa los datos de la nota al formulario.')), res = el('div', { 'aria-live': 'polite' });
+    const plano = s => String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim().replace(/^(at|on|in) /, '').replace(/[\s\-().,:#'’]/g, '').replace(/(\d|eight|nine|fifteen|thirty)([ap]m|oclock)$/, '$1').replace(/^0(\d)/, '$1');   // perdona «at 7:30 p.m.», «7.30» y «on Friday»
+    const filas = b.campos.map(c => { const i = el('input', { type: 'text', class: 'id-campo', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': c.r }); return { c, i, f: el('label', { class: 'id-fila' }, el('span', {}, el('b', {}, c.r), quedice(c.es)), i) }; });
+    const revisa = () => {
+      let mal = 0; filas.forEach(({ c, i }) => { const ok = [c.v].concat(c.alt || []).some(v => plano(v) === plano(i.value)); i.classList.toggle('bien', ok); i.classList.toggle('mal', !ok); if (!ok) mal++; });
+      sonido(mal ? 'mal' : 'ok'); res.innerHTML = '';
+      if (mal) { res.append(exp(false, `${mal === 1 ? 'Falta corregir 1 casilla' : `Faltan por corregir ${mal} casillas`}, marcadas en rojo. Mira bien qué pide cada una.`), centro(boton('Ver las respuestas', () => { filas.forEach(({ c, i }) => { i.value = c.v; i.classList.remove('mal'); i.classList.add('bien'); }); res.innerHTML = ''; res.append(exp(true, 'Léelas con calma. Luego puedes borrarlas y volver a intentarlo.')); completa(b); }))); }
+      else { res.append(exp(true, b.cierre || '¡Formulario completo y sin errores!')); completa(b, '¡Formulario listo! +15 pts'); }
+    };
+    w.append(el('div', { class: 'id-nota', html: b.nota }), el('div', { class: 'id-hoja' }, b.cabeza ? el('h4', {}, b.cabeza) : null, filas.map(x => x.f)), centro(boton('Revisar', revisa, true)), res);
+    return w;
+  };
+
+  /* ——— letreros: leer avisos de la calle. items: [{ v: texto del letrero, t: lo que suena, es, c: verde|rojo|azul|negro|amarillo }] ——— */
+  BLOQUES_EXTRA.letreros = b => {
+    const w = el('div', { class: 'widget id-letreros' }, ...cabWidget('lupa', 'Letreros', b.titulo, b.instr || 'Mira el letrero y escoge qué quiere decir.')), zona = el('div'), bar = barraR();
+    let cola = [], bien = 0, total = 0;
+    const empieza = () => { cola = baraja(b.items); total = cola.length; bien = 0; ronda(); };
+    const ronda = () => {
+      const x = cola[0], res = el('div', { 'aria-live': 'polite' }); let listo = false, limpio = true;
+      const otras = baraja(b.items.filter(y => y.es !== x.es)).slice(0, 2).map(y => y.es);
+      const ops = baraja([x.es, ...otras]).map(o => boton(o, e => {
+        if (listo) return;
+        if (o !== x.es) { limpio = false; e.currentTarget.classList.add('mal'); e.currentTarget.disabled = true; sonido('mal'); return; }
+        listo = true; e.currentTarget.classList.add('bien'); sonido('ok'); di(x.t); if (limpio) bien++;
+        cola.shift(); if (!limpio) { cola.push(x); total++; }
+        res.append(centro(altavoz(x.t), boton('Seguir →', () => { if (cola.length) ronda(); else fin(); }, true)));
+      }));
+      bar.pon(total - cola.length, total); zona.innerHTML = ''; zona.append(el('div', { class: 'id-aviso-c ' + (x.c || 'verde') }, el('b', {}, x.v)), el('div', { class: 'ops' }, ops), res);
+    };
+    const fin = () => { bar.pon(1, 1); zona.innerHTML = ''; zona.append(exp(true, `A la primera: <b>${bien} de ${b.items.length}</b>. Ya no te pierdes por un letrero.`), el('div', { class: 'id-muro' }, b.items.map(x => el('button', { class: 'id-aviso-c chico ' + (x.c || 'verde'), type: 'button', onclick: () => di(x.t) }, el('b', {}, x.v), el('small', {}, x.es)))), centro(boton('↺ Otra vez', empieza))); completa(b, '¡Letreros leídos! +15 pts'); };
+    empieza(); w.append(bar, zona);
+    return w;
+  };
+
+  /* ——— prueba: preguntas con puntaje. items: { k: 'oye', t, q?, ops } | { k: 'lee', txt, q, ops } | { k: 'escribe', es, t, alt? } | { k: 'dicta', t, es }
+     En ops la correcta va de primera; aquí se barajan. Se pasa con el 70 %. puede: ['ya puedo…'] */
+  BLOQUES_EXTRA.prueba = b => {
+    const w = el('div', { class: 'widget id-prueba' }, ...cabWidget('estrella', 'Prueba', b.titulo, b.instr || null)), zona = el('div'), bar = barraR(), N = b.items.length;
+    let k = 0, bien = 0, malas = [];
+    const sigue = (ok, res, x, respuesta) => { if (ok) bien++; else malas.push(x); sonido(ok ? 'ok' : 'mal'); res.append(exp(ok, ok ? '✔ Correcto' : `Era: <b>${escapa(respuesta)}</b>`), centro(x.k === 'oye' || x.k === 'dicta' ? altavoz(x.t, x.voz) : '', boton(k < N - 1 ? 'Seguir →' : 'Ver el resultado', () => { k++; if (k < N) ronda(); else fin(); }, true))); if (x.k !== 'lee' && !ok) res.append(el('p', { class: 'id-nada' }, x.t + (x.es ? ' · ' + x.es : ''))); };
+    const ronda = () => {
+      const x = b.items[k], res = el('div', { 'aria-live': 'polite' }); let listo = false;
+      bar.pon(k, N); zona.innerHTML = ''; zona.append(el('p', { class: 'id-cuantas' }, `${k + 1} de ${N}`));
+      if (x.k === 'oye' || x.k === 'dicta') zona.append(centro(boton('▶ Oír', () => di(x.t, null, false, x.voz), true), boton('🐢 Lento', () => di(x.t, null, true, x.voz))));
+      if (x.k === 'lee') zona.append(el('div', { class: 'id-nota', html: x.txt }));
+      zona.append(el('p', { class: 'id-pide' }, x.q || (x.k === 'oye' ? '¿Qué dijo?' : x.k === 'dicta' ? 'Escribe lo que oyes' : x.es)));
+      if (x.ops) {
+        const ok = x.ops[0], bs = baraja(x.ops).map(o => boton(o, () => { if (listo) return; listo = true; bs.forEach(q => { if (q.textContent === ok) q.classList.add('bien'); else if (q.textContent === o) q.classList.add('mal'); }); sigue(o === ok, res, x, ok); }));
+        zona.append(el('div', { class: 'ops' }, bs));
+      } else { const va = () => { if (listo || !inp.value.trim()) return; listo = true; inp.disabled = true; rev.remove(); sigue(aceptada(inp.value, x), res, x, x.t); }, inp = campo(va), rev = boton('Revisar', va, true); zona.append(inp, centro(rev)); }
+      zona.append(res);
+    };
+    const fin = () => {
+      const pasa = bien / N >= 0.7, p = Math.round(100 * bien / N); registraRecord(b.id, p, false); bar.pon(1, 1); zona.innerHTML = '';
+      zona.append(el('div', { class: 'id-nota-f' + (pasa ? ' pasa' : '') }, el('b', {}, p + ' %'), el('span', {}, `${bien} de ${N}`)), exp(pasa, pasa ? b.bien || '¡Pasaste esta parte!' : 'Todavía no llegas al 70 %. Mira la teoría de las misiones y vuelve a intentarlo: no hay límite de intentos.'));
+      if (malas.length) zona.append(el('details', { class: 'id-det' }, el('summary', {}, `Para repasar (${malas.length})`), el('ul', {}, malas.map(x => el('li', {}, x.k === 'lee' ? `${x.q} ${x.ops[0]}` : x.t + (x.es ? ' · ' + x.es : ''))))));
+      if (pasa && b.puede) zona.append(el('ul', { class: 'id-puede' }, b.puede.map(x => el('li', {}, '✓ ' + x))));
+      zona.append(centro(boton('↺ Repetir', () => { k = 0; bien = 0; malas = []; ronda(); }, !pasa)));
+      if (pasa) completa(b, '¡Prueba superada! +15 pts');
+    };
+    zona.append(centro(boton(`▶ Empezar (${N} preguntas)`, ronda, true))); w.append(bar, zona);
     return w;
   };
 

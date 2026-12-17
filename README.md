@@ -2,7 +2,7 @@
 
 App web para aprender idiomas desde cero, un rato cada día: https://kikepysql.github.io/pasaporte-idiomas/
 
-Se instala en el celular y funciona sin internet. Cada idioma es un destino y cada misión es una escala del viaje. Por cada rato terminado se gana una estampa para el pasaporte; al terminar la misión llega una postal de la ciudad con un texto corto para leer, y hay un sello dorado cuando las palabras duran una semana en la memoria. Cada misión tiene su página de teoría. Por ahora trae las tres primeras misiones de inglés; coreano y japonés vienen en camino.
+Se instala en el celular y funciona sin internet. Cada idioma es un destino y cada misión es una escala del viaje. Por cada rato terminado se gana una estampa para el pasaporte; al terminar la misión llega una postal de la ciudad con un texto corto para leer, y hay un sello dorado cuando las palabras duran una semana en la memoria. Cada misión tiene su página de teoría. Trae el inglés A0 completo: doce misiones y una prueba final (Pre-A1); coreano y japonés vienen en camino.
 
 El código y los cursos están en [`fuente/`](fuente/LEEME.md); la raíz del repo es la app construida.
 

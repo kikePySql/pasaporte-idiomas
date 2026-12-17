@@ -22,7 +22,7 @@ GUIA.modulos.push({
   postales: [   // lectura: la primera sale al terminar la misión; la segunda, al leer y responder la primera. En preg, la correcta va de primera
     { img: 'postal-puente', n: 'El puente de Brooklyn', de: 'Emma', voz: 0,
       t: [{ t: 'Hi! I’m Emma.', es: '¡Hola! Soy Emma.' }, { t: 'This is the Brooklyn Bridge.', es: 'Este es el puente de Brooklyn.' }, { t: 'It’s big, and it’s very old.', es: 'Es grande y muy viejo.' }, { t: 'I walk here with my coffee.', es: 'Camino por aquí con mi café.' }, { t: 'It’s a beautiful place!', es: '¡Es un lugar hermoso!' }],
-      glos: [['I’m', 'soy'], ['this is', 'este es'], ['my', 'mi'], ['bridge', 'puente'], ['very', 'muy'], ['here', 'aquí'], ['place', 'lugar'], ['big', 'grande'], ['old', 'viejo'], ['walk', 'caminar'], ['beautiful', 'hermoso']],
+      glos: [['hi', 'hola'], ['I’m', 'soy'], ['this is', 'este es'], ['my', 'mi'], ['bridge', 'puente'], ['very', 'muy'], ['here', 'aquí'], ['place', 'lugar'], ['big', 'grande'], ['old', 'viejo'], ['walk', 'caminar'], ['beautiful', 'hermoso']],
       preg: [{ q: '¿Cómo es el puente?', ops: ['Grande y muy viejo', 'Pequeño y nuevo', 'Grande y nuevo'] }, { q: '¿Qué lleva Emma cuando camina?', ops: ['Un café', 'Una galleta', 'Un agua'] }] },
     { img: 'postal-manhattan', n: 'Manhattan de noche', de: 'Emma', voz: 0,
       t: [{ t: 'This is Manhattan at night.', es: 'Esto es Manhattan de noche.' }, { t: 'Look at the lights!', es: '¡Mira las luces!' }, { t: 'The tall building is the Empire State Building.', es: 'El edificio alto es el Empire State.' }, { t: 'It has 102 floors.', es: 'Tiene 102 pisos.' }, { t: 'I’d like a cookie and this view, please!', es: '¡Quisiera una galleta y esta vista, por favor!' }],

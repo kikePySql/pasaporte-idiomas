@@ -48,13 +48,22 @@ HTML = """<!doctype html>
 <script src="fsrs.js"></script><script src="cursos.js"></script><script src="app.js"></script></body></html>
 """
 SW = """// Guarda la app completa en el celular: funciona sin internet. VERSION cambia sola con el contenido (construir.py).
+// ARCHIVOS lleva la huella de cada archivo: al actualizar solo se baja lo que cambió; lo demás se copia de la versión anterior.
 const VERSION = 'idiomas-@@V@@', ARCHIVOS = @@L@@;
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
+const llave = a => new URL(a + '?h=' + ARCHIVOS[a], self.registration.scope).href;
+async function instala() {
+  const c = await caches.open(VERSION), cola = Object.keys(ARCHIVOS);
+  const uno = async () => { while (cola.length) { const a = cola.shift(), k = llave(a); if (await c.match(k)) continue; const vieja = await caches.match(k); if (vieja) { await c.put(k, vieja); continue; }
+    const r = await fetch(new Request(a, { cache: 'reload' })); if (!r.ok) throw new Error(a + ' ' + r.status); await c.put(k, r); } };
+  await Promise.all([uno(), uno(), uno(), uno(), uno()]);
+}
+self.addEventListener('install', e => e.waitUntil(instala().then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('idiomas-') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(caches.open(VERSION).then(async c => {
-    const r = await c.match(e.request, { ignoreSearch: true, ignoreVary: true }) || (e.request.mode === 'navigate' && await c.match('index.html'));
+    const que = new URL(e.request.url).pathname.slice(new URL(self.registration.scope).pathname.length) || './';
+    const r = (ARCHIVOS[que] && await c.match(llave(que), { ignoreVary: true })) || (e.request.mode === 'navigate' && await c.match(llave('index.html')));
     if (!r) return fetch(e.request);
     const rango = /bytes=(\\d+)-(\\d*)/.exec(e.request.headers.get('range') || '');   // Safari pide el audio por pedazos
     if (!rango) return r;
@@ -86,11 +95,17 @@ def curso(cur, app, cod, archivo):
         b = os.path.basename(p)
         shutil.copyfile(p, os.path.join(app, 'img', cod, b))
         imgs[os.path.splitext(b)[0]] = f'img/{cod}/{b}'
-    for a in indice.values():
-        for n in a.values():
-            shutil.copyfile(os.path.join(cur, 'audio', n), os.path.join(app, 'audio', cod, n))
+    paq, cajas = {}, {}   # los audios se juntan por misión: instalar mil archivos sueltos en un celular falla fácil
+    for x in d['textos']:
+        for n in indice.get(x['k'], {}).values():
+            if n not in paq:
+                b, c = open(os.path.join(cur, 'audio', n), 'rb').read(), cajas.setdefault(x['m'], bytearray())
+                paq[n] = [x['m'], len(c), len(b)]
+                c += b
+    for m, c in cajas.items():
+        open(os.path.join(app, 'audio', cod, m + '.bin'), 'wb').write(c)
     js = ''.join(leer(p) + '\n' for p in sorted(glob.glob(os.path.join(cont, '*.js'))))
-    escribir(f'{js}window.GUIA_IMG={json.dumps(imgs)};\nwindow.GUIA_AUDIO={json.dumps(indice, ensure_ascii=False)};\n', app, archivo)
+    escribir(f'{js}window.GUIA_IMG={json.dumps(imgs)};\nwindow.GUIA_AUDIO={json.dumps(indice, ensure_ascii=False)};\nwindow.GUIA_PAQ={json.dumps(paq)};\n', app, archivo)
     return d['resumen']
 
 
@@ -136,8 +151,12 @@ def main():
         if not os.path.exists(os.path.join(app, 'iconos', f'icono-{n}.png')):
             print(f'  !  falta iconos/icono-{n}.png (se saca del SVG con una captura)')
     lista = sorted(os.path.relpath(os.path.join(b, f), app).replace(os.sep, '/') for b, s, fs in os.walk(app) if not ({'.git', 'fuente'} & set(os.path.relpath(b, app).split(os.sep))) for f in fs if f not in ('sw.js', 'README.md') and not f.startswith('.'))   # un archivo que Pages no sirva dañaría la instalación
-    huella = hashlib.sha1(b''.join(open(os.path.join(app, f), 'rb').read() for f in lista)).hexdigest()[:10]
-    escribir(SW.replace('@@V@@', huella).replace('@@L@@', json.dumps(['./'] + lista)), app, 'sw.js')
+    marcas = {f: hashlib.sha1(open(os.path.join(app, f), 'rb').read()).hexdigest()[:8] for f in lista}
+    huella = hashlib.sha1(json.dumps(marcas).encode()).hexdigest()[:10]
+    escribir(SW.replace('@@V@@', huella).replace('@@L@@', json.dumps({'./': marcas['index.html'], **marcas})), app, 'sw.js')
+    c = subprocess.run([NODE, '--check', os.path.join(app, 'sw.js')], capture_output=True, text=True, encoding='utf-8')   # si este falla, los celulares se quedan en la versión vieja sin avisar
+    if c.returncode:
+        sys.exit('sw.js tiene un error:\n' + c.stderr[:800])
     print(f"OK {app} · versión {huella} · {len(lista)} archivos, {sum(os.path.getsize(os.path.join(app, f)) for f in lista)/1024:.0f} KB · {', '.join(resumen)}")
 
 

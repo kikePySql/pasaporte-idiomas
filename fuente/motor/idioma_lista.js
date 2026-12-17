@@ -9,25 +9,28 @@ const G = global.GUIA, avisos = [], textos = new Map(), LEX = {};
 const clave = t => String(t).replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 const sinPuntos = t => clave(t).replace(/[.,;:!?¡¿。、！？]/g, '').trim();
 const plano = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const suena = (t, voces) => { if (!t) return; const k = clave(t), a = textos.get(k); if (!a) textos.set(k, { t, voces: voces === 'todas' ? 'todas' : [voces || 0] }); else if (voces === 'todas') a.voces = 'todas'; else if (a.voces !== 'todas' && !a.voces.includes(voces || 0)) a.voces.push(voces || 0); };
+let actual = '';   // misión donde aparece por primera vez: la app junta los audios por misión
+const suena = (t, voces) => { if (!t) return; const k = clave(t), a = textos.get(k); if (!a) textos.set(k, { t, m: actual, voces: voces === 'todas' ? 'todas' : [voces || 0] }); else if (voces === 'todas') a.voces = 'todas'; else if (a.voces !== 'todas' && !a.voces.includes(voces || 0)) a.voces.push(voces || 0); };
 const lenguaLetras = /^(ja|zh|ko|th)/i.test((G.voz || {}).lang || 'en');
 const trozos = t => (lenguaLetras ? [] : plano(t).toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}' -]/gu, ' ').split(/\s+/).filter(Boolean));
 const MAX = G.maxNuevas || 8, resumen = [], pares = [];
 
 G.modulos.forEach(m => (m.palabras || []).forEach(p => {
+  actual = m.id;
   if (LEX[p.id]) avisos.push(`${m.id}: la palabra «${p.id}» está repetida`);
   if (!p.t || !p.es) avisos.push(`${m.id}: a «${p.id}» le falta t o es`);
   LEX[p.id] = p; suena(p.t, 'todas');
 }));
 const sabidas = new Set((G.conocidas || []).flatMap(trozos));
 G.modulos.forEach(m => {
+  actual = m.id;
   if (m.mision) {
     const n = (m.palabras || []).length;
     resumen.push(`${m.id}: ${n} nuevas`);
     if (n > MAX) avisos.push(`${m.id}: ${n} palabras o frases nuevas (máximo ${MAX} por misión)`);
     if (!m.bloques.some(b => b && b.tipo === 'dia') && !G.modulos.some(x => x.bloques.some(b => b && b.tipo === 'dia'))) avisos.push(`${m.id}: ningún módulo trae el repaso del día (bloque dia)`);
     const tipos = new Set(m.bloques.filter(b => b && b.tipo).map(b => b.tipo));
-    ['escena', 'radar', 'arma', 'dictado', 'mision'].forEach(t => { if (!tipos.has(t)) avisos.push(`${m.id}: la misión no trae «${t}»`); });
+    if (!tipos.has('prueba')) ['escena', 'radar', 'arma', 'dictado', 'mision'].forEach(t => { if (!tipos.has(t)) avisos.push(`${m.id}: la misión no trae «${t}»`); });
   }
   (m.palabras || []).forEach(p => trozos(p.t).forEach(x => sabidas.add(x)));
   (m.conocidas || []).flatMap(trozos).forEach(x => sabidas.add(x));
@@ -36,10 +39,12 @@ G.modulos.forEach(m => {
   const sueltas = [];
   m.bloques.forEach(b => {
     if (typeof b === 'string') { sueltas.push(b); return; }
-    const imagen = () => { if (b.img && !fs.existsSync(path.join(dir, '..', 'imagenes', b.img + '.jpg')) && !fs.existsSync(path.join(dir, '..', 'imagenes', b.img + '.png'))) avisos.push(`${m.id} (${b.tipo}): no está la imagen imagenes/${b.img}.jpg`); };
+    const imagen = () => { if (b.img && !['jpg', 'png', 'webp'].some(e => fs.existsSync(path.join(dir, '..', 'imagenes', b.img + '.' + e)))) avisos.push(`${m.id} (${b.tipo}): no está la imagen imagenes/${b.img}.jpg`); };
     if (b.tipo === 'escena') { imagen(); b.puntos.forEach(x => existe(x.p, 'escena')); (b.pedidos || []).forEach(x => { existe(x.p, 'escena'); if (!b.puntos.some(q => q.p === x.p)) avisos.push(`${m.id} (escena): «${x.t}» pide un objeto que no está en la escena`); suena(x.t, 'todas'); usa(x.t, 'escena'); }); }
     else if (b.tipo === 'frases') b.items.forEach(i => existe(i, 'frases'));
     else if (b.tipo === 'radar') { b.pares.forEach(par => { pares.push(par.map(x => clave(x.t))); if (par.length !== 2) avisos.push(`${m.id} (radar): cada par lleva dos palabras`); par.forEach(x => suena(x.t, 'todas')); }); sueltas.push(b.ayuda || ''); }
+    else if (b.tipo === 'tablero' || b.tipo === 'letreros') b.items.forEach(x => { suena(x.t, b.voz || 0); trozos(x.t).forEach(y => sabidas.add(y)); });
+    else if (b.tipo === 'prueba') b.items.forEach(x => { if (x.k !== 'lee') { suena(x.t, x.voz || 0); usa(x.t, 'prueba'); } if (x.ops && new Set(x.ops).size !== x.ops.length) avisos.push(`${m.id} (prueba): opciones repetidas en «${x.q || x.t}»`); });
     else if (b.tipo === 'arma') b.items.forEach(it => { suena(it.t, 0); usa(it.t, 'arma'); if (it.fichas && sinPuntos(it.fichas.join(it.sep != null ? it.sep : ' ')) !== sinPuntos(it.t)) avisos.push(`${m.id} (arma): las fichas no forman «${it.t}»`); });
     else if (b.tipo === 'dictado' || b.tipo === 'habla') b.items.forEach(it => { suena(it.t, 0); usa(it.t, b.tipo); });
     else if (b.tipo === 'mision') {
@@ -61,4 +66,4 @@ G.modulos.forEach(m => {
   // los <span class="say"> de cualquier texto
   sueltas.forEach(h => { for (const x of h.matchAll(/<span class="say"([^>]*)>([\s\S]*?)<\/span>/g)) { const d = /data-say="([^"]*)"/.exec(x[1]), l = /lang="/.test(x[1]); if (!l) suena(d ? d[1] : plano(x[2]), 0); } });
 });
-console.log(JSON.stringify({ textos: [...textos.entries()].map(([k, v]) => ({ k, t: v.t, voces: v.voces })), avisos, resumen, pares }));
+console.log(JSON.stringify({ textos: [...textos.entries()].map(([k, v]) => ({ k, t: v.t, voces: v.voces, m: v.m })), avisos, resumen, pares }));

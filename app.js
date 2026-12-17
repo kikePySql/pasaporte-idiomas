@@ -38,10 +38,19 @@
     return `<svg viewBox="0 0 340 150" class="vuelo" role="img" aria-label="Vas en el ${Math.round(u * 100)} % del viaje a ${destino}"><g fill="var(--suave)">${est.map(([a, b, r], i) => `<circle cx="${a}" cy="${b}" r="${r > 1 ? 1.4 : 0.9}" class="tt" style="animation-delay:-${((i * 0.7) % 5).toFixed(1)}s"/>`).join('')}</g>
       <g class="nube n1"><path d="M60 52h44a9 9 0 0 0-3-17 14 14 0 0 0-26-4 11 11 0 0 0-15 21z"/></g><g class="nube n2"><path d="M210 96h34a7 7 0 0 0-2-13 11 11 0 0 0-20-3 9 9 0 0 0-12 16z"/></g>
       <path d="M-5 150C70 130 250 130 345 150" fill="none" stroke="var(--borde2)"/><path d="M${tira(u, 1)}" class="falta"/>${u ? `<path d="M${tira(0, u)}" class="hecho"/>` : ''}
-      ${Array.from({ length: 11 }, (_, i) => q((i + 1) / 12)).map(([a, b], i) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.200" fill="${(i + 1) / 12 <= u ? 'var(--oro)' : 'var(--borde2)'}"/>`).join('')}
+      ${Array.from({ length: total / 3 - 1 }, (_, i) => q((i + 1) * 3 / total)).map(([a, b], i) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.200" fill="${(i + 1) * 3 / total <= u + 1e-9 ? 'var(--oro)' : 'var(--borde2)'}"/>`).join('')}
       <circle cx="${A[0]}" cy="${A[1]}" r="4.500" fill="var(--oro)"/><circle cx="${B[0]}" cy="${B[1]}" r="4.5" class="late"/><circle cx="${B[0]}" cy="${B[1]}" r="4.500" fill="var(--fondo)" stroke="var(--oro)" stroke-width="2"/><text x="16" y="131">Casa</text><text x="324" y="70" text-anchor="end">${destino}</text>
       <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(1)})"><g class="flota"><path d="M-2 14L-1 44M2 14L1 44" class="estela"/><path transform="scale(1.35) translate(-11.5 -12)" d="${AVION}" fill="#fff"/><circle cx="-12.5" cy="4.5" r="1.8" fill="var(--rojo)" class="luz"/><circle cx="12.5" cy="4.5" r="1.8" fill="var(--verde)" class="luz l2"/></g></g></svg>`;
   }
+
+  /* ——— ajustes: valen para toda la app y se guardan aparte del avance ——— */
+  const AJ = { son: true, vib: true, vol: 1, vel: 1, voz: 0, letra: 1, ancho: 'normal', cielo: 'noche', mov: 'todas', trad: false, tec: false, tope: 20 };
+  try { Object.assign(AJ, JSON.parse(localStorage.getItem('app-idiomas-ajustes') || '{}')); } catch (e) {}
+  function aplica(soloVer) {
+    const d = document.documentElement; d.dataset.cielo = AJ.cielo; d.dataset.mov = AJ.mov; d.dataset.ancho = AJ.ancho; d.style.setProperty('--letra', AJ.letra);
+    if (!soloVer) try { localStorage.setItem('app-idiomas-ajustes', JSON.stringify(AJ)); } catch (e) {}
+  }
+  aplica(true);
 
   /* ——— un curso abierto ——— */
   function arranca(C, G, BASE) {
@@ -49,8 +58,9 @@
   const baraja = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
   /* ——— avance (vive en este navegador) ——— */
-  let E = { q: {}, w: {}, rec: {}, xp: 0, ratos: {}, aj: { son: true }, dias: {} };
+  let E = { q: {}, w: {}, rec: {}, xp: 0, ratos: {}, aj: {}, dias: {} };
   try { const g = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (g) E = Object.assign(E, g); } catch (e) {}
+  if (E.aj && E.aj.son === false) { AJ.son = false; delete E.aj.son; aplica(); }   // el ajuste de antes
   const guardaSolo = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
   const guarda = guardaSolo;
   const actividad = () => { E.dias[new Date().toLocaleDateString('en-CA')] = 1; };
@@ -78,7 +88,9 @@
     return Math.max(0, DESPIERTA - (Date.now() - despierto));
   }
   document.addEventListener('pointerdown', despierta, { passive: true });
-  const MEM = {}, baja = f => MEM[f] || (MEM[f] = fetch(`audio/${C.codigo}/${f}`).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => URL.createObjectURL(b)).catch(() => { delete MEM[f]; return null; }));
+  const MEM = {}, PAQ = window.GUIA_PAQ || {}, CAJAS = {};   // los audios vienen juntos por misión: un archivo por misión y no mil sueltos
+  const caja = p => CAJAS[p] || (CAJAS[p] = fetch(`audio/${C.codigo}/${p}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(() => { delete CAJAS[p]; return null; }));
+  const baja = f => MEM[f] || (MEM[f] = caja(PAQ[f][0]).then(b => { if (!b) { delete MEM[f]; return null; } return URL.createObjectURL(new Blob([b.slice(PAQ[f][1], PAQ[f][1] + PAQ[f][2])], { type: 'audio/mpeg' })); }));
   async function prepara(m) {   // baja de una vez todo lo que suena en la misión
     const f = new Set(), ve = x => {
       if (typeof x === 'string') { Object.values(BANCO[claveAudio(x)] || {}).forEach(v => f.add(v)); for (const s of x.matchAll(/class="say[^>]*>([^<]+)</g)) ve(s[1]); }
@@ -86,9 +98,9 @@
     };
     ve(m); for (const x of f) await baja(x);
   }
-  const vibra = ms => { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
+  const vibra = ms => { if (AJ.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
   function sonido(tipo) {
-    if (!E.aj.son) return;
+    if (!AJ.son) return;
     try {
       despierta();
       ({ ok: [660, 880], mal: [240, 200], golpe: [300], hoja: [190] }[tipo] || [523, 659, 784]).forEach((f, i) => {
@@ -106,12 +118,13 @@
     calla();
     const tomas = (!lang || lang === VOZ.lang) && BANCO[claveAudio(texto)];
     if (tomas) {
-      const n = Object.keys(tomas), v = tomas[voz || 0] || tomas[n[(voz || 0) % n.length]];
+      const n = Object.keys(tomas), q = voz == null ? AJ.voz : voz, v = tomas[q] || tomas[n[q % n.length]];
       const mio = turno, falta = despierta();
       if (!pista) { pista = new Audio(); pista.addEventListener('ended', () => { const f = trasAudio; trasAudio = null; if (f) f(); }); }
       Promise.all([baja(v), new Promise(k => setTimeout(k, falta))]).then(([u]) => {
         if (mio !== turno) return;   // ya se pidió otro
-        pista.dataset.f = v; pista.src = u || `audio/${C.codigo}/${v}`; pista.defaultPlaybackRate = pista.playbackRate = lento ? 0.68 : 1;
+        if (!u) { aviso('No se pudo bajar el audio. Revisa tu internet.'); return; }
+        pista.dataset.f = v; pista.src = u; pista.defaultPlaybackRate = pista.playbackRate = (lento ? 0.68 : 1) * AJ.vel; pista.volume = AJ.vol;
         const p = pista.play(); if (p && p.catch) p.catch(() => {});
       });
       return true;
@@ -149,13 +162,14 @@
   const boton = (t, fn, prim) => el('button', { class: 'btn' + (prim ? ' prim' : ''), type: 'button', onclick: fn }, t);
   const centro = (...h) => el('div', { class: 'fila centro' }, ...h);
   const altavoz = (t, voz, txt) => { let ult = 0; return boton(txt || '🔊 Oír', () => { const lento = Date.now() - ult < 4000; ult = lento ? 0 : Date.now(); di(t, null, lento, voz); }); };
+  const aj = k => (typeof AJ === 'undefined' ? undefined : AJ[k]);   // ajustes de la app; en las guías HTML no existen
   const azarVoz = () => Math.floor(Math.random() * 12);
   const barraR = () => { const i = el('i'), d = el('div', { class: 'id-barra' }, i); d.pon = (a, b) => { i.style.width = Math.round(100 * a / Math.max(1, b)) + '%'; }; return d; };
 
   /* Comparar lo escrito: no importan mayúsculas, puntuación ni contracciones (I'd = I would). */
   const CONTR = [[/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bcannot\b/g, 'can not'], [/n't\b/g, ' not'], [/\bi'm\b/g, 'i am'], [/'re\b/g, ' are'],
-    [/'ll\b/g, ' will'], [/'ve\b/g, ' have'], [/\b(i|you|he|she|we|they)'d\b/g, '$1 would'], [/\b(it|that|what|where|he|she|here|there|how)'s\b/g, '$1 is']];
-  const limpia = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,;:!?¡¿"«»“”。、！？]/g, ' ').replace(/\s+/g, ' ').trim();
+    [/'ll\b/g, ' will'], [/'ve\b/g, ' have'], [/\b(i|you|he|she|we|they)'d\b/g, '$1 would'], [/\b(it|that|what|where|who|when|he|she|here|there|how)'s\b/g, '$1 is']];
+  const limpia = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,;:!?¡¿"«»“”。、！？–-]/g, ' ').replace(/\s+/g, ' ').trim();
   const normal = s => {
     let r = limpia(s);
     if (ingles) CONTR.forEach(([a, b]) => { r = r.replace(a, b); });
@@ -207,7 +221,7 @@
   BLOQUES_EXTRA.dia = b => {
     const w = el('div', { class: 'widget id-dia' }, ...cabWidget('documento', 'Repaso del día', b.titulo || 'Lo que tu memoria está por soltar',
       b.instr || 'Trata de recordar <b>antes</b> de mirar. La guía decide qué día vuelve a salir cada palabra.'));
-    const zona = el('div'), TOPE = b.tope || 20;
+    const zona = el('div'), TOPE = b.tope || aj('tope') || 20;
     let hechas = 0, jugando = false;
     const portada = () => {
       jugando = false;
@@ -457,7 +471,7 @@
   };
 
   // la traducción va tapada: primero se intenta entender y, si hace falta, se destapa
-  const quedice = (es, rotulo) => { const b = el('button', { class: 'id-tr', type: 'button', onclick: () => b.replaceWith(el('span', { class: 'id-es' }, es)) }, rotulo || '¿qué dice?'); return b; };
+  const quedice = (es, rotulo) => { if (aj('trad')) return el('span', { class: 'id-es' }, es); const b = el('button', { class: 'id-tr', type: 'button', onclick: () => b.replaceWith(el('span', { class: 'id-es' }, es)) }, rotulo || '¿qué dice?'); return b; };
 
   /* ——— dilo: hablar y ver qué se entendió ———
      Usa el reconocimiento de voz del navegador (necesita internet y permiso de micrófono). Si no se puede, queda el plan B:
@@ -478,7 +492,7 @@
   }
   BLOQUES_EXTRA.habla = b => {
     const w = el('div', { class: 'widget id-habla' }, ...cabWidget('nota', 'Dilo', b.titulo, b.instr || 'Oye el modelo, toca el micrófono y di la frase. Verás lo que se entendió, tal cual.')), zona = el('div'), bar = barraR();
-    let k = 0, teclado = !REC, rec = null, claras = 0;
+    let k = 0, teclado = !REC || !!aj('tec'), rec = null, claras = 0;
     const para = () => { if (rec) { const r = rec; rec = null; try { r.abort(); } catch (e) {} } };
     const ronda = () => {
       const it = b.items[k], res = el('div', { 'aria-live': 'polite' }), mandos = el('div');
@@ -526,6 +540,99 @@
     };
     ronda();
     w.append(bar, zona, el('p', { class: 'id-aviso' }, 'Opcional. Con el micrófono, el navegador manda tu voz a su servicio para transcribirla; aquí no se guarda. A veces adivina lo que quisiste decir, así que úsalo como pista y no como nota.'));
+    return w;
+  };
+
+  /* ——— tablero: cosas para reconocer (números, letras, días, colores…). Se toca para oír y luego se busca lo que suena ———
+     items: [{ t: lo que suena, v: lo que se ve en la ficha, es?, c?: color de muestra }], rondas? */
+  BLOQUES_EXTRA.tablero = b => {
+    const w = el('div', { class: 'widget id-tablero' }, ...cabWidget('lupa', 'Tablero', b.titulo, null)), instr = el('p', { class: 'instr' }), bar = barraR(), info = el('div', { class: 'id-info', 'aria-live': 'polite' }), pie = centro(), N = b.rondas || 8;
+    const vistos = new Set(), MIN = Math.min(b.items.length, b.min || 10);
+    let cola = null, bien = 0, fallo = false, quieto = false;
+    const bots = b.items.map(x => el('button', { class: 'id-tec' + (String(x.v).length > 5 ? ' larga' : ''), type: 'button', 'aria-label': x.t, onclick: () => toca(x) }, x.c ? el('i', { style: 'background:' + x.c }) : null, x.v, x.s ? el('small', {}, x.s) : null));
+    const ficha = x => bots[b.items.indexOf(x)], muestra = x => { info.innerHTML = ''; info.append(el('b', { class: 'id-grande' }, x.t), x.es ? el('span', { class: 'id-es' }, x.es) : ''); };
+    const ver = () => { cola = null; info.innerHTML = ''; pie.innerHTML = ''; instr.innerHTML = b.instr || 'Toca las fichas para oírlas. No hay que aprendérselas de memoria: con reconocerlas basta.'; bar.pon(vistos.size, MIN); ofrece(); };
+    const ofrece = () => { if (vistos.size >= MIN && !pie.childNodes.length) pie.append(boton('▶ Buscar lo que suena', juega, true)); };
+    const juega = () => { cola = baraja(b.items).slice(0, N); bien = 0; instr.innerHTML = 'Escucha y toca la ficha correcta.'; pie.innerHTML = ''; pie.append(boton('🔊 Otra vez', () => cola.length && di(cola[0].t, null, false, b.voz), true), boton('🐢 Lento', () => cola.length && di(cola[0].t, null, true, b.voz))); pide(); };
+    const pide = () => { quieto = false; fallo = false; info.innerHTML = '<span class="id-onda">🎧 …</span>'; bar.pon(N - cola.length, N); di(cola[0].t, null, false, b.voz); };
+    const toca = x => {
+      if (!cola) { di(x.t, null, false, b.voz); vistos.add(x); ficha(x).classList.add('visto'); muestra(x); bar.pon(Math.min(vistos.size, MIN), MIN); ofrece(); return; }
+      if (quieto || !cola.length) return;
+      if (x === cola[0]) {
+        quieto = true; ficha(x).classList.add('bien'); sonido('ok'); muestra(x); if (!fallo) bien++; cola.shift();
+        espera(() => { ficha(x).classList.remove('bien'); if (!cola) return; if (cola.length) pide(); else fin(); }, 1100);
+      } else { fallo = true; ficha(x).classList.add('mal'); sonido('mal'); info.innerHTML = `<span>Tocaste <b>${escapa(x.t)}</b>. Escucha otra vez.</span>`; const esta = cola[0]; espera(() => { ficha(x).classList.remove('mal'); if (cola && cola[0] === esta && !quieto) di(esta.t, null, false, b.voz); }, 900); }
+    };
+    const fin = () => { bar.pon(1, 1); cola = null; info.innerHTML = ''; info.append(exp(true, `A la primera: <b>${bien} de ${N}</b>.`)); pie.innerHTML = ''; pie.append(boton('↺ Otra ronda', juega), boton('Ver el tablero', ver)); completa(b, '¡Buen oído! +15 pts'); };
+    w.append(instr, bar, el('div', { class: 'id-teclas' }, bots), info, pie); ver();
+    return w;
+  };
+
+  /* ——— formulario: pasar datos de una nota a un formulario en el idioma que se estudia ———
+     nota: html con los datos; campos: [{ r: rótulo, es, v: respuesta, alt?: [] }] */
+  BLOQUES_EXTRA.formulario = b => {
+    const w = el('div', { class: 'widget id-form' }, ...cabWidget('documento', 'Formulario', b.titulo, b.instr || 'Pasa los datos de la nota al formulario.')), res = el('div', { 'aria-live': 'polite' });
+    const plano = s => String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim().replace(/^(at|on|in) /, '').replace(/[\s\-().,:#'’]/g, '').replace(/(\d|eight|nine|fifteen|thirty)([ap]m|oclock)$/, '$1').replace(/^0(\d)/, '$1');   // perdona «at 7:30 p.m.», «7.30» y «on Friday»
+    const filas = b.campos.map(c => { const i = el('input', { type: 'text', class: 'id-campo', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': c.r }); return { c, i, f: el('label', { class: 'id-fila' }, el('span', {}, el('b', {}, c.r), quedice(c.es)), i) }; });
+    const revisa = () => {
+      let mal = 0; filas.forEach(({ c, i }) => { const ok = [c.v].concat(c.alt || []).some(v => plano(v) === plano(i.value)); i.classList.toggle('bien', ok); i.classList.toggle('mal', !ok); if (!ok) mal++; });
+      sonido(mal ? 'mal' : 'ok'); res.innerHTML = '';
+      if (mal) { res.append(exp(false, `${mal === 1 ? 'Falta corregir 1 casilla' : `Faltan por corregir ${mal} casillas`}, marcadas en rojo. Mira bien qué pide cada una.`), centro(boton('Ver las respuestas', () => { filas.forEach(({ c, i }) => { i.value = c.v; i.classList.remove('mal'); i.classList.add('bien'); }); res.innerHTML = ''; res.append(exp(true, 'Léelas con calma. Luego puedes borrarlas y volver a intentarlo.')); completa(b); }))); }
+      else { res.append(exp(true, b.cierre || '¡Formulario completo y sin errores!')); completa(b, '¡Formulario listo! +15 pts'); }
+    };
+    w.append(el('div', { class: 'id-nota', html: b.nota }), el('div', { class: 'id-hoja' }, b.cabeza ? el('h4', {}, b.cabeza) : null, filas.map(x => x.f)), centro(boton('Revisar', revisa, true)), res);
+    return w;
+  };
+
+  /* ——— letreros: leer avisos de la calle. items: [{ v: texto del letrero, t: lo que suena, es, c: verde|rojo|azul|negro|amarillo }] ——— */
+  BLOQUES_EXTRA.letreros = b => {
+    const w = el('div', { class: 'widget id-letreros' }, ...cabWidget('lupa', 'Letreros', b.titulo, b.instr || 'Mira el letrero y escoge qué quiere decir.')), zona = el('div'), bar = barraR();
+    let cola = [], bien = 0, total = 0;
+    const empieza = () => { cola = baraja(b.items); total = cola.length; bien = 0; ronda(); };
+    const ronda = () => {
+      const x = cola[0], res = el('div', { 'aria-live': 'polite' }); let listo = false, limpio = true;
+      const otras = baraja(b.items.filter(y => y.es !== x.es)).slice(0, 2).map(y => y.es);
+      const ops = baraja([x.es, ...otras]).map(o => boton(o, e => {
+        if (listo) return;
+        if (o !== x.es) { limpio = false; e.currentTarget.classList.add('mal'); e.currentTarget.disabled = true; sonido('mal'); return; }
+        listo = true; e.currentTarget.classList.add('bien'); sonido('ok'); di(x.t); if (limpio) bien++;
+        cola.shift(); if (!limpio) { cola.push(x); total++; }
+        res.append(centro(altavoz(x.t), boton('Seguir →', () => { if (cola.length) ronda(); else fin(); }, true)));
+      }));
+      bar.pon(total - cola.length, total); zona.innerHTML = ''; zona.append(el('div', { class: 'id-aviso-c ' + (x.c || 'verde') }, el('b', {}, x.v)), el('div', { class: 'ops' }, ops), res);
+    };
+    const fin = () => { bar.pon(1, 1); zona.innerHTML = ''; zona.append(exp(true, `A la primera: <b>${bien} de ${b.items.length}</b>. Ya no te pierdes por un letrero.`), el('div', { class: 'id-muro' }, b.items.map(x => el('button', { class: 'id-aviso-c chico ' + (x.c || 'verde'), type: 'button', onclick: () => di(x.t) }, el('b', {}, x.v), el('small', {}, x.es)))), centro(boton('↺ Otra vez', empieza))); completa(b, '¡Letreros leídos! +15 pts'); };
+    empieza(); w.append(bar, zona);
+    return w;
+  };
+
+  /* ——— prueba: preguntas con puntaje. items: { k: 'oye', t, q?, ops } | { k: 'lee', txt, q, ops } | { k: 'escribe', es, t, alt? } | { k: 'dicta', t, es }
+     En ops la correcta va de primera; aquí se barajan. Se pasa con el 70 %. puede: ['ya puedo…'] */
+  BLOQUES_EXTRA.prueba = b => {
+    const w = el('div', { class: 'widget id-prueba' }, ...cabWidget('estrella', 'Prueba', b.titulo, b.instr || null)), zona = el('div'), bar = barraR(), N = b.items.length;
+    let k = 0, bien = 0, malas = [];
+    const sigue = (ok, res, x, respuesta) => { if (ok) bien++; else malas.push(x); sonido(ok ? 'ok' : 'mal'); res.append(exp(ok, ok ? '✔ Correcto' : `Era: <b>${escapa(respuesta)}</b>`), centro(x.k === 'oye' || x.k === 'dicta' ? altavoz(x.t, x.voz) : '', boton(k < N - 1 ? 'Seguir →' : 'Ver el resultado', () => { k++; if (k < N) ronda(); else fin(); }, true))); if (x.k !== 'lee' && !ok) res.append(el('p', { class: 'id-nada' }, x.t + (x.es ? ' · ' + x.es : ''))); };
+    const ronda = () => {
+      const x = b.items[k], res = el('div', { 'aria-live': 'polite' }); let listo = false;
+      bar.pon(k, N); zona.innerHTML = ''; zona.append(el('p', { class: 'id-cuantas' }, `${k + 1} de ${N}`));
+      if (x.k === 'oye' || x.k === 'dicta') zona.append(centro(boton('▶ Oír', () => di(x.t, null, false, x.voz), true), boton('🐢 Lento', () => di(x.t, null, true, x.voz))));
+      if (x.k === 'lee') zona.append(el('div', { class: 'id-nota', html: x.txt }));
+      zona.append(el('p', { class: 'id-pide' }, x.q || (x.k === 'oye' ? '¿Qué dijo?' : x.k === 'dicta' ? 'Escribe lo que oyes' : x.es)));
+      if (x.ops) {
+        const ok = x.ops[0], bs = baraja(x.ops).map(o => boton(o, () => { if (listo) return; listo = true; bs.forEach(q => { if (q.textContent === ok) q.classList.add('bien'); else if (q.textContent === o) q.classList.add('mal'); }); sigue(o === ok, res, x, ok); }));
+        zona.append(el('div', { class: 'ops' }, bs));
+      } else { const va = () => { if (listo || !inp.value.trim()) return; listo = true; inp.disabled = true; rev.remove(); sigue(aceptada(inp.value, x), res, x, x.t); }, inp = campo(va), rev = boton('Revisar', va, true); zona.append(inp, centro(rev)); }
+      zona.append(res);
+    };
+    const fin = () => {
+      const pasa = bien / N >= 0.7, p = Math.round(100 * bien / N); registraRecord(b.id, p, false); bar.pon(1, 1); zona.innerHTML = '';
+      zona.append(el('div', { class: 'id-nota-f' + (pasa ? ' pasa' : '') }, el('b', {}, p + ' %'), el('span', {}, `${bien} de ${N}`)), exp(pasa, pasa ? b.bien || '¡Pasaste esta parte!' : 'Todavía no llegas al 70 %. Mira la teoría de las misiones y vuelve a intentarlo: no hay límite de intentos.'));
+      if (malas.length) zona.append(el('details', { class: 'id-det' }, el('summary', {}, `Para repasar (${malas.length})`), el('ul', {}, malas.map(x => el('li', {}, x.k === 'lee' ? `${x.q} ${x.ops[0]}` : x.t + (x.es ? ' · ' + x.es : ''))))));
+      if (pasa && b.puede) zona.append(el('ul', { class: 'id-puede' }, b.puede.map(x => el('li', {}, '✓ ' + x))));
+      zona.append(centro(boton('↺ Repetir', () => { k = 0; bien = 0; malas = []; ronda(); }, !pasa)));
+      if (pasa) completa(b, '¡Prueba superada! +15 pts');
+    };
+    zona.append(centro(boton(`▶ Empezar (${N} preguntas)`, ronda, true))); w.append(bar, zona);
     return w;
   };
 
@@ -602,7 +709,7 @@
   /* ——— álbum: una estampa por rato y un sello dorado cuando las palabras de la misión aguantan una semana en la memoria ———
      Nada se guarda aparte: sale de los ratos hechos y de las fechas del repaso, así que el avance viejo ya trae sus estampas. */
   const SEMANA = 7, firme = p => { const c = E.id.c[p.id + '|r']; return !!c && c.scheduled_days >= SEMANA; };
-  const firmes = m => m.palabras.filter(firme).length, dorado = m => firmes(m) === m.palabras.length;
+  const firmes = m => m.palabras.filter(firme).length, dorado = m => (m.palabras.length ? firmes(m) === m.palabras.length : G.modulos.every(x => !x.palabras.length || dorado(x)));
   const estampas = m => (m.estampas || []).map((s, r) => Object.assign({ tiene: hecho(m.id, r), falta: `Termina «${m.ratos[r].n}»` }, s));
   // postales para leer: la primera sale al terminar la misión; la segunda, al leer y responder la primera; con el sello dorado brillan
   E.post = E.post || {};
@@ -614,6 +721,7 @@
   const pega = s => el('img', { src: IMGS[s.img], alt: s.n, loading: 'lazy' });
   function sello(m) { return el('span', { class: 'oro' + (dorado(m) ? '' : ' no'), html: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="diente"/><circle cx="50" cy="50" r="36" class="aro"/><path transform="translate(50 50) rotate(45) scale(1.900) translate(-11.500 -12)" d="${AVION}"/></svg>` }); }
   const marca = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M6 50h88M50 6v88M16 24c20 12 48 12 68 0M16 76c20-12 48-12 68 0"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path class="lleno" transform="translate(50 50) rotate(45) scale(2.3) translate(-11.5 -12)" d="${AVION}"/></svg>`;
+  const s0 = () => G.modulos.length === G.ruta.length && G.modulos.every(completaM);   // todo el nivel terminado
   function album(cual) {
     const n = G.modulos.length, hojas = [], donde = el('span', { class: 'nhoja' });
     const hoja = (clase, ...x) => hojas.push(el('section', { class: 'pl ' + clase }, ...x));
@@ -623,11 +731,11 @@
     const nom = el('input', { class: 'nombre', type: 'text', maxlength: '24', placeholder: 'Escribe tu nombre', 'aria-label': 'Tu nombre', value: E.nombre || '', autocomplete: 'off', oninput: () => { E.nombre = nom.value.trim(); guardaSolo(); pintaM(); } }); pintaM();
     const dato = (a, b) => el('div', {}, el('i', {}, a), b);
     hoja('papel datos-p', el('h2', {}, 'Datos del viajero'), el('label', {}, el('i', {}, 'Nombre'), nom), el('div', { class: 'cuadro' }, dato('Destino', C.destino.ciudad), dato('Nivel', BASE.split('/')[2].toUpperCase()), dato('Palabras', String(aprendidas())), dato('Colección', `${cuenta()} de ${total()}`)),
-      el('p', {}, 'Cada rato te da una estampa. Al terminar una misión te llega una postal para leer, y si la lees llega otra más bonita.'), mrz);
+      C.niveles && s0() ? el('p', { class: 'visa' }, '★ Nivel Pre-A1 completo') : null, el('p', {}, 'Cada rato te da una estampa. Al terminar una misión te llega una postal para leer, y si la lees llega otra más bonita.'), mrz);
     G.modulos.forEach((m, i) => {
       const g = el('div', { class: 'hoja' }), pista1 = estampas(m).some(s => s.tiene) ? 'Toca una estampa para oírla.' : 'Aquí van las estampas de esta misión.', deta = el('div', { class: 'deta', 'aria-live': 'polite' }, el('span', {}, pista1));
       estampas(m).forEach(s => g.append(s.tiene ? el('button', { class: 'cromo', type: 'button', 'aria-label': s.n, onclick: () => { di(s.t, null, false, s.voz || 0); deta.replaceChildren(el('b', {}, s.t), el('span', {}, s.es)); } }, pega(s)) : el('div', { class: 'cromo no' }, pega(s), el('small', {}, s.falta))));
-      g.append(el('button', { class: 'cromo dor' + (dorado(m) ? '' : ' no'), type: 'button', onclick: () => deta.replaceChildren(el('span', {}, dorado(m) ? 'Sello dorado: estas palabras ya son tuyas.' : `El sello dorado sale cuando las ${m.palabras.length} palabras y frases de esta misión te duren una semana en la memoria. Llevas ${firmes(m)}.`)) }, sello(m), dorado(m) ? null : el('small', {}, `${firmes(m)} de ${m.palabras.length} firmes`)));
+      g.append(el('button', { class: 'cromo dor' + (dorado(m) ? '' : ' no'), type: 'button', onclick: () => deta.replaceChildren(el('span', {}, dorado(m) ? 'Sello dorado: estas palabras ya son tuyas.' : !m.palabras.length ? 'Este sello sale cuando tengas los dorados de todas las demás misiones.' : `El sello dorado sale cuando las ${m.palabras.length} palabras y frases de esta misión te duren una semana en la memoria. Llevas ${firmes(m)}.`)) }, sello(m), dorado(m) || !m.palabras.length ? null : el('small', {}, `${firmes(m)} de ${m.palabras.length} firmes`)));
       hoja('papel', el('h2', {}, el('small', {}, `Escala ${i + 1}`), m.titulo), g, deta, el('i', { class: 'fol' }, String(i * 2 + 2)));
       if (m.postales) hoja('papel' + (dorado(m) ? ' brilla' : ''), el('h2', {}, el('small', {}, `Escala ${i + 1}`), 'Postales'), ...postales(m).map(p => p.tiene
         ? el('a', { class: 'tarj' + (leida(p) ? '' : ' nueva'), href: `${BASE}/postal/${m.id}/${p.k}` }, pega(p), el('span', {}, p.n, el('small', {}, leida(p) ? '✓ Leída' : `Léela: te escribió ${p.de}`)))
@@ -683,7 +791,8 @@
       el('h2', {}, 'Cómo se escribe y cómo suena'), el('p', { class: 'instr' }, 'La sílaba en mayúsculas va más fuerte. Lo que va entre comillas es una ayuda aproximada: si suena distinto, hazle caso al audio.'),
       el('div', { class: 'lista-t' }, m.palabras.map(p => el('div', {}, el('span', { class: 'say' }, p.t), p.suena ? el('span', { class: 'pron' }, `«${p.suena}»`) : null, el('span', { class: 'id-es' }, p.es)))),
       molde ? el('div', { class: 'utiles', html: molde.slice(molde.indexOf('<h3>')).replace(/<details>[\s\S]*?<\/details>/g, '') }) : null,
-      el('h2', {}, 'Cómo se arma'), T.formas.map(f => el('div', { class: 'forma' }, el('div', { class: 'f', html: f.f }), el('p', { html: f.e }), el('div', { class: 'ej' }, el('span', { class: 'say' }, f.t), el('span', { class: 'id-es' }, f.es)))),
+      el('h2', {}, 'Cómo se arma'), (T.formas || []).map(f => el('div', { class: 'forma' }, el('div', { class: 'f', html: f.f }), el('p', { html: f.e }), el('div', { class: 'ej' }, el('span', { class: 'say' }, f.t), el('span', { class: 'id-es' }, f.es)))),
+      m.bloques.filter(b => b && (b.tipo === 'tablero' || b.tipo === 'letreros')).map(b => [el('h2', {}, b.titulo), el('div', { class: 'id-teclas' }, b.items.map(x => el('button', { class: 'id-tec' + (String(x.v).length > 5 ? ' larga' : ''), type: 'button', onclick: () => di(x.t, null, false, b.voz) }, x.c && x.c[0] === '#' ? el('i', { style: 'background:' + x.c }) : null, x.v, el('small', {}, b.tipo === 'letreros' ? x.es : x.t === x.v ? x.es || '' : x.t))))]).flat(),
       R ? [el('h2', {}, 'El sonido de esta misión'), el('div', { html: R.ayuda }), el('div', { class: 'pares' }, R.pares.map(([a, b]) => el('p', {}, el('span', { class: 'say' }, a.t), ` ${a.es} · `, el('span', { class: 'say' }, b.t), ` ${b.es}`)))] : null,
       el('h2', {}, 'Ojo con esto'), el('ul', { class: 'ojo' }, T.ojo.map(x => el('li', { html: x }))), el('a', { class: 'btn prim', href: `${BASE}/leccion/${m.id}/0` }, 'Ir a la misión'));
   }
@@ -699,12 +808,12 @@
     caja.append(el('div', { class: 'miga' }, el('a', { class: 'volver', href: '#/' }, '‹ Salidas'), el('a', { class: 'ficha-curso', href: '#/' + C.codigo }, `${C.nombre} · ${BASE.split('/')[2].toUpperCase()}`)), el('div', { class: 'mapa', html: vuelo(hechos, G.ruta.length * 3, D.ciudad) }));
     caja.append(el('div', { class: 'cifras' }, el('div', {}, el('b', {}, String(n)), el('small', {}, 'en tu equipaje')), el('a', { href: BASE + '/album' }, el('b', {}, `${cuenta()}/${total()}`), el('small', {}, 'en el pasaporte')), el('a', { href: BASE + '/repaso' }, el('b', {}, String(v)), el('small', {}, 'por repasar'))));
     if (s) { const [m, r] = s, i = G.modulos.indexOf(m) + 1; caja.append(el('a', { class: 'pase', href: `${BASE}/leccion/${m.id}/${r}` }, el('div', { class: 'cuerpo-p' }, el('small', {}, r || n ? 'Tu próximo vuelo' : 'Tu primer vuelo'), el('b', {}, m.titulo), el('span', { class: 'datos' }, el('span', {}, el('i', {}, 'Escala'), String(i)), el('span', {}, el('i', {}, 'Tramo'), m.ratos[r].n), el('span', {}, el('i', {}, 'Dura'), `${m.ratos[r].min} min`))), el('div', { class: 'talon' }, icono('avion'), 'Abordar'))); }
-    const lista = el('ol', { class: 'ruta' }), resto = el('ol', { class: 'ruta' }), cerca = G.modulos.length + 2;   // lo que falta va plegado
+    const lista = el('ol', { class: 'ruta' }), resto = el('ol', { class: 'ruta' }), hechas = el('ol', { class: 'ruta' }), va = s ? G.modulos.indexOf(s[0]) : G.modulos.length - 1, cerca = va + 4;   // lo que falta va plegado
     G.ruta.forEach((t, i) => {
       const m = G.modulos[i];
-      (i < cerca ? lista : resto).append(el('li', { class: m ? '' : 'pronto' }, el('span', { class: 'nro' + (m && m.ratos.every((x, r) => hecho(m.id, r)) ? ' sellado' : '') }, m && m.ratos.every((x, r) => hecho(m.id, r)) ? '✓' : String(i + 1)), el('div', {}, el('div', { class: 'fila-t' }, el('b', {}, t), m && m.teoria ? el('a', { class: 'teo', href: `${BASE}/teoria/${m.id}` }, icono('libro'), 'Teoría') : null), m ? el('div', { class: 'ratos' }, m.ratos.map((x, r) => el('a', { href: `${BASE}/leccion/${m.id}/${r}`, class: hecho(m.id, r) ? 'ya' : '' }, icono(hecho(m.id, r) ? 'ya' : x.id), x.n)), postales(m).filter(p => p.tiene && !leida(p)).map(p => el('a', { class: 'correo', href: `${BASE}/postal/${m.id}/${p.k}` }, icono('postal'), `Postal de ${p.de}`))) : el('small', {}, 'Pronto'))));
+      (i < va - 1 ? hechas : i < cerca ? lista : resto).append(el('li', { class: m ? '' : 'pronto' }, el('span', { class: 'nro' + (m && m.ratos.every((x, r) => hecho(m.id, r)) ? ' sellado' : '') }, m && m.ratos.every((x, r) => hecho(m.id, r)) ? '✓' : String(i + 1)), el('div', {}, el('div', { class: 'fila-t' }, el('b', {}, t), m && m.teoria ? el('a', { class: 'teo', href: `${BASE}/teoria/${m.id}` }, icono('libro'), 'Teoría') : null), m ? el('div', { class: 'ratos' }, m.ratos.map((x, r) => el('a', { href: `${BASE}/leccion/${m.id}/${r}`, class: hecho(m.id, r) ? 'ya' : '' }, icono(hecho(m.id, r) ? 'ya' : x.id), x.n)), postales(m).filter(p => p.tiene && !leida(p)).map(p => el('a', { class: 'correo', href: `${BASE}/postal/${m.id}/${p.k}` }, icono('postal'), `Postal de ${p.de}`))) : el('small', {}, 'Pronto'))));
     });
-    caja.append(el('h2', {}, 'Itinerario'), lista, resto.children.length ? el('details', { class: 'toda' }, el('summary', {}, `Ver las ${G.ruta.length} misiones`), resto) : ''); return caja;
+    caja.append(el('h2', {}, 'Itinerario'), hechas.children.length ? el('details', { class: 'toda' }, el('summary', {}, `Ver las ${hechas.children.length} escalas anteriores`), hechas) : '', lista, resto.children.length ? el('details', { class: 'toda' }, el('summary', {}, `Ver las ${resto.children.length} que siguen`), resto) : ''); return caja;
   }
 
   /* ——— lección: una cosa por pantalla ——— */
@@ -736,10 +845,18 @@
   }
   const repaso = () => el('div', { class: 'pag' }, el('h1', {}, 'Repaso'), BLOQUES_EXTRA.dia({ id: 'repaso', titulo: '', copia: false, instr: 'Trata de recordar <b>antes</b> de mirar. Cada palabra vuelve el día que toca.' }));
   function ajustes() {
-    const son = el('input', { type: 'checkbox', onchange: e => { E.aj.son = e.target.checked; guarda(); } }); son.checked = E.aj.son;
-    const c = copiaAvance(); c.open = true;
-    return el('div', { class: 'pag' }, el('h1', {}, 'Ajustes'), el('label', { class: 'fila-aj' }, el('span', {}, 'Sonidos de acierto y error'), son),
-      instalar ? el('button', { class: 'btn prim', type: 'button', onclick: () => { instalar.prompt(); instalar = null; } }, '📲 Instalar en el celular') : el('p', { class: 'instr' }, 'Para instalarla: menú ⋮ de Chrome → «Agregar a la pantalla principal».'), c,
+    const c = copiaAvance(), pone = (k, v) => { AJ[k] = v; aplica(); };
+    const fila = (t, d, ...x) => el('div', { class: 'fila-aj' }, el('div', {}, el('b', {}, t), d ? el('small', {}, d) : null), ...x);
+    const llave = (k, t, d) => { const i = el('input', { type: 'checkbox', role: 'switch', class: 'llave', 'aria-label': t, onchange: () => { pone(k, i.checked); if (k === 'vib') vibra(25); if (k === 'son') sonido('ok'); } }); i.checked = !!AJ[k]; return el('label', { class: 'fila-aj' }, el('div', {}, el('b', {}, t), d ? el('small', {}, d) : null), i); };
+    const escoge1 = (k, t, d, ops, oye) => { const g = el('div', { class: 'tira', role: 'radiogroup', 'aria-label': t }, ops.map(([v, r]) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(AJ[k] === v), onclick: e => { pone(k, v); [...g.children].forEach(x => x.setAttribute('aria-checked', String(x === e.currentTarget))); if (oye) ejemplo(); } }, r))); return el('div', { class: 'grupo' }, el('b', {}, t), d ? el('small', {}, d) : null, g); };
+    const muestra = G.modulos[0].palabras.find(p => p.t.includes(' ')) || G.modulos[0].palabras[0], ejemplo = () => di(muestra.t);
+    const vol = el('input', { type: 'range', min: '0', max: '100', step: '5', 'aria-label': 'Volumen de las voces', oninput: () => pone('vol', vol.value / 100), onchange: ejemplo }); vol.value = Math.round(AJ.vol * 100);
+    let seguro = false; const borra = el('button', { class: 'btn peligro', type: 'button', onclick: () => { if (!seguro) { seguro = true; borra.textContent = 'Toca otra vez para borrar todo'; setTimeout(() => { seguro = false; borra.textContent = 'Empezar de cero'; }, 5000); return; } localStorage.removeItem(CLAVE); location.hash = BASE; location.reload(); } }, 'Empezar de cero');
+    return el('div', { class: 'pag ajustes' }, el('h1', {}, 'Ajustes'),
+      el('h2', {}, 'Sonido'), fila('Volumen de las voces', null, vol), escoge1('vel', 'Velocidad de las voces', 'El botón 🐢 siempre va más lento que esto.', [[0.8, 'Lenta'], [1, 'Normal'], [1.12, 'Rápida']], true), escoge1('voz', 'Voz de los ejemplos', null, [[0, 'Emma'], [1, 'Leo'], [2, 'Ruth']], true), llave('son', 'Sonidos de acierto y error'), llave('vib', 'Vibración'),
+      el('h2', {}, 'Cómo se ve'), escoge1('letra', 'Tamaño de la letra', null, [[0.9, 'A−'], [1, 'A'], [1.12, 'A+'], [1.25, 'A++']]), escoge1('ancho', 'Ancho', 'En una tableta o un computador se nota más.', [['normal', 'Normal'], ['amplio', 'Amplio']]), escoge1('cielo', 'Color del cielo', null, [['noche', 'Noche'], ['aurora', 'Aurora'], ['atardecer', 'Atardecer'], ['violeta', 'Violeta']]), escoge1('mov', 'Animaciones', 'Con menos, gasta menos batería.', [['todas', 'Todas'], ['pocas', 'Pocas'], ['nada', 'Ninguna']]),
+      el('h2', {}, 'Estudio'), llave('trad', 'Traducción a la vista', 'Sin tocar «¿qué dice?».'), llave('tec', 'Hablar con el micrófono del teclado', 'En vez del botón 🎙️.'), escoge1('tope', 'Tarjetas por repaso', null, [[10, '10'], [20, '20'], [40, '40']]),
+      el('h2', {}, 'La app'), instalar ? el('button', { class: 'btn prim', type: 'button', onclick: () => { instalar.prompt(); instalar = null; } }, 'Instalar en el celular') : el('p', { class: 'instr' }, 'Para instalarla: menú ⋮ de Chrome → «Agregar a la pantalla principal».'), c, borra, el('p', { class: 'instr' }, 'Borra el avance de este idioma. Antes saca tu código, por si te arrepientes.'),
       el('p', { class: 'cred', html: 'Voces: Kokoro-82M (Apache 2.0). Repaso: ts-fsrs (MIT). Ilustraciones generadas con IA.' }));
   }
   let instalar = null;
