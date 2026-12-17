@@ -1,7 +1,7 @@
 /* App de idiomas. construir.py mete aquí dentro los mismos juegos de las guías (scripts/guia-interactiva/idioma.js), así
    que un arreglo en un juego sirve para la app y para las guías.
    Pantallas: #/ (escoger idioma), #/en (nivel), #/en/a0 (ruta), #/en/a0/leccion/<misión>/<rato>, /repaso y /ajustes.
-   Cada idioma tiene su piel (data-piel en <html>) y su avance aparte; el archivo del curso se carga al entrar. */
+   Toda la app es un viaje: cada idioma es un destino (cursos.json), con su álbum y su avance aparte; el archivo del curso se carga al entrar. */
 (function () {
   const CURSOS = window.CURSOS, $ = (s, r) => (r || document).querySelector(s), vista = $('#vista');
   const el = (tag, attrs, ...hijos) => {
@@ -15,38 +15,34 @@
     hijos.flat().forEach(h => { if (h != null) e.append(h.nodeType ? h : document.createTextNode(h)); });
     return e;
   };
-  // cada idioma tiene un paisaje que crece con las palabras que ya entraron al repaso: es el único «puntaje»
-  const svg = (n, que, dentro) => `<svg viewBox="0 0 200 150" class="paisaje" role="img" aria-label="${que}: ${n} palabras y frases">${dentro}</svg>`;
-  const ESCENAS = {
-    bonsai(n) {
-      const nubes = [[100, 62, 26, 13], [66, 84, 24, 11], [134, 78, 24, 11], [88, 44, 20, 10], [48, 66, 17, 9], [152, 60, 17, 9], [112, 32, 17, 9], [74, 60, 16, 8], [126, 50, 16, 8]], k = Math.min(nubes.length, n ? 1 + Math.floor(n / 5) : 0);
-      return svg(n, 'Tu bonsái', `<circle cx="158" cy="30" r="17" fill="#efe0bb" opacity=".9"/><path d="M96 124c4-14-8-20-4-34 3-11 12-13 10-27" fill="none" stroke="#7a5638" stroke-width="7" stroke-linecap="round"/>
-        ${k > 1 ? '<path d="M93 96c-8-3-16-3-24-9" fill="none" stroke="#7a5638" stroke-width="4" stroke-linecap="round"/>' : ''}${k > 2 ? '<path d="M99 84c10 0 20-1 30-5" fill="none" stroke="#7a5638" stroke-width="4" stroke-linecap="round"/>' : ''}
-        ${k ? nubes.slice(0, k).map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#2f5a41"/><ellipse cx="${x - 2}" cy="${y - 3}" rx="${a * 0.75}" ry="${b * 0.6}" fill="#4d8460"/>`).join('') : '<path d="M102 62c-1-8 5-13 12-13-1 8-6 13-12 13z" fill="#8fc7a6"/><path d="M102 64c-2-6-8-9-14-7 2 6 8 9 14 7z" fill="#4d8460"/>'}
-        <path d="M62 124h72l-7 18H69z" fill="#4a3226"/><rect x="58" y="120" width="80" height="7" rx="2" fill="#6a4a36"/>`);
-    },
-    nuevayork(n) {   // cada palabra enciende ventanas
-      const torres = [[4, 62, 22], [28, 44, 20], [50, 70, 18], [70, 30, 22], [94, 54, 18], [114, 20, 20], [136, 58, 22], [160, 40, 18], [180, 66, 16]], v = [];
-      torres.forEach(([x, y, w]) => { for (let a = y + 7; a < 112; a += 9) for (let b = x + 4; b < x + w - 4; b += 6) v.push([b, a]); });
-      const luz = new Set(); for (let i = 0; i < Math.min(v.length, 6 + n * 2); i++) luz.add((i * 37) % v.length);   // 37 es primo con el total: salta por toda la ciudad
-      return svg(n, 'Tu ciudad', `<circle cx="32" cy="24" r="14" fill="#efe6cf" opacity=".9"/><path d="M124 20V6M81 30V20" stroke="#2a3850" stroke-width="2"/>${torres.map(([x, y, w], i) => `<rect x="${x}" y="${y}" width="${w}" height="${118 - y}" fill="${i % 2 ? '#162033' : '#1d2940'}"/>`).join('')}
-        ${v.map(([x, y], i) => `<rect x="${x}" y="${y}" width="3" height="4.5" rx=".6" fill="${luz.has(i) ? (i % 5 ? '#f3c968' : '#ffe6a8') : '#0d1422'}"/>`).join('')}
-        <rect y="118" width="200" height="32" fill="#0a111d"/>${[...luz].slice(0, 26).map(i => `<rect x="${v[i][0] - 1}" y="${122 + (i * 7) % 24}" width="7" height="1.4" rx=".7" fill="#f3c968" opacity=".35"/>`).join('')}
-        <g transform="translate(88 108)"><path d="M0 8c0-3 2-4 5-4l3-4h11l4 4c4 0 6 1 6 4z" fill="#f2bd3d"/><rect x="9" y="1" width="4" height="3" fill="#0d1422"/><rect x="14.500" y="1" width="4" height="3" fill="#0d1422"/><circle cx="7" cy="9" r="2.600" fill="#05080e"/><circle cx="22" cy="9" r="2.600" fill="#05080e"/></g>`);
-    },
-    sakura(n) {   // cada palabra abre una flor
-      const f = []; for (let i = 0; i < 60; i++) { const a = i * 2.399, r = 5.2 * Math.sqrt(i); f.push([64 + Math.cos(a) * r * 1.35, 50 + Math.sin(a) * r * 0.78]); }
-      return svg(n, 'Tu cerezo', `<circle cx="160" cy="28" r="15" fill="#f1e3d0" opacity=".9"/><path d="M84 112l44-50h14l46 50z" fill="#1c1a33"/><path d="M121 70l7-8h14l8 8-7 5-6-4-6 5-5-5z" fill="#cfc9dd"/><rect y="111" width="200" height="39" fill="#0e0c18"/>
-        <g fill="#b8433f"><rect x="141" y="92" width="5" height="32"/><rect x="169" y="92" width="5" height="32"/><path d="M133 84c16 4 33 4 49 0l-1 7h-47z"/><rect x="138" y="97" width="39" height="4"/></g>
-        <path d="M58 130c5-18-5-28 2-46 4-10 8-14 8-26M60 90c-10-6-18-8-26-18M64 78c10-4 16-10 24-20" fill="none" stroke="#4b3240" stroke-width="6" stroke-linecap="round"/>
-        ${f.slice(0, Math.min(60, 4 + n)).map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 3 ? 5.4 : 6.6}" fill="${['#f2a7bd', '#f7c3d2', '#dd89a5'][i % 3]}"/>`).join('')}
-        ${[[104, 70], [118, 100], [92, 118], [30, 104]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.600" ry="1.500" fill="#f2a7bd" opacity=".8"/>`).join('')}`);
-    }
+  // dibujos de línea propios: heredan el color del texto, así nada se sale de la paleta (los emojis traen el suyo)
+  const TRAZO = {
+    ruta: '<circle cx="5" cy="18" r="2.300"/><circle cx="19" cy="6" r="2.300"/><path d="M7.500 17.200C14 16 10 8 16.500 6.600" stroke-dasharray="2.600 2.600"/>',
+    album: '<rect x="4" y="3.500" width="16" height="17" rx="2.500"/><path d="M8.300 3.500v17"/><circle cx="14.300" cy="12" r="2.800"/>',
+    repaso: '<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.800 3.800v4.300h-4.300"/>',
+    ajustes: '<path d="M4 7h9M18.500 7H20M4 17h1.500M11 17h9"/><circle cx="15.700" cy="7" r="2.600"/><circle cx="8.300" cy="17" r="2.600"/>',
+    oir: '<path d="M4.500 15v-3a7.500 7.500 0 0 1 15 0v3"/><rect x="3.500" y="13.500" width="4" height="6" rx="1.800"/><rect x="16.500" y="13.500" width="4" height="6" rx="1.800"/>',
+    practicar: '<path d="M4.500 19.500l1-4L16 5l3 3L8.500 18.500z"/><path d="M13.800 7.200l3 3"/>',
+    hablar: '<rect x="9" y="3.500" width="6" height="10.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.800"/>',
+    ya: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', candado: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>'
   };
+  const AVION = 'M21 16v-2l-8-5V3.500C13 2.670 12.330 2 11.500 2S10 2.670 10 3.500V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z';   // «flight», Material Icons (Apache 2.0)
+  const icono = n => el('span', { class: 'ic', 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24">${n === 'avion' ? `<path d="${AVION}" class="lleno"/>` : TRAZO[n]}</svg>` });
+  // la ruta del vuelo: el avión avanza con cada rato terminado
+  function vuelo(hechos, total, destino) {
+    const A = [26, 112], B = [314, 46], K = [150, -14], q = u => [0, 1].map(i => (1 - u) ** 2 * A[i] + 2 * u * (1 - u) * K[i] + u * u * B[i]);
+    const u = total ? hechos / total : 0, [x, y] = q(u), [x2, y2] = q(Math.min(1, u + 0.01)), [x1, y1] = q(Math.max(0, u - 0.01)), g = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI + 90;
+    const tira = (a, b) => Array.from({ length: 41 }, (_, i) => q(a + (b - a) * i / 40).map(v => v.toFixed(1)).join(' ')).join('L'), est = Array.from({ length: 34 }, (_, i) => [(i * 97) % 340, (i * 53) % 78, i % 5 ? 0.7 : 1.2]);
+    return `<svg viewBox="0 0 340 150" class="vuelo" role="img" aria-label="Vas en el ${Math.round(u * 100)} % del viaje a ${destino}"><g fill="var(--suave)">${est.map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" opacity="${r > 1 ? 0.7 : 0.35}"/>`).join('')}</g>
+      <path d="M-5 150C70 130 250 130 345 150" fill="none" stroke="var(--borde2)"/><path d="M${tira(u, 1)}" class="falta"/>${u ? `<path d="M${tira(0, u)}" class="hecho"/>` : ''}
+      ${Array.from({ length: 11 }, (_, i) => q((i + 1) / 12)).map(([a, b], i) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.200" fill="${(i + 1) / 12 <= u ? 'var(--oro)' : 'var(--borde2)'}"/>`).join('')}
+      <circle cx="${A[0]}" cy="${A[1]}" r="4.500" fill="var(--oro)"/><circle cx="${B[0]}" cy="${B[1]}" r="4.500" fill="var(--fondo)" stroke="var(--oro)" stroke-width="2"/><text x="16" y="131">Casa</text><text x="324" y="70" text-anchor="end">${destino}</text>
+      <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(1)})"><circle r="17" fill="var(--fondo)" opacity=".75"/><path transform="scale(1.250) translate(-11.500 -12)" d="${AVION}" fill="var(--texto)"/></g></svg>`;
+  }
 
   /* ——— un curso abierto ——— */
   function arranca(C, G, BASE) {
-  const CLAVE = 'app-idiomas-' + C.codigo + '-v1', paisaje = ESCENAS[C.piel];
+  const CLAVE = 'app-idiomas-' + C.codigo + '-v1';
   const baraja = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
   /* ——— avance (vive en este navegador) ——— */
@@ -570,19 +566,39 @@
   const aprendidas = () => new Set(Object.keys(E.id.c).map(k => k.split('|')[0])).size;
   const siguienteRato = () => { for (const m of G.modulos) for (let r = 0; r < m.ratos.length; r++) if (!hecho(m.id, r)) return [m, r]; return null; };
 
-  const lado = { oir: '🎧', practicar: '🧩', hablar: '🗣️' };
+  /* ——— álbum: una estampa por rato y un sello dorado cuando las palabras de la misión aguantan una semana en la memoria ———
+     Nada se guarda aparte: sale de los ratos hechos y de las fechas del repaso, así que el avance viejo ya trae sus estampas. */
+  const SEMANA = 7, firme = p => { const c = E.id.c[p.id + '|r']; return !!c && c.scheduled_days >= SEMANA; };
+  const firmes = m => m.palabras.filter(firme).length, dorado = m => firmes(m) === m.palabras.length;
+  const estampas = m => (m.estampas || []).map((s, r) => Object.assign({ tiene: hecho(m.id, r), falta: `Termina «${m.ratos[r].n}»` }, s));
+  const cuenta = () => G.modulos.reduce((a, m) => a + estampas(m).filter(s => s.tiene).length + (dorado(m) ? 1 : 0), 0);
+  const total = () => G.modulos.reduce((a, m) => a + (m.estampas || []).length + 1, 0);
+  const pega = s => el('img', { src: IMGS[s.img], alt: s.n, loading: 'lazy' });
+  function sello(m) { return el('span', { class: 'oro' + (dorado(m) ? '' : ' no'), html: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="diente"/><circle cx="50" cy="50" r="36" class="aro"/><path transform="translate(50 50) rotate(45) scale(1.900) translate(-11.500 -12)" d="${AVION}"/></svg>` }); }
+  function album() {
+    const caja = el('div', { class: 'pag' }, el('h1', {}, 'Tu álbum'), el('p', { class: 'instr', html: `Llevas <b>${cuenta()} de ${total()}</b>. Ganas una estampa por cada rato que terminas; toca las que ya tienes para oírlas.` }));
+    G.modulos.forEach((m, i) => {
+      const deta = el('div', { class: 'deta', 'aria-live': 'polite' }), hoja = el('div', { class: 'hoja' });
+      estampas(m).forEach(s => hoja.append(s.tiene ? el('button', { class: 'cromo', type: 'button', 'aria-label': s.n, onclick: () => { di(s.t, null, false, s.voz || 0); deta.replaceChildren(el('b', {}, s.t), el('span', {}, s.es)); } }, pega(s)) : el('div', { class: 'cromo no' }, pega(s), el('small', {}, s.falta))));
+      hoja.append(el('button', { class: 'cromo dor' + (dorado(m) ? '' : ' no'), type: 'button', onclick: () => deta.replaceChildren(el('span', {}, dorado(m) ? 'Sello dorado: estas palabras ya son tuyas.' : `Sello dorado: se gana cuando las ${m.palabras.length} palabras y frases de esta misión te duren una semana en la memoria. Llevas ${firmes(m)}.`)) }, sello(m), dorado(m) ? null : el('small', {}, `${firmes(m)} de ${m.palabras.length} firmes`)));
+      caja.append(el('section', { class: 'pagina' }, el('h2', {}, el('small', {}, `Escala ${i + 1}`), m.titulo), hoja, deta));
+    });
+    if (G.ruta.length > G.modulos.length) caja.append(el('p', { class: 'cred' }, `Faltan ${G.ruta.length - G.modulos.length} escalas por abrir en este viaje.`));
+    return caja;
+  }
 
   function inicio() {
     const n = aprendidas(), v = vencidas().length, s = siguienteRato(), caja = el('div', { class: 'pag' });
-    caja.append(el('div', { class: 'miga' }, el('a', { class: 'volver', href: '#/' }, '‹ Idiomas'), el('a', { class: 'ficha-curso', href: '#/' + C.codigo }, `${C.nombre} · ${BASE.split('/')[2].toUpperCase()}`)), el('div', { class: 'cielo', html: paisaje(n) }), el('p', { class: 'cuenta' }, n ? C.cuenta.replace('{n}', n) : C.vacio));
-    if (s) { const [m, r] = s; caja.append(el('a', { class: 'gran', href: `${BASE}/leccion/${m.id}/${r}` }, el('small', {}, r || n ? 'Continuar' : 'Empezar'), el('b', {}, m.titulo), el('span', {}, `${lado[m.ratos[r].id]} ${m.ratos[r].n} · ${m.ratos[r].min} min`))); }
-    if (v) caja.append(el('a', { class: 'gran suave', href: BASE + '/repaso' }, el('small', {}, 'Para hoy'), el('b', {}, `${v} ${v === 1 ? 'tarjeta' : 'tarjetas'} por repasar`)));
+    const D = C.destino, hechos = Object.keys(E.ratos).length;
+    caja.append(el('div', { class: 'miga' }, el('a', { class: 'volver', href: '#/' }, '‹ Salidas'), el('a', { class: 'ficha-curso', href: '#/' + C.codigo }, `${C.nombre} · ${BASE.split('/')[2].toUpperCase()}`)), el('div', { class: 'mapa', html: vuelo(hechos, G.ruta.length * 3, D.ciudad) }));
+    caja.append(el('div', { class: 'cifras' }, el('div', {}, el('b', {}, String(n)), el('small', {}, 'en tu equipaje')), el('a', { href: BASE + '/album' }, el('b', {}, `${cuenta()}/${total()}`), el('small', {}, 'estampas')), el('a', { href: BASE + '/repaso' }, el('b', {}, String(v)), el('small', {}, 'por repasar'))));
+    if (s) { const [m, r] = s, i = G.modulos.indexOf(m) + 1; caja.append(el('a', { class: 'pase', href: `${BASE}/leccion/${m.id}/${r}` }, el('div', { class: 'cuerpo-p' }, el('small', {}, r || n ? 'Tu próximo vuelo' : 'Tu primer vuelo'), el('b', {}, m.titulo), el('span', { class: 'datos' }, el('span', {}, el('i', {}, 'Escala'), String(i)), el('span', {}, el('i', {}, 'Tramo'), m.ratos[r].n), el('span', {}, el('i', {}, 'Dura'), `${m.ratos[r].min} min`))), el('div', { class: 'talon' }, icono('avion'), 'Abordar'))); }
     const lista = el('ol', { class: 'ruta' }), resto = el('ol', { class: 'ruta' }), cerca = G.modulos.length + 2;   // lo que falta va plegado
     G.ruta.forEach((t, i) => {
       const m = G.modulos[i];
-      (i < cerca ? lista : resto).append(el('li', { class: m ? '' : 'pronto' }, el('span', { class: 'nro' + (m && m.ratos.every((x, r) => hecho(m.id, r)) ? ' sellado' : '') }, m && m.ratos.every((x, r) => hecho(m.id, r)) ? '✓' : String(i + 1)), el('div', {}, el('b', {}, t), m ? el('div', { class: 'ratos' }, m.ratos.map((x, r) => el('a', { href: `${BASE}/leccion/${m.id}/${r}`, class: hecho(m.id, r) ? 'ya' : '' }, `${hecho(m.id, r) ? '✓' : lado[x.id]} ${x.n}`))) : el('small', {}, 'Pronto'))));
+      (i < cerca ? lista : resto).append(el('li', { class: m ? '' : 'pronto' }, el('span', { class: 'nro' + (m && m.ratos.every((x, r) => hecho(m.id, r)) ? ' sellado' : '') }, m && m.ratos.every((x, r) => hecho(m.id, r)) ? '✓' : String(i + 1)), el('div', {}, el('b', {}, t), m ? el('div', { class: 'ratos' }, m.ratos.map((x, r) => el('a', { href: `${BASE}/leccion/${m.id}/${r}`, class: hecho(m.id, r) ? 'ya' : '' }, icono(hecho(m.id, r) ? 'ya' : x.id), x.n))) : el('small', {}, 'Pronto'))));
     });
-    caja.append(el('h2', {}, 'La ruta'), lista, resto.children.length ? el('details', { class: 'toda' }, el('summary', {}, `Ver las ${G.ruta.length} misiones`), resto) : ''); return caja;
+    caja.append(el('h2', {}, 'Itinerario'), lista, resto.children.length ? el('details', { class: 'toda' }, el('summary', {}, `Ver las ${G.ruta.length} misiones`), resto) : ''); return caja;
   }
 
   /* ——— lección: una cosa por pantalla ——— */
@@ -603,9 +619,10 @@
     const fin = () => {
       calla(); E.ratos[`${m.id}-${r}`] = Date.now(); actividad(); guarda(); sonido('logro');
       const sig = m.ratos[r + 1]; caja.innerHTML = '';
-      caja.append(el('div', { class: 'pag fin' }, el('div', { class: 'cielo', html: paisaje(aprendidas()) }), el('h1', {}, frase()), el('p', {}, rato.cierre || 'Terminaste este rato.'), sig ? null : el('p', { class: 'estampa' }, '🛂 Sello nuevo en tu pasaporte'),
+      const est = estampas(m)[r];
+      caja.append(el('div', { class: 'pag fin' }, est ? el('div', { class: 'gana' }, pega(est)) : null, est ? el('p', { class: 'estampa' }, 'Estampa nueva en tu álbum') : null, el('h1', {}, frase()), el('p', {}, rato.cierre || 'Terminaste este rato.'),
         sig ? el('a', { class: 'gran', href: `${BASE}/leccion/${m.id}/${r + 1}` }, el('small', {}, 'Si te queda tiempo'), el('b', {}, sig.n), el('span', {}, `${sig.min} min`)) : el('a', { class: 'gran', href: BASE + '/repaso' }, el('small', {}, 'Para que no se te olvide'), el('b', {}, 'Repasar ahora')),
-        el('a', { class: 'btn', href: BASE }, 'Hasta aquí por hoy')));
+        el('div', { class: 'fila centro' }, el('a', { class: 'btn', href: BASE + '/album' }, 'Ver el álbum'), el('a', { class: 'btn', href: BASE }, 'Hasta aquí por hoy'))));
     };
     caja.append(el('header', { class: 'tope' }, el('a', { href: BASE, class: 'cerrar', 'aria-label': 'Salir' }, '✕'), barra), cuerpo, el('footer', { class: 'pie' }, bot)); setTimeout(pon, 0);
     return caja;
@@ -624,7 +641,7 @@
   function ruta() {
     calla(); const [, , , a, b, c] = location.hash.split('/'), enLec = a === 'leccion';
     document.body.classList.toggle('en-leccion', enLec);
-    vista.replaceChildren(enLec ? leccion(b, +c) : a === 'repaso' ? repaso() : a === 'ajustes' ? ajustes() : inicio());
+    vista.replaceChildren(enLec ? leccion(b, +c) : a === 'repaso' ? repaso() : a === 'album' ? album() : a === 'ajustes' ? ajustes() : inicio());
     document.querySelectorAll('nav a').forEach(x => { x.href = BASE + (x.dataset.ir ? '/' + x.dataset.ir : ''); x.classList.toggle('act', x.dataset.ir === (a || '')); });
     const v = vencidas().length, g = $('#globo'); g.hidden = !v; g.textContent = v; window.scrollTo(0, 0);
   }
@@ -635,15 +652,15 @@
   /* ——— entrada: idioma y nivel ——— */
   const avanceDe = c => { try { const g = JSON.parse(localStorage.getItem('app-idiomas-' + c.codigo + '-v1') || '{}'), r = Object.keys(g.ratos || {}); return { ratos: r.length, sellos: [...new Set(r.map(x => x.split('-')[0]))].filter(m => [0, 1, 2].every(i => r.includes(`${m}-${i}`))).length }; } catch (e) { return { ratos: 0, sellos: 0 }; } };
   function escoge() {
-    const p = el('div', { class: 'pag' }, el('h1', { class: 'saludo' }, '¿A dónde viajas hoy?'), el('p', { class: 'instr' }, 'Cada país es un idioma. Escoge el tuyo y empieza desde cero.'));
+    const p = el('div', { class: 'pag' }, el('header', { class: 'cabina' }, el('img', { src: 'img/entrada.jpg', alt: '' }), el('h1', {}, '¿A dónde viajas hoy?'), el('p', {}, 'Cada destino es un idioma, desde cero.')));
     CURSOS.forEach(c => {
       const a = avanceDe(c), hay = c.niveles.some(n => n.archivo);
-      p.append(el('a', { class: 'pais', href: '#/' + c.codigo, 'data-piel': c.piel }, el('img', { src: c.portada, alt: '', loading: 'lazy' }), el('div', {}, el('small', {}, c.saludo), el('b', {}, c.nombre), el('span', {}, !hay ? 'En preparación' : a.ratos ? (a.sellos ? `${a.sellos} ${a.sellos === 1 ? 'sello' : 'sellos'} en tu pasaporte` : 'Continuar') : 'Empezar'))));
+      p.append(el('a', { class: 'pais', href: '#/' + c.codigo }, el('img', { src: c.portada, alt: '', loading: 'lazy' }), el('div', {}, el('small', {}, c.saludo), el('b', {}, c.nombre), el('span', { class: 'tramo' }, 'CASA', icono('avion'), c.destino.codigo), el('span', { class: 'estado' + (hay ? '' : ' no') }, !hay ? 'Próximamente' : a.ratos ? 'Continuar el viaje' : 'Embarcando'))));
     });
     return p;
   }
   function niveles(c) {
-    const p = el('div', { class: 'pag' }, el('a', { class: 'volver', href: '#/' }, '‹ Idiomas'), el('div', { class: 'pais fijo' }, el('img', { src: c.portada, alt: '' }), el('div', {}, el('small', {}, c.saludo), el('b', {}, c.nombre))), el('h2', {}, 'Escoge tu nivel'));
+    const p = el('div', { class: 'pag' }, el('a', { class: 'volver', href: '#/' }, '‹ Salidas'), el('div', { class: 'pais fijo' }, el('img', { src: c.portada, alt: '' }), el('div', {}, el('small', {}, c.saludo), el('b', {}, c.nombre))), el('h2', {}, 'Escoge tu nivel'));
     c.niveles.forEach(n => p.append(el(n.archivo ? 'a' : 'div', Object.assign({ class: 'nivel' + (n.archivo ? '' : ' pronto') }, n.archivo ? { href: `#/${c.codigo}/${n.id}` } : {}), el('b', { class: 'sello' }, n.n), el('div', {}, el('b', {}, n.t), el('small', {}, n.archivo ? n.d : 'Pronto')))));
     return p;
   }
@@ -653,7 +670,7 @@
   async function navega() {
     const [, cod, niv] = location.hash.split('/'), c = CURSOS.find(x => x.codigo === cod), n = c && c.niveles.find(x => x.id === niv && x.archivo);
     if (abierto && abierto !== (n ? cod + niv : abierto)) { location.reload(); return; }   // otro curso: página limpia
-    document.documentElement.dataset.piel = c ? c.piel : 'entrada'; document.body.classList.toggle('en-curso', !!n);
+    document.body.classList.toggle('en-curso', !!n);
     if (!n) { if (rutaCurso) rutaCurso.calla(); document.body.classList.remove('en-leccion'); vista.replaceChildren(c ? niveles(c) : escoge()); window.scrollTo(0, 0); return; }
     if (!abierto) {
       abierto = cod + niv;
