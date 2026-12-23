@@ -34,11 +34,14 @@ def escribir(t, *p):
         f.write(t)
 
 
+URL = 'https://kikepysql.github.io/pasaporte-idiomas/'
 HTML = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>@@NOMBRE@@</title><meta name="description" content="Aprende un idioma desde cero, un rato cada día.">
+<meta property="og:title" content="@@NOMBRE@@"><meta property="og:description" content="Aprende inglés desde cero, un rato cada día."><meta property="og:type" content="website">
+<meta property="og:url" content="@@URL@@"><meta property="og:image" content="@@URL@@img/entrada.jpg">
 <meta name="theme-color" content="#030c23"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconos/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/icono-192.png">
 <link rel="stylesheet" href="app.css"></head>
@@ -137,7 +140,7 @@ def main():
     escribir(leer(MOTOR, 'idioma.css') + '\n' + leer(AQUI, 'app.css'), app, 'app.css')
     trazo = dict(re.findall(r"^    (\w+): '(<[^']*)'", nucleo, re.M))   # los mismos dibujos de línea de nucleo.js
     nav = ''.join(f'<a href="#/" data-ir="{ir}"><span class="ic"><svg viewBox="0 0 24 24">{trazo[d]}</svg></span>{n}{"<i id=globo hidden></i>" if ir == "repaso" else ""}</a>' for ir, d, n in NAV)
-    escribir(HTML.replace('@@NOMBRE@@', NOMBRE).replace('@@NAV@@', nav), app, 'index.html')
+    escribir(HTML.replace('@@NOMBRE@@', NOMBRE).replace('@@URL@@', URL).replace('@@NAV@@', nav), app, 'index.html')
     escribir('', app, '.nojekyll')
     escribir(ICONO, app, 'iconos', 'icono.svg')
     escribir(json.dumps({'name': NOMBRE, 'short_name': CORTO, 'description': 'Aprende un idioma desde cero, un rato cada día.', 'lang': 'es', 'start_url': './', 'scope': './',

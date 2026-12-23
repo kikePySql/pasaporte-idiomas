@@ -52,6 +52,21 @@
   }
   aplica(true);
 
+  /* ——— instalar: el navegador avisa apenas abre la página, antes de escoger curso, así que se escucha desde aquí ——— */
+  let instalar = null;
+  const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; pintaInstalar(); });
+  window.addEventListener('appinstalled', () => { instalar = null; pintaInstalar(); });
+  function comoInstalar() {
+    const caja = el('div', { class: 'instalar' });
+    if (instalada()) caja.append(el('p', { class: 'instr' }, 'Ya está instalada y funciona sin internet.'));
+    else if (instalar) caja.append(el('button', { class: 'btn prim', type: 'button', onclick: () => { const p = instalar; instalar = null; p.prompt(); p.userChoice.then(pintaInstalar, pintaInstalar); } }, 'Instalar en el celular'));
+    else caja.append(el('p', { class: 'instr' }, esIOS ? 'Para instalarla en el iPhone: ábrela en Safari, toca Compartir y luego «Agregar a inicio». Hazlo antes de empezar, porque el avance de Safari no pasa a la app instalada.' : 'Para instalarla: menú ⋮ de Chrome → «Agregar a la pantalla principal».'));
+    return caja;
+  }
+  function pintaInstalar() { document.querySelectorAll('.instalar').forEach(x => x.replaceWith(comoInstalar())); }
+
   /* ——— un curso abierto ——— */
   function arranca(C, G, BASE) {
   const CLAVE = 'app-idiomas-' + C.codigo + '-v1';
@@ -856,12 +871,9 @@
       el('h2', {}, 'Sonido'), fila('Volumen de las voces', null, vol), escoge1('vel', 'Velocidad de las voces', 'El botón 🐢 siempre va más lento que esto.', [[0.8, 'Lenta'], [1, 'Normal'], [1.12, 'Rápida']], true), escoge1('voz', 'Voz de los ejemplos', null, [[0, 'Emma'], [1, 'Leo'], [2, 'Ruth']], true), llave('son', 'Sonidos de acierto y error'), llave('vib', 'Vibración'),
       el('h2', {}, 'Cómo se ve'), escoge1('letra', 'Tamaño de la letra', null, [[0.9, 'A−'], [1, 'A'], [1.12, 'A+'], [1.25, 'A++']]), escoge1('ancho', 'Ancho', 'En una tableta o un computador se nota más.', [['normal', 'Normal'], ['amplio', 'Amplio']]), escoge1('cielo', 'Color del cielo', null, [['noche', 'Noche'], ['aurora', 'Aurora'], ['atardecer', 'Atardecer'], ['violeta', 'Violeta']]), escoge1('mov', 'Animaciones', 'Con menos, gasta menos batería.', [['todas', 'Todas'], ['pocas', 'Pocas'], ['nada', 'Ninguna']]),
       el('h2', {}, 'Estudio'), llave('trad', 'Traducción a la vista', 'Sin tocar «¿qué dice?».'), llave('tec', 'Hablar con el micrófono del teclado', 'En vez del botón 🎙️.'), escoge1('tope', 'Tarjetas por repaso', null, [[10, '10'], [20, '20'], [40, '40']]),
-      el('h2', {}, 'La app'), instalar ? el('button', { class: 'btn prim', type: 'button', onclick: () => { instalar.prompt(); instalar = null; } }, 'Instalar en el celular') : el('p', { class: 'instr' }, 'Para instalarla: menú ⋮ de Chrome → «Agregar a la pantalla principal».'), c, borra, el('p', { class: 'instr' }, 'Borra el avance de este idioma. Antes saca tu código, por si te arrepientes.'),
+      el('h2', {}, 'La app'), comoInstalar(), c, borra, el('p', { class: 'instr' }, 'Borra el avance de este idioma. Antes saca tu código, por si te arrepientes.'),
       el('p', { class: 'cred', html: 'Voces: Kokoro-82M (Apache 2.0). Repaso: ts-fsrs (MIT). Ilustraciones generadas con IA.' }));
   }
-  let instalar = null;
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; });
-
   function ruta() {
     calla(); const [, , , a, b, c] = location.hash.split('/'), enLec = a === 'leccion';
     document.body.classList.toggle('en-leccion', enLec);
@@ -881,6 +893,7 @@
       const a = avanceDe(c), hay = c.niveles.some(n => n.archivo);
       p.append(el('a', { class: 'pais', href: '#/' + c.codigo }, el('img', { src: c.portada, alt: '', loading: 'lazy' }), el('div', {}, el('small', {}, c.saludo), el('b', {}, c.nombre), el('span', { class: 'tramo' }, 'CASA', icono('avion'), c.destino.codigo), el('span', { class: 'estado' + (hay ? '' : ' no') }, !hay ? 'Próximamente' : a.ratos ? 'Continuar el viaje' : 'Embarcando'))));
     });
+    if (!instalada()) p.append(comoInstalar());
     return p;
   }
   function niveles(c) {

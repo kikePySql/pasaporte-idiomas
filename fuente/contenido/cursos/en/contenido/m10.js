@@ -38,7 +38,7 @@ GUIA.modulos.push({
     { id: 'shesister', t: 'She’s my sister.', suena: 'shiis mai SÍS-ter', es: 'Es mi hermana.', img: '👭' },
     { id: 'havebro', t: 'I have two brothers.', suena: 'ai jav tuu BRÁ-ders', es: 'Tengo dos hermanos.', img: '✌️' }
   ],
-  conocidas: ['he', 'he’s', 'she', 'his', 'her', 'have', 'has', 'mom', 'dad', 'name', 'who', 'Luna', 'Sofía', 'Max'],   // salen en el paso 4
+  conocidas: ['he', 'he’s', 'she', 'his', 'her', 'have', 'has', 'mom', 'dad', 'name', 'who', 'daughters', 'Luna', 'Sofía', 'Max'],   // salen en el paso 4
   bloques: [
     '<h2>Mira las fotos</h2>',
     { tipo: 'escena', titulo: 'Las fotos de la pared', img: 'e10', alt: 'Cuatro fotos enmarcadas: la mamá, el papá, el hermano y la hermana',
@@ -65,7 +65,8 @@ GUIA.modulos.push({
 <h3>Para contar más</h3>
 <p><span class="say">I have</span> tengo · <span class="say">she has</span> ella tiene · <span class="say">he has</span> él tiene</p>
 <p><span class="say">his name</span> el nombre de él · <span class="say">her name</span> el nombre de ella</p>
-<p><span class="say">mom</span> mamá · <span class="say">dad</span> papá · <span class="say">who</span> quién</p>`,
+<p><span class="say">mom</span> mamá · <span class="say">dad</span> papá · <span class="say">who</span> quién</p>
+<p><span class="say">daughter</span> hija · <b>daughters</b> hijas (dos o más llevan <b>s</b>)</p>`,
 
     '<h2>Arma un perfil</h2>',
     { tipo: 'formulario', titulo: 'Un perfil en línea', cabeza: 'My profile', instr: 'Lee lo que cuenta Maya y llena su perfil, en inglés o con números.', cierre: '¡Perfil listo! Entendiste quién es Maya y quién es su familia.',
