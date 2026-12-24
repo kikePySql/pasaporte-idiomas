@@ -87,6 +87,7 @@ GUIA.guias = [
       { m: 'm13', k: 'oye', t: 'Can I have your last name, please?', voz: 2, q: '¿Qué te piden?', ops: ['Tu apellido', 'Tu nombre', 'Tu pasaporte'], por: '<b>Last name</b> es el apellido. El nombre es <b>first name</b>.' },
       { m: 'm13', k: 'escribe', es: 'Tengo una hermana.', t: 'I have a sister.', alt: ['I have one sister', 'I have 1 sister'], por: 'Lo que tienes va con <b>I have</b>, y «una hermana» es <b>a sister</b>.' }] }
 ];
+GUIA.guias.push(...GUIA.a1);   // el nivel A1: n5-londres.js … n9-sidney.js
 /* lo que sigue después: solo se anuncia */
-GUIA.vienen = [['Londres', 'Tu casa y tu barrio'], ['San Francisco', 'Lo que haces ahora y lo que sabes hacer'], ['Toronto', 'Comer afuera y hacer mercado'], ['Dublín', 'Contar lo que ya pasó'], ['Sídney', 'Planes y viajes']];
+GUIA.vienen = [];
 (() => { const orden = GUIA.guias.flatMap(g => g.temas.map(t => t.m)); GUIA.modulos.sort((a, b) => orden.indexOf(a.id) - orden.indexOf(b.id)); GUIA.modulos.find(m => m.id === 'm13').titulo = 'Un día en la ciudad'; })();
