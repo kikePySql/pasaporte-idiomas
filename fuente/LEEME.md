@@ -44,6 +44,7 @@ Modelo: `contenido/cursos/en/contenido/m04.js`. Además de `bloques`, cada tema 
 - `estampas`: una por rato. `t` es una frase con audio.
 - `teoria`: `formas` (molde, explicación, ejemplo) y `ojo` (en qué fijarse).
 - `postales`: dos, con `glos` y `preg` (la correcta va de primera; la app las baraja).
+- Lo curioso de cada postal (un dato del lugar y el origen de una palabra) va aparte: `zx-datos-a0.js` y `nz-datos-a1.js`, por tema y número de postal. Toda postal debe tenerlo, y cada dato se comprueba antes y se anota en `FUENTES-POSTALES.md`: abundan los mitos.
 
 Juegos nuevos en `motor/idioma.js`: `tablero` (reconocer números, letras, días…), `formulario`, `letreros` y `prueba` (se pasa con 70 %).
 

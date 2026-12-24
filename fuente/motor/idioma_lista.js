@@ -61,6 +61,7 @@ G.modulos.forEach(m => {
     if (!['jpg', 'webp', 'png'].some(e => fs.existsSync(path.join(dir, '..', 'imagenes', p.img + '.' + e)))) avisos.push(`${m.id} (postal): no está la imagen imagenes/${p.img}.jpg`);
     const g = new Set((p.glos || []).flatMap(x => trozos(x[0])).concat(trozos(`the a an it's i i'm you my your is are has in on at of by from this and friend ${(G.modulos.flatMap(x => x.postales || []).map(x => x.de).join(' '))}`), p.t.flatMap(f => trozos((f.t.match(/(?<=\w )[A-Z][a-z]+/g) || []).join(' ')))));   // palabras de apoyo y nombres propios
     p.t.forEach(f => { suena(f.t, p.voz || 0); const s = trozos(f.t).filter(x => !sabidas.has(x) && !g.has(x)); if (s.length) avisos.push(`${m.id} (postal «${p.n}»): sin enseñar ni en el glosario: ${s.join(', ')}`); });
+    [p.dato, p.palabra].forEach(d => { if (!d || !d.t || !d.es || !d.mas) avisos.push(`${m.id} (postal «${p.n}»): le falta el dato del lugar o la palabra con historia`); else { suena(d.t, p.voz || 0); if (d.n) suena(d.n, p.voz || 0); } });
     g.forEach(x => sabidas.add(x));
   });
   // los <span class="say"> de cualquier texto

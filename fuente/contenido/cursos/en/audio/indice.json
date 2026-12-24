@@ -1637,7 +1637,8 @@
 "0": "d60174f0f495.mp3"
 },
 "orange": {
-"0": "6b3f4d533c26.mp3"
+"0": "6b3f4d533c26.mp3",
+"1": "7ef7f908b48a.mp3"
 },
 "gray": {
 "0": "16cd76e41a00.mp3"
@@ -2315,7 +2316,8 @@
 "0": "c93eea17b746.mp3"
 },
 "wife": {
-"0": "81838fc5c331.mp3"
+"0": "81838fc5c331.mp3",
+"2": "8f772ae14382.mp3"
 },
 "husband": {
 "0": "b4b95230846b.mp3"
@@ -6834,5 +6836,389 @@
 },
 "hello, this is alex.": {
 "0": "30631d27b331.mp3"
+},
+"there's an old coffee house in new york history. people buy and sell there!": {
+"0": "36053dabf6b8.mp3"
+},
+"coffee is an arabic word!": {
+"0": "d7e21c8ad9fe.mp3"
+},
+"the lakes in central park are not natural!": {
+"1": "f987a930ada8.mp3"
+},
+"in the fall, the leaves fall.": {
+"1": "01b5efcddcc1.mp3"
+},
+"fall": {
+"1": "e3f319c8bf7c.mp3"
+},
+"in winter, people skate on the lake. it's an old tradition!": {
+"1": "4e4e038f5ac6.mp3"
+},
+"a blizzard is a big snowstorm.": {
+"1": "909a3fe0b2d7.mp3"
+},
+"blizzard": {
+"1": "d928822656d9.mp3"
+},
+"my book is late, and it's okay. it's free!": {
+"0": "d862b9744000.mp3"
+},
+"a library is not a bookstore!": {
+"0": "3b8c5ccfaaf4.mp3"
+},
+"look! twenty-one elephants are on the bridge!": {
+"0": "b49b45947cd2.mp3"
+},
+"brooklyn is a dutch name.": {
+"0": "067d857f76dd.mp3"
+},
+"brooklyn": {
+"0": "daeaccd9eef0.mp3"
+},
+"this building has its own zip code: 10118.": {
+"0": "3326e5b613e1.mp3"
+},
+"sky and scraper: it scrapes the sky!": {
+"0": "f5b2cefa413f.mp3"
+},
+"skyscraper": {
+"0": "a0f53b5202eb.mp3"
+},
+"look at the stars! east is west, and west is east.": {
+"2": "151438c826f7.mp3"
+},
+"an old clock is a bell!": {
+"2": "10225e090f31.mp3"
+},
+"clock": {
+"2": "a7597f2802a7.mp3"
+},
+"the statue is green now, but the metal is brown.": {
+"2": "63d7d36022ab.mp3"
+},
+"an umbrella is a little shadow.": {
+"2": "61194ba29780.mp3"
+},
+"the harlem globetrotters are not from harlem. they're from chicago!": {
+"1": "ac193370e48b.mp3"
+},
+"basket and ball: it's easy!": {
+"1": "ca8804b2144f.mp3"
+},
+"basketball": {
+"1": "25cf75d33b34.mp3"
+},
+"the first roller coaster here is from 1884. it's five cents!": {
+"1": "a3a03ee236f8.mp3"
+},
+"a hot dog is not a dog!": {
+"1": "f948858d15fa.mp3"
+},
+"hot dog": {
+"1": "54e80aa8b972.mp3"
+},
+"the lions have good names for a bad day.": {
+"2": "70136381ca02.mp3"
+},
+"friend and free are family!": {
+"2": "07c37a38f01c.mp3"
+},
+"friend": {
+"2": "23df1cbcfa3f.mp3"
+},
+"there are millions of books under the park next door!": {
+"2": "69a775bc60f7.mp3"
+},
+"an old pen is a feather.": {
+"2": "ce07b307a386.mp3"
+},
+"the front of this building is only two meters wide!": {
+"0": "aeda4b487583.mp3"
+},
+"taxi is a short word for a long word.": {
+"0": "44b6bcece6e8.mp3"
+},
+"the last train here is a turkey train!": {
+"0": "9999653928cb.mp3"
+},
+"flower and flour have the same sound.": {
+"0": "daead3e810cc.mp3"
+},
+"flower": {
+"0": "ce6499b9a990.mp3"
+},
+"soho is a short name: south of houston street.": {
+"1": "0f6403b6042c.mp3"
+},
+"the dollar is from a small town in europe.": {
+"1": "cc853616ff72.mp3"
+},
+"dollar": {
+"1": "87c667b63b75.mp3"
+},
+"the first tree here is from the workers.": {
+"1": "c5d450872fe0.mp3"
+},
+"santa claus has a dutch name.": {
+"1": "333e14da95df.mp3"
+},
+"santa claus": {
+"1": "3a4efc1905d9.mp3"
+},
+"there is a famous baseball song. the writer is on the subway!": {
+"1": "e07cd3d92fc3.mp3"
+},
+"i'm a baseball fan!": {
+"1": "f1f4b381d7ff.mp3"
+},
+"fan": {
+"1": "bdae50230bc0.mp3"
+},
+"there's a famous movie from these streets: west side story.": {
+"1": "34ec1f69ad8e.mp3"
+},
+"ok is an old joke!": {
+"1": "45d551548561.mp3"
+},
+"ok": {
+"1": "86fb6dabc64c.mp3"
+},
+"the flowers are here for one or two weeks. then, goodbye!": {
+"0": "220eec28f1ae.mp3"
+},
+"one cherry, two cherries.": {
+"0": "88ce9099071e.mp3"
+},
+"cherry": {
+"0": "256ab8dc5ad8.mp3"
+},
+"the big day is july second, not july fourth!": {
+"0": "f7e131a96169.mp3"
+},
+"a cookie is a little cake.": {
+"0": "b153b81a4b27.mp3"
+},
+"there's a restaurant here from 1920. it's still open!": {
+"2": "d8577fba057b.mp3"
+},
+"ketchup is an asian word.": {
+"2": "132fb11a5ce3.mp3"
+},
+"ketchup": {
+"2": "14e93b457c0a.mp3"
+},
+"dumbo is not an elephant here!": {
+"2": "7e05c4d66611.mp3"
+},
+"in old english, a wife is a woman.": {
+"2": "176c643a05db.mp3"
+},
+"this park and central park have the same two fathers.": {
+"2": "87cfdc98930e.mp3"
+},
+"sandwich is a man, a town and my lunch!": {
+"2": "92092d3cdc54.mp3"
+},
+"sandwich": {
+"2": "3995fbb95668.mp3"
+},
+"there's a famous jazz club under the street. it's from 1935!": {
+"2": "cc143f091a31.mp3"
+},
+"first, jazz is a baseball word!": {
+"2": "8d69de25dba0.mp3"
+},
+"jazz": {
+"2": "b26a7ff16413.mp3"
+},
+"the ferry is free, seven days a week.": {
+"1": "d7aff2e53d02.mp3"
+},
+"break and fast: it's my first food of the day.": {
+"1": "0fe5f760e3a1.mp3"
+},
+"breakfast": {
+"1": "6e3d229c0742.mp3"
+},
+"the streets are not east to west. they have an angle!": {
+"1": "44372d4459c6.mp3"
+},
+"manhattan is an old lenape name.": {
+"1": "f025f7bad175.mp3"
+},
+"manhattan": {
+"1": "444b7bb73d72.mp3"
+},
+"new york has a nickname: the big apple!": {
+"0": "f959eaa01356.mp3"
+},
+"goodbye is a very long phrase!": {
+"0": "b8d2eef63500.mp3"
+},
+"there are seven hundred languages in new york. now you speak one more!": {
+"1": "48e38f2d9a28.mp3"
+},
+"pass and port: you can go!": {
+"1": "5363a0d4eaa3.mp3"
+},
+"every august, there's a big party in my street. two million people come!": {
+"3": "042c56504e60.mp3"
+},
+"a window is an eye for the wind.": {
+"3": "008a84742df1.mp3"
+},
+"there's a famous cat in london. his name is larry and he works for the government!": {
+"4": "92a7946b563b.mp3"
+},
+"the detective is looking for a clue.": {
+"4": "41a079137a79.mp3"
+},
+"clue": {
+"4": "a846b2e18000.mp3"
+},
+"one night in 1952, a bus jumped over this bridge!": {
+"3": "53ad89fc0571.mp3"
+},
+"a bus is for everybody.": {
+"3": "54d3961169c8.mp3"
+},
+"on christmas day, some people swim in this cold lake. they love it!": {
+"4": "094c845cbbea.mp3"
+},
+"people drink tea in every country.": {
+"4": "27712857021f.mp3"
+},
+"an orange is orange!": {
+"1": "ac7a3e7ea3f9.mp3"
+},
+"this hill was too steep for cars, so in 1922 they made eight turns.": {
+"0": "bce43c23bcbe.mp3"
+},
+"i always wear jeans.": {
+"0": "b0fe1e51396d.mp3"
+},
+"in 1989 there was a big earthquake. then the sea lions came here!": {
+"1": "161b4dd66a50.mp3"
+},
+"a muscle is a little mouse!": {
+"1": "c858be786af7.mp3"
+},
+"muscle": {
+"1": "42553811d295.mp3"
+},
+"the trees here drink the fog!": {
+"0": "1b2378cbd52a.mp3"
+},
+"a daisy opens in the morning, like an eye.": {
+"0": "7813cd8e5d80.mp3"
+},
+"daisy": {
+"0": "a25d0430b2df.mp3"
+},
+"you can walk outside, on the top of the tower. i don't want to!": {
+"2": "ae3689b2481a.mp3"
+},
+"toronto is a mohawk word.": {
+"2": "5b8f7016853c.mp3"
+},
+"toronto": {
+"2": "9dccd054f478.mp3"
+},
+"in the 1920s, this was the jewish market. now you can find food from every country.": {
+"1": "942ef340824b.mp3"
+},
+"good soup makes me feel better.": {
+"1": "ef04efd2e865.mp3"
+},
+"restaurant": {
+"1": "0aa267fb0eac.mp3"
+},
+"this market was the city hall from 1845 to 1899.": {
+"2": "50b274aab9cc.mp3"
+},
+"the apples are cheap today!": {
+"2": "df9e7abaeaaa.mp3"
+},
+"under the city there are thirty kilometres of shops. it's warm there!": {
+"1": "5e2968de1c0f.mp3"
+},
+"canada was the word for a village.": {
+"1": "757951ca0757.mp3"
+},
+"canada": {
+"1": "ae2cfd1f6448.mp3"
+},
+"people paid half a penny to walk here. that's the name of the bridge!": {
+"3": "90bc8535fc77.mp3"
+},
+"dublin is a black pool!": {
+"3": "4b72f37e8dbc.mp3"
+},
+"dublin": {
+"3": "4f6421b69ac3.mp3"
+},
+"harry potter was here! you can see these cliffs in the sixth film.": {
+"4": "c207fc695262.mp3"
+},
+"whiskey is the water of life!": {
+"4": "3b6d9ac347a0.mp3"
+},
+"whiskey": {
+"4": "4861402b90df.mp3"
+},
+"the man who wrote dracula was from dublin. he never went to transylvania!": {
+"3": "35221c3b0ef2.mp3"
+},
+"the lord of the castle had the bread.": {
+"3": "a6fad87a104b.mp3"
+},
+"lord": {
+"3": "6fd61cb30819.mp3"
+},
+"there's an old harp in this library. you can see it on the irish euro!": {
+"4": "8aded2fd53f4.mp3"
+},
+"a slogan was very loud!": {
+"4": "1ef7e6c7bea6.mp3"
+},
+"slogan": {
+"4": "eb78a279e12a.mp3"
+},
+"the roof is from one big ball. it has more than a million tiles!": {
+"3": "c740359fd96f.mp3"
+},
+"kangaroo doesn't mean: i don't know!": {
+"3": "78a782bac48a.mp3"
+},
+"kangaroo": {
+"3": "1bcf02fcfa05.mp3"
+},
+"on hot days, the bridge is taller! we call it the coathanger.": {
+"4": "a133cd85cff1.mp3"
+},
+"let's take a selfie with the bridge!": {
+"4": "38caf1864ab6.mp3"
+},
+"selfie": {
+"4": "1f467b4f7004.mp3"
+},
+"the swimmers in this club are the icebergs. they swim in winter too!": {
+"3": "ea0afc5aa33c.mp3"
+},
+"bondi is the sound of the waves.": {
+"3": "c84168f7e291.mp3"
+},
+"bondi": {
+"3": "dd520a2ca28e.mp3"
+},
+"the white parrots here can open the bins. they learn from their friends!": {
+"4": "cf6472b8abdf.mp3"
+},
+"barbecue is a word from the caribbean.": {
+"4": "9dba25b191ba.mp3"
+},
+"the navy didn't like this color. they wanted a black and yellow bridge!": {
+"1": "396e13336bfa.mp3"
 }
 }

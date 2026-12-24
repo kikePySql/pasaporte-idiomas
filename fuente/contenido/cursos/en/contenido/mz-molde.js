@@ -6,6 +6,12 @@
    arma: [título, [[es, t, ficha que sobra, pista, alt]]] · dic y habla: [t, es, alt]
    mis: { t, img, alt, n, e, voz, meta, ini, nodos: { id: [t, es, [[t, es, destino] o [t, es, null, por qué no]]] o final: [t, es, 'fin', cierre] } } */
 GUIA.a1 = [];
+// Lo curioso de cada postal (zx-datos-a0.js y nz-datos-a1.js): se pega a la postal que ya existe, por tema y número
+GUIA.curiosidades = L => Object.entries(L).forEach(([k, [t, es, mas, pal, pes, pt, ptes, pmas]]) => {
+  const [m, i] = k.split('-'), p = (GUIA.modulos.find(x => x.id === m) || { postales: [] }).postales[i];
+  if (!p) throw new Error('curiosidades: no existe la postal ' + k);
+  p.dato = { t, es, mas }; p.palabra = { n: pal, sig: pes, t: pt, es: ptes, mas: pmas };
+});
 GUIA.tema = o => {
   const f = ([t, es, alt]) => Object.assign({ t, es }, alt ? { alt: [].concat(alt) } : {}), fichas = t => t.replace(/[.,!?]/g, '').split(' '), DOS = [[26, 26], [74, 26], [26, 74], [74, 74]];
   const nodos = {}; Object.entries(o.mis.nodos).forEach(([k, [t, es, ops, cierre]]) => { nodos[k] = ops === 'fin' ? { t, es, fin: k, cierre } : { t, es, ops: ops.map(([a, b, va, no]) => (va ? { t: a, es: b, a: va } : { t: a, es: b, no })) }; });

@@ -156,7 +156,7 @@
   /* ——— guías, temas y partes ———
      Una guía (GUIA.guias) junta temas de un mismo lugar; un tema es un módulo con sus tres partes (ratos). El avance usa las mismas claves de siempre
      (E.w por juego, E.ratos por parte, E.post por postal), así que lo que alguien ya llevaba sigue contando. E.jefes guarda las peleas. */
-  E.post = E.post || {}; E.jefes = E.jefes || {};
+  E.post = E.post || {}; E.dato = E.dato || {}; E.jefes = E.jefes || {};
   const GS = G.guias, mision = id => G.modulos.find(m => m.id === id), guiaDe = id => GS.find(g => g.temas.some(t => t.m === id)), dato = id => guiaDe(id).temas.find(t => t.m === id), num = id => { const g = guiaDe(id); return `${GS.indexOf(g) + 1}.${g.temas.findIndex(t => t.m === id) + 1}`; };
   const hecho = (m, r) => !!E.ratos[`${m}-${r}`], esJuego = b => b && typeof b === 'object';
   const pasosDe = m => { const p = []; m.bloques.forEach(b => { if (typeof b === 'string' && /^\s*<h2>/.test(b)) p.push([b]); else if (p.length) p[p.length - 1].push(b); }); return p; };
@@ -273,15 +273,15 @@
   }
 
   /* ——— postal: un texto corto para leer ——— */
-  const tarjeta = (m, p) => (p.tiene ? el('a', { class: 'tarj' + (leida(p) ? '' : ' nueva'), href: `#postal-${m.id}-${p.k}` }, pega(p), el('span', {}, p.n, el('small', {}, leida(p) ? 'Leída' : `De ${p.de}, sin leer`))) : el('div', { class: 'tarj no' }, pega(p), el('span', {}, icono('candado'), p.falta)));
+  const tarjeta = (m, p) => (p.tiene ? el('a', { class: 'tarj' + (leida(p) ? '' : ' nueva'), href: `#postal-${m.id}-${p.k}` }, pega(p), el('span', {}, p.n, el('small', {}, leida(p) ? (E.dato[p.img] ? 'Leída' : 'Leída, y ahora trae un dato') : `De ${p.de}, sin leer`))) : el('div', { class: 'tarj no' }, pega(p), el('span', {}, icono('candado'), p.falta)));
   function postal(idM, k) {
     const m = mision(idM), p = m && postales(m)[k]; if (!p || !p.tiene) { location.hash = '#pasaporte'; return el('div'); }
-    const g = guiaDe(idM); prepara(p);
+    const g = guiaDe(idM); prepara(p); if (leida(p) && !E.dato[p.img]) { E.dato[p.img] = 1; guarda(); }
     const lineas = p.t.map(f => { const b = quedice(f.es); return el('div', { class: 'linea' }, el('button', { class: 'frase', type: 'button', onclick: () => di(f.t, null, false, p.voz || 0) }, f.t), b); });
     const lee = q => { lineas.forEach((l, j) => l.classList.toggle('suena', j === q)); if (q >= lineas.length) return; di(p.t[q].t, null, false, p.voz || 0); trasAudio = () => setTimeout(() => { if (caja.isConnected) lee(q + 1); }, 350); };
     const zona = el('div', { class: 'preg' }); let bien = 0;
     const acaba = () => {
-      const nueva = !leida(p), otra = postales(m)[k + 1]; E.post[p.img] = Date.now(); actividad(); guarda();
+      const nueva = !leida(p), otra = postales(m)[k + 1]; E.post[p.img] = Date.now(); E.dato[p.img] = 1; actividad(); guarda();
       zona.append(el('p', { class: 'estampa' }, otra && nueva ? `¡La entendiste! Te llegó otra postal: ${otra.n}.` : '¡La entendiste!'), el('div', { class: 'fila centro' }, otra ? el('a', { class: 'btn prim', href: `#postal-${m.id}-${k + 1}` }, 'Leer la otra postal') : null, el('a', { class: 'btn', href: `#pasaporte-${m.id}` }, 'Verla en el pasaporte')));
       if (nueva) { sonido('logro'); fiesta(); }
     };
@@ -290,9 +290,15 @@
       baraja(x.ops).forEach(o => { const b = el('button', { class: 'btn', type: 'button', onclick: () => { if (lista) return; if (o === ok) { lista = true; b.classList.add('bien'); sonido('ok'); if (++bien === p.preg.length) acaba(); } else { b.classList.add('mal'); b.disabled = true; sonido('mal'); } } }, o); ops.append(b); });
       zona.append(el('p', {}, el('b', {}, x.q)), ops);
     });
+    // lo curioso: quien manda la postal cuenta algo del lugar y de dónde salió una palabra (las de despedida son de todos: habla quien pone la voz)
+    const quien = p.de === 'todos' ? ['Emma', 'Leo'][p.voz] : p.de, clave = quien.toLowerCase(), pegada = IMGS['estampa-' + clave], cara = pegada || IMGS['p-' + clave];
+    const cuenta = (tit, d, ...antes) => el('section', { class: 'curio' }, el('h2', {}, tit), ...antes, el('div', { class: 'dice' },
+      el('button', { class: 'cara' + (pegada ? '' : ' escena'), type: 'button', 'aria-label': `Oír a ${quien}`, style: `background-image:url("${cara}")`, onclick: () => di(d.t, null, false, p.voz || 0) }),
+      el('div', { class: 'globo' }, el('button', { class: 'frase', type: 'button', onclick: () => di(d.t, null, false, p.voz || 0) }, d.t), el('span', { class: 'id-es' }, d.es))), el('p', { html: d.mas }));
+    const w = p.palabra, curio = [cuenta(`${quien} te cuenta del lugar`, p.dato), cuenta('Una palabra con historia', w, el('button', { class: 'palabron', type: 'button', onclick: () => di(w.n, null, false, p.voz || 0) }, w.n, el('small', {}, w.sig)))];
     const caja = el('div', { class: 'hoja-t postal' }, el('div', { class: 'vista' + (dorado(m) ? ' brilla' : '') }, pega(p)),
       el('div', { class: 'carta' }, el('div', { class: 'enc' }, el('div', {}, el('small', {}, `De ${p.de}${E.nombre ? ` para ${E.nombre}` : ''}`), el('h1', {}, p.n)), el('span', { class: 'estampilla', html: marca })), ...lineas),
-      el('div', { class: 'fila' }, el('button', { class: 'btn prim', type: 'button', onclick: () => lee(0) }, 'Oír toda la postal')),
+      el('div', { class: 'fila' }, el('button', { class: 'btn prim', type: 'button', onclick: () => lee(0) }, 'Oír toda la postal')), ...curio,
       el('details', {}, el('summary', {}, `Palabras de esta postal (${p.glos.length})`), el('dl', { class: 'glos' }, p.glos.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]))), el('h2', {}, '¿Qué entendiste?'), zona);
     return el('div', { class: 'guia-v' }, tope(g), menu(g, idM), caja);
   }
