@@ -199,13 +199,30 @@
   const coma = () => (E.nombre ? ', ' + E.nombre : '');
 
   /* ——— portada: por dónde vas y las guías ——— */
-  const NIVELES = [['a0', 'Primer viaje: Nueva York', 'Para empezar sin saber nada (nivel A0). Cada guía es un lugar de la ciudad, con varios temas y un jefe al final.'], ['a1', 'Segundo viaje: cinco ciudades', 'Para hablar de tu vida, de ayer y de tus planes (nivel A1). Conviene ir en orden, pero puedes abrir la que quieras.']];
+  const NIVELES = { a0: { n: 'A0', t: 'Desde cero', lugar: 'Nueva York', d: 'Para empezar sin saber nada: saludar, pedir, preguntar y moverte. Cada guía es un lugar de la ciudad y termina con un jefe.' }, a1: { n: 'A1', t: 'Ya te defiendes', lugar: 'Cinco ciudades', d: 'Para cuando ya terminaste el A0: hablar de tu vida, de ayer y de tus planes. Cada guía es una ciudad distinta y termina con un jefe.' } };
   const nivelDe = g => ((G.a1 || []).includes(g) ? 'a1' : 'a0');
   // el vuelo va primero a Nueva York (A0) y después a Sídney, con una parada por tema
   function mapa() {
     const av = niv => { const ms = GS.filter(g => nivelDe(g) === niv).flatMap(g => g.temas.map(t => mision(t.m))); return [ms.reduce((a, m) => a + m.ratos.filter((x, k) => hecho(m.id, k)).length, 0), ms.reduce((a, m) => a + m.ratos.length, 0)]; };
     const [h0, t0] = av('a0'), [h1, t1] = av('a1');
     return t1 && (h0 >= t0 || h1 > 0) ? vuelo(h1, t1, 'Sídney', C.destino.ciudad) : vuelo(h0, t0, C.destino.ciudad, 'Casa');
+  }
+  const rotulo = niv => el('span', { class: 'sello-n ' + niv }, NIVELES[niv].n);
+  // los dos niveles son dos tiquetes: se toca uno y salen solo sus guías. Abre en el nivel por donde va la persona
+  let nivelVisto = null;
+  function niveles(actual) {
+    const caja = el('section', { class: 'niveles' }), pinta = () => {
+      const niv = nivelVisto || nivelDe(actual), N = NIVELES[niv];
+      caja.className = 'niveles ' + niv;
+      caja.replaceChildren(el('h2', {}, 'Escoge tu nivel'), el('div', { class: 'tiquetes' }, Object.entries(NIVELES).map(([k, x]) => {
+        const ts = GS.filter(g => nivelDe(g) === k).flatMap(g => g.temas), ya = ts.filter(t => completaM(mision(t.m))).length;
+        return el('button', { class: 'tiquete ' + k, type: 'button', 'aria-pressed': String(k === niv), onclick: () => { nivelVisto = k; pinta(); caja.querySelector('.tiquete.' + k).focus({ preventScroll: true }); } },
+          el('strong', {}, x.n), el('span', {}, el('b', {}, x.t), el('small', {}, x.lugar), barra(ya / ts.length, `Avance del ${x.n}`), el('small', {}, `${ya} de ${ts.length} temas`)));
+      })), el('p', { class: 'nota' }, N.d),
+      el('ol', { class: 'guias' }, GS.map((g, i) => (nivelDe(g) !== niv ? null : el('li', {}, el('a', { class: 'lugar', href: `#guia-${g.id}`, 'data-lugar': g.id }, el('span', { class: 'foto' }, el('img', { src: IMGS[g.img], alt: '', loading: 'lazy' }), rotulo(niv), vencido(g) ? el('span', { class: 'superada' }, icono('ya'), 'Jefe vencido') : null),
+        el('span', { class: 'lt' }, el('small', {}, `Guía ${i + 1} · ${g.lugar}`), el('b', {}, g.t), el('span', {}, g.d), barra(avGuia(g), g.t), el('small', {}, `${g.temas.length} temas · ${JEFES[g.id].n} al final`))))))));
+    };
+    pinta(); return caja;
   }
   function inicio() {
     const s = sigueEn(), hay = puntos() > 0, r = racha(), v = vencidas().length;
@@ -216,17 +233,14 @@
       el('a', { class: 'grande', href: va.href }, el('span', {}, el('b', {}, va.a), el('small', {}, va.b)), icono('sig')),
       hay ? el('div', { class: 'cifras' }, el('div', {}, el('b', {}, String(aprendidas())), el('small', {}, 'palabras y frases')), el('a', { href: '#pasaporte' }, el('b', {}, `${cuenta()} de ${total()}`), el('small', {}, 'en tu pasaporte')), el('div', {}, el('b', {}, String(r.n)), el('small', {}, r.n === 1 ? 'día seguido' : 'días seguidos'))) : null),
       v ? el('a', { class: 'invita', href: '#repaso' }, icono('repaso'), el('span', {}, el('b', {}, v === 1 ? 'Tienes 1 palabra por repasar' : `Tienes ${v} palabras por repasar`), el('small', {}, 'Un par de minutos, para que no se te olviden.')), icono('sig')) : null,
-      ...NIVELES.map(([niv, titulo, nota]) => el('section', {}, el('h2', {}, titulo), el('p', { class: 'nota' }, nota),
-        el('ol', { class: 'guias' }, GS.map((g, i) => (nivelDe(g) !== niv ? null : el('li', {}, el('a', { class: 'lugar', href: `#guia-${g.id}`, 'data-lugar': g.id }, el('span', { class: 'foto' }, el('img', { src: IMGS[g.img], alt: '', loading: 'lazy' }), vencido(g) ? el('span', { class: 'superada' }, icono('ya'), 'Jefe vencido') : null),
-          el('span', { class: 'lt' }, el('small', {}, `Guía ${i + 1} · ${g.lugar}`), el('b', {}, g.t), el('span', {}, g.d), barra(avGuia(g), g.t), el('small', {}, `${g.temas.length} temas · ${JEFES[g.id].n} al final`)))))))),
-      ));
+      niveles(s.g || guiaDe(s.m.id)));
   }
 
   /* ——— una guía: sus temas, su jefe y su hoja ——— */
   function guia(id) {
     const g = GS.find(x => x.id === id), i = GS.indexOf(g), q = E.jefes[g.id] || {}, j = JEFES[g.id], sig = g.temas.map(t => mision(t.m)).find(m => avTema(m) < 1) || mision(g.temas[0].m), hay = g.temas.some(t => avTema(mision(t.m)) > 0);
     const cv = el('canvas', { class: 'arena', role: 'img', 'aria-label': j.n }); setTimeout(() => cv.isConnected && ARENA(cv, j), 0);
-    return el('div', { class: 'pag' }, atras('Guías', '#'), el('h1', {}, g.t), el('p', { class: 'nota' }, `Guía ${i + 1} · ${g.lugar}. ${g.d}`),
+    return el('div', { class: 'pag' }, atras('Guías', '#'), el('h1', {}, g.t), el('p', { class: 'nota' }, rotulo(nivelDe(g)), ` Guía ${i + 1} · ${g.lugar}. ${g.d}`),
       el('div', { class: 'dos' }, el('div', {},
         el('a', { class: 'abre-g', href: `#tema-${sig.id}` }, el('img', { src: IMGS[g.img], alt: '' }), el('span', { class: 'gt' }, el('b', {}, hay ? 'Seguir la guía' : 'Empezar la guía'), el('small', {}, `${num(sig.id)} · ${sig.titulo}`)), icono('sig')),
         el('ol', { class: 'temas' }, g.temas.map(t => { const m = mision(t.m), v = avTema(m); return el('li', {}, el('a', { href: `#tema-${m.id}` }, el('span', { class: 'un' }, v >= 1 ? icono('ya') : num(m.id)), el('span', { class: 'ut' }, el('b', {}, m.titulo), el('small', {}, t.que), barra(v, m.titulo)))); }))),
@@ -357,7 +371,8 @@
     const limpio = (E.nombre || 'viajero').normalize('NFD').replace(/[^A-Za-z ]/g, '').trim().toUpperCase().replace(/ +/g, '<') || 'VIAJERO', caja = el('div', { class: 'pag pasap' }, el('h1', {}, 'Tu pasaporte'),
       el('section', { class: 'libreta' }, el('div', { class: 'emblema', html: marca }), el('div', {}, el('small', {}, 'Nombre'), el('b', {}, E.nombre || 'Sin nombre todavía'), el('small', {}, 'Destino'), el('b', {}, C.destino.ciudad), el('small', {}, 'Colección'), el('b', {}, `${cuenta()} de ${total()}`)), el('code', { 'aria-hidden': 'true' }, `P<EN<<${limpio}`.padEnd(30, '<').slice(0, 30) + '\n' + `A0${C.destino.codigo}${String(cuenta()).padStart(3, '0')}`.padEnd(30, '<'))),
       el('p', { class: 'nota' }, 'Cada parte que terminas te da una estampa; cada tema, una postal; cada jefe, su carta. El sello dorado sale cuando las palabras del tema te duran una semana en la memoria.'));
-    GS.forEach(g => {
+    GS.forEach((g, i) => {
+      const niv = nivelDe(g); if (!i || nivelDe(GS[i - 1]) !== niv) caja.append(el('h2', { class: 'corte ' + niv }, rotulo(niv), ` ${NIVELES[niv].t}`, el('small', {}, NIVELES[niv].lugar)));
       const c = el('canvas', { class: 'carta-j' }); RETRATO(c, JEFES[g.id]);
       caja.append(el('section', { class: 'papel', id: 'pas-' + g.id }, el('h2', {}, g.t, el('small', {}, g.lugar)), g.temas.map(t => { const m = mision(t.m); return el('div', { class: 'fila-p', id: 'pas-' + m.id }, el('h3', {}, `${num(m.id)} ${m.titulo}`),
         el('div', { class: 'cromos' }, estampas(m).map(s => (s.tiene ? el('button', { class: 'cromo', type: 'button', 'aria-label': s.n, onclick: () => { di(s.t, null, false, s.voz || 0); dice(s.t, s.es); } }, pega(s)) : el('div', { class: 'cromo no', title: s.falta }, pega(s)))),
