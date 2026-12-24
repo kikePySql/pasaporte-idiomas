@@ -16,7 +16,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MOTOR = os.environ.get('MOTOR') or os.path.join(AQUI, 'motor')
 NODE = os.environ.get('NODE') or next((p for p in [r'C:\Dev\tools\node\node.exe'] if os.path.exists(p)), 'node')
-NOMBRE, CORTO, DESC = 'Pasaporte · Inglés', 'Pasaporte', 'Inglés desde cero, viajando por Nueva York: escuchas, hablas y vences al jefe de cada guía.'
+NOMBRE, CORTO, DESC = 'Pasaporte · Inglés', 'Pasaporte', 'Inglés desde cero, viajando por seis ciudades: escuchas, hablas y vences al jefe de cada guía.'
 
 
 def leer(*p):
@@ -49,21 +49,27 @@ HTML = """<!doctype html>
 """
 SW = """// Guarda la app completa en el celular: funciona sin internet. VERSION cambia sola con el contenido (construir.py).
 // ARCHIVOS lleva la huella de cada archivo: al actualizar solo se baja lo que cambió; lo demás se copia de la versión anterior.
-const VERSION = 'idiomas-@@V@@', ARCHIVOS = @@L@@;
+// LUEGO (fotos y audios de A1) no se exige para instalar: se baja al usarlo, o de a poco cuando la página avisa que ya cargó.
+const VERSION = 'idiomas-@@V@@', ARCHIVOS = @@L@@, LUEGO = @@D@@;
 const llave = a => new URL(a + '?h=' + ARCHIVOS[a], self.registration.scope).href;
 async function instala() {
   const c = await caches.open(VERSION), cola = Object.keys(ARCHIVOS);
   const uno = async () => { while (cola.length) { const a = cola.shift(), k = llave(a); if (await c.match(k)) continue; const vieja = await caches.match(k); if (vieja) { await c.put(k, vieja); continue; }
-    const r = await fetch(new Request(a, { cache: 'reload' })); if (!r.ok) throw new Error(a + ' ' + r.status); await c.put(k, r); } };
+    if (LUEGO.includes(a)) continue; const r = await fetch(new Request(a, { cache: 'reload' })); if (!r.ok) throw new Error(a + ' ' + r.status); await c.put(k, r); } };
   await Promise.all([uno(), uno(), uno(), uno(), uno()]);
 }
+async function baja(c, a) { const r = await fetch(new Request(a, { cache: 'no-cache' })); if (r.ok) await c.put(llave(a), r.clone()); return r; }
+let completando = null;
+async function completa() { const c = await caches.open(VERSION); for (const a of LUEGO) if (!(await c.match(llave(a)))) await baja(c, a); }
+self.addEventListener('message', e => { if (e.data === 'completa') e.waitUntil(completando = completando || completa().catch(() => {}).then(() => { completando = null; })); });
 self.addEventListener('install', e => e.waitUntil(instala().then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('idiomas-') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(caches.open(VERSION).then(async c => {
     const que = new URL(e.request.url).pathname.slice(new URL(self.registration.scope).pathname.length) || './';
-    const r = (ARCHIVOS[que] && await c.match(llave(que), { ignoreVary: true })) || (e.request.mode === 'navigate' && await c.match(llave('index.html')));
+    let r = (ARCHIVOS[que] && await c.match(llave(que), { ignoreVary: true })) || (e.request.mode === 'navigate' && await c.match(llave('index.html')));
+    if (!r && LUEGO.includes(que)) { r = await baja(c, que); if (!r.ok) return r; }
     if (!r) return fetch(e.request);
     const rango = /bytes=(\\d+)-(\\d*)/.exec(e.request.headers.get('range') || '');   // Safari pide el audio por pedazos
     if (!rango) return r;
@@ -150,7 +156,13 @@ def main():
     lista = sorted(os.path.relpath(os.path.join(b, f), app).replace(os.sep, '/') for b, s, fs in os.walk(app) if not ({'.git', 'fuente'} & set(os.path.relpath(b, app).split(os.sep))) for f in fs if f not in ('sw.js', 'README.md') and not f.startswith('.'))   # un archivo que Pages no sirva dañaría la instalación
     marcas = {f: hashlib.sha1(open(os.path.join(app, f), 'rb').read()).hexdigest()[:8] for f in lista}
     huella = hashlib.sha1(json.dumps(marcas).encode()).hexdigest()[:10]
-    escribir(SW.replace('@@V@@', huella).replace('@@L@@', json.dumps({'./': marcas['index.html'], **marcas})), app, 'sw.js')
+    # lo que solo usan las guías de A1 (n5… en contenido/): temas aNN, jefes g5 en adelante y las imágenes que nadie más nombra
+    fuentes = {os.path.basename(f): leer(f) for f in glob.glob(os.path.join(proy, 'cursos', 'en', 'contenido', '*.js'))}
+    a1, resto = (' '.join(t for f, t in fuentes.items() if (f[0] == 'n') == es) for es in (True, False))
+    solo = lambda f: re.search(r'/(a\d\d|jefe-g[5-9])\.mp3$', f) or (f.startswith('img/en/') and (n := f"'{os.path.splitext(os.path.basename(f))[0]}'") in a1 and n not in resto)
+    luego = [f for f in lista if solo(f)]
+    print(f'   para instalar: {sum(os.path.getsize(os.path.join(app, f)) for f in lista if f not in luego)/1048576:.1f} MB · después: {len(luego)} archivos, {sum(os.path.getsize(os.path.join(app, f)) for f in luego)/1048576:.1f} MB')
+    escribir(SW.replace('@@D@@', json.dumps(luego)).replace('@@V@@', huella).replace('@@L@@', json.dumps({'./': marcas['index.html'], **marcas})), app, 'sw.js')
     c = subprocess.run([NODE, '--check', os.path.join(app, 'sw.js')], capture_output=True, text=True, encoding='utf-8')   # si este falla, los celulares se quedan en la versión vieja sin avisar
     if c.returncode:
         sys.exit('sw.js tiene un error:\n' + c.stderr[:800])

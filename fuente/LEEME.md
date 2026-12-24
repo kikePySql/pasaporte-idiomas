@@ -14,7 +14,7 @@ publica GitHub Pages; esta carpeta no entra en la app instalada.
 | Juegos, repaso y chequeo de idiomas | `motor/` (copia de `entorno-dev/scripts/guia-interactiva`) |
 | Cursos | `contenido/cursos.json`, `contenido/portadas/`, `contenido/cursos/<código>/` (`guia.json`, `contenido/*.js`, `imagenes/`, `audio/`) |
 | Paleta OKLCH y contraste | `paleta.py` |
-| Cortar una lámina de 3 × 3 estampas | `recorta_estampas.py` |
+| Pasar las ilustraciones a tamaño de app y cortar las láminas de 3 × 3 estampas | `recorta_estampas.py` |
 
 - **Audios:** se generan con `voces.py` (Kokoro) de `entorno-dev/scripts/guia-interactiva`, apuntando a
   `contenido/cursos/<código>`.
@@ -28,6 +28,12 @@ publica GitHub Pages; esta carpeta no entra en la app instalada.
 Cada guía es un lugar con sus colores (`[data-lugar=g1]` en `app.css`), varios temas y un jefe (`JEFES.g1`). Un tema es un módulo
 (`m01.js`, `s01.js`…) y se ve completo en una página, con tres partes. El banco `preg` tiene al menos 15 preguntas, con la opción
 correcta de primera y `por` (la explicación); salen 10, se vence con 8. El avance usa las claves de siempre: no cambiar los `id`.
+
+## Las guías de A1
+
+`n5-londres.js` a `n9-sidney.js` se escriben en corto: `GUIA.tema({...})` (`mz-molde.js`, con el formato arriba) arma los nueve pasos, y cada
+archivo agrega su guía a `GUIA.a1`. Sus fotos y audios no se exigen al instalar: `sw.js` los baja al usarlos o de a poco (lista `LUEGO`).
+Voces 3 y 4: británicas (Londres, Dublín y Sídney).
 
 ## Cómo va un tema
 

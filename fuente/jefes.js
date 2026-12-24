@@ -18,11 +18,12 @@
         if (e.go > 0.35) return k.linea([[q - r * 0.8 * s, b - r * 0.7], [q + r * 0.5 * s, b], [q - r * 0.8 * s, b + r * 0.7]], o.ce, 2);
         const cierra = t % 3.4 < 0.13 ? 0.15 : e.risa ? 0.35 : 1; k.elip(q, b, r, r * 1.1 * cierra, o.bl); if (cierra > 0.3) k.circ(q - r * 0.3, b + r * 0.12, r * 0.5, o.pu);
         k.linea([[q - s * r * 1.05, b - r * (e.at > 0 ? 0.75 : 1.05)], [q + s * r * 1.05, b - r * (e.at > 0 ? 1.7 : 1.4)]], o.ce, 2); }); }
+      , encoge: z => { x.translate(55 * (1 - z), 75 * (1 - z)); x.scale(z, z); }   // más pequeño, con los pies en el piso: para los que llevan sombrero o saltan
     }; return k;
   }
   const dientes = (k, x, y, w, n, h, c) => { for (let i = 0; i < n; i++) k.poli([[x + i * w / n, y], [x + (i + 1) * w / n, y], [x + (i + 0.5) * w / n, y + h]], c || '#fff'); };
 
-  /* ——— los cuatro jefes: cosas de Nueva York que se pusieron difíciles ——— */
+  /* ——— los cuatro jefes de A0: cosas de Nueva York que se pusieron difíciles ——— */
   const JEFES = {
     g1: { n: 'Don Bocina', r: 'el taxi que habla rapidísimo', fondo: 'cuadra', heroe: 'coo', tiro: 'carta', cae: 'pito', d(k, t, e) {
       const b = Math.abs(seno(t * 7)) * (e.go > 0 ? 0 : 1.6), y = b - e.at * 5, r = e.hp < 0.35, c = r ? '#e8853a' : '#f7bd2b', o = r ? '#a8501c' : '#b87a10', m = 5 + e.at * 7 + (e.risa ? 4 : 0) + Math.abs(seno(t * 11)) * 2;
@@ -54,11 +55,77 @@
       for (let i = 0; i < 7; i++) { const q = (t * 1.3 + i * 0.29) % 1, x = 30 + i * 9; k.linea([[x - q * 3, 55 + q * 14], [x - 1.4 - q * 3, 59 + q * 14]], '#7cc4e8', 2.2); } k.elip(57, 74, 30 + seno(t * 3) * 2, 2.600, '#8fd0f0');
       b.forEach(([x, y, q], i) => k.circ(x, y + v, q + h(i) + 1.4, o)); b.forEach(([x, y, q], i) => k.circ(x, y + v - 1, q + h(i) - 1, c)); [[42, 18, 10], [62, 12, 12], [28, 29, 8]].forEach(([x, y, q], i) => k.circ(x, y + v, q + h(i) * 0.6, l));
       [-1, 1].forEach(s => { const z = 57 + s * (45 - e.at * 4), y = 42 + v - e.at * 18 + seno(t * 3 + s) * 3; k.circ(z, y, 7, o); k.circ(z, y - 0.5, 5.4, l); }); k.ojos(56, 28 + v, 11, 7.4, t, e, { ce: '#2b3650' }); k.elip(56, 43 + v, 9, 3.4 + e.at * 5 + (e.risa ? 3 : 0), '#2b3650'); if (e.at < 0.3 && !e.risa) k.elip(56, 46.500 + v, 9, 3.4, c); else k.elip(56, 45 + v + e.at * 3, 5, 2, '#ff8fa3');
-      k.elip(41, 38 + v, 4, 2.4, '#e79ab8'); k.elip(71, 38 + v, 4, 2.4, '#e79ab8'); if (e.at > 0 || Math.floor(t * 1.4) % 4 === 0) { k.poli([[84, 50 + v], [92, 50 + v], [88, 58 + v], [94, 58 + v], [82, 72], [86, 62 + v], [80, 62 + v]], '#ffd34d'); } } }
+      k.elip(41, 38 + v, 4, 2.4, '#e79ab8'); k.elip(71, 38 + v, 4, 2.4, '#e79ab8'); if (e.at > 0 || Math.floor(t * 1.4) % 4 === 0) { k.poli([[84, 50 + v], [92, 50 + v], [88, 58 + v], [94, 58 + v], [82, 72], [86, 62 + v], [80, 62 + v]], '#ffd34d'); } } },
+
+    /* ——— los cinco del nivel A1: Londres, San Francisco, Toronto, Dublín y Sídney ——— */
+    g5: { n: 'Sir Hervor', r: 'la tetera que nunca encuentra nada', fondo: 'teLluvia', heroe: 'coo', tiro: 'carta', cae: 'terron', d(k, t, e) {
+      k.encoge(0.86);
+      const v = Math.abs(seno(t * 5)) * (e.go > 0 ? 0 : 1.5), r = e.hp < 0.35, o = r ? '#8c2f3a' : '#2f4f8f', c = r ? '#d9656a' : '#f4efe4', s = r ? '#b8474f' : '#d9d0bf', f = r ? '#ffd0b0' : '#3f6fc4', y = -v - e.at * 3, tapa = Math.abs(seno(t * 9)) * (r ? 4 : 1.6) + e.at * 7;
+      [0, 1, 2].forEach(i => { const q = (t * (0.6 + e.at) + i * 0.33) % 1; k.circ(9 - q * 5 + seno(t * 3 + i) * 2, 24 - q * 20 + y, 3 + q * 4, `rgba(240,240,250,${0.7 * (1 - q)})`); });
+      k.arco(89, 44 + y, 14, -1.7, 1.7, o, 7); k.arco(89, 44 + y, 14, -1.7, 1.7, f, 3.4);
+      k.poli([[33, 60 + y], [21, 44 + y], [15, 28 + y], [5, 26 + y], [9, 21 + y], [22, 22 + y], [29, 36 + y], [40, 42 + y]], o); k.poli([[34, 56 + y], [24, 43 + y], [18, 28 + y], [12, 25 + y], [20, 25 + y], [27, 38 + y], [38, 44 + y]], c);
+      k.elip(58, 72, 22, 3.5, o); k.elip(58, 47 + y, 34, 25, o); k.elip(58, 46.5 + y, 31.5, 22.8, s); k.elip(56, 45 + y, 29, 20.500, c); k.elip(41, 33 + y, 6, 3, '#fff', -0.6);
+      [[34, 56], [82, 56], [44, 63], [72, 63], [58, 66]].forEach(([a, b], i) => { [0, 1, 2, 3, 4].forEach(j => k.circ(a + seno(j * 1.257) * 2.6, b + y + Math.cos(j * 1.257) * 2.6, 1.7, f)); k.circ(a, b + y, 1.5, '#ffd36e'); });
+      k.elip(58, 25 + y - tapa, 20, 5.5, o); k.elip(58, 23.5 + y - tapa, 18, 4.500, s); k.poli([[43, 22 + y - tapa], [48, 14 + y - tapa], [68, 14 + y - tapa], [73, 22 + y - tapa]], c); k.caja(46, 9 + y - tapa, 24, 4, '#1d1b2a', 1); k.caja(50, -1 + y - tapa, 16, 11, '#1d1b2a', 1.5); k.caja(50, 6 + y - tapa, 16, 2.6, '#c8364a');
+      k.ojos(55, 40 + y, 10, 6.6, t, e); k.circ(65, 40 + y, 0.1, o); k.arco(65, 40 + y, 8.600, 0, 6.3, '#d8a73a', 1.600); k.linea([[72, 45 + y], [76, 54 + y]], '#d8a73a', 1.2);
+      const m = 2.4 + e.at * 5 + (e.risa ? 3 : 0); k.elip(54, 55 + y + m * 0.4, 7, m, '#5a1f30'); k.poli([[54, 50 + y], [44, 47 + y], [38, 51 + y], [45, 53 + y]], '#6b4a34'); k.poli([[54, 50 + y], [64, 47 + y], [70, 51 + y], [63, 53 + y]], '#6b4a34');
+      if (e.hp < 0.6) k.linea([[78, 32 + y], [73, 38 + y], [79, 43 + y], [75, 49 + y]], o, 1.5); } },
+
+    g6: { n: 'Capitán Bigotes', r: 'el león marino dueño del muelle', fondo: 'puerto', heroe: 'coo', tiro: 'carta', cae: 'pez', d(k, t, e) {
+      k.encoge(0.9);
+      const v = seno(t * 2.2) * 2, r = e.hp < 0.35, o = r ? '#5a2430' : '#3b2a2a', c = r ? '#b0606a' : '#8a6350', l = r ? '#d99a9a' : '#b98d72', x = -e.at * 6, y = v - e.at * 5;
+      k.caja(14, 68, 88, 7, '#6b4a30', 2); for (let i = 0; i < 6; i++) k.caja(16 + i * 14.500, 69, 12.500, 2, '#9a6f49', 1);
+      k.poli([[78, 60], [100, 54 + seno(t * 4) * 4], [107, 45 + seno(t * 4) * 5], [104, 60], [109, 68], [96, 66], [80, 70]], o); k.poli([[80, 62], [99, 57 + seno(t * 4) * 4], [104, 50 + seno(t * 4) * 5], [102, 61], [104, 65], [94, 64]], c);
+      k.poli([[36, 70], [32, 46], [40 + x, 24 + y], [66 + x, 20 + y], [84, 42], [92, 60], [88, 70]], o); k.poli([[38, 68], [35, 46], [43 + x, 26 + y], [64 + x, 23 + y], [81, 43], [88, 60], [85, 68]], c); k.elip(50, 56, 13, 13, l);
+      const a = seno(t * 5) * 3 + e.at * 16; k.poli([[68, 50], [84, 60 - a], [90, 70 - a * 1.4], [78, 70 - a], [64, 60]], o); k.poli([[69, 52], [82, 61 - a], [86, 68 - a * 1.4], [77, 67 - a], [66, 59]], l); k.poli([[36, 52], [22, 62 - a * 0.6], [16, 70 - a], [30, 71 - a * 0.4], [42, 62]], o); k.poli([[36, 55], [24, 63 - a * 0.6], [20, 68 - a], [30, 68 - a * 0.4], [40, 61]], l);
+      k.circ(50 + x, 27 + y, 21, o); k.circ(50 + x, 27 + y, 19, c); const m = 3 + e.at * 6 + (e.risa ? 3 : 0); k.elip(43 + x, 40 + y + m * 0.4, 7, m, '#4a1626'); k.poli([[38 + x, 38 + y], [41 + x, 38 + y], [39.5 + x, 43 + y]], '#fff'); k.poli([[45 + x, 38 + y], [48 + x, 38 + y], [46.5 + x, 43 + y]], '#fff');
+      k.circ(37 + x, 34 + y, 7.5, l); k.circ(48 + x, 34 + y, 7.5, l); k.elip(42 + x, 29 + y, 5, 3.4, '#1d1520'); k.circ(40.500 + x, 28 + y, 1.1, '#fff');
+      [[33, 33], [33, 36], [52, 33], [52, 36]].forEach(([p, q], i) => k.linea([[p + x, q + y], [p + x + (i < 2 ? -14 : 14), q + y + (i % 2 ? 4 : -2) + seno(t * 6 + i) * 1.4]], '#fff4e0', 1.2)); k.ojos(45 + x, 20 + y, 9, 5.400, t, e);
+      k.elip(51 + x, 9 + y, 20, 4, '#14243f'); k.poli([[34 + x, 8 + y], [31 + x, -1 + y], [52 + x, -4 + y], [71 + x, -1 + y], [68 + x, 8 + y]], '#f2f4f8'); k.caja(34 + x, 5 + y, 34, 4, '#1f3a68', 1); k.circ(51 + x, 2 + y, 3, '#ffd34d'); if (e.hp < 0.6) { k.linea([[60 + x, 24 + y], [68 + x, 30 + y]], '#ffe0d0', 3); k.linea([[67 + x, 24 + y], [61 + x, 30 + y]], '#ffe0d0', 3); } } },
+
+    g7: { n: 'Don Antifaz', r: 'el mapache que vacía el mercado', fondo: 'polar', heroe: 'coo', tiro: 'carta', cae: 'arce', d(k, t, e) {
+      k.encoge(0.92);
+      const v = seno(t * 2.6) * 1.6, r = e.hp < 0.35, o = r ? '#4a2c44' : '#2c3140', c = r ? '#a4788f' : '#8a93a6', l = '#e8ebf2', y = v - e.at * 6, w = seno(t * 3) * 5;
+      [0, 1, 2, 3, 4, 5].forEach(i => k.circ(84 + i * 3.4 + w * i * 0.12, 64 - i * 7.500, 9 - i * 0.7, o)); [0, 1, 2, 3, 4, 5].forEach(i => k.circ(84 + i * 3.4 + w * i * 0.12, 64 - i * 7.500, 7.4 - i * 0.7, i % 2 ? o : c));
+      k.elip(57, 60, 28, 16, o); k.elip(57, 60, 25.500, 14, c); k.elip(55, 63, 16, 10, l); k.elip(40, 73, 9, 3.400, o); k.elip(72, 73, 9, 3.400, o);
+      k.poli([[33, 48], [81, 48], [79, 56], [57, 60], [35, 56]], '#c8364a'); k.poli([[66, 54], [76, 52], [80, 70], [70, 71]], '#a52a3d'); [38, 48, 58, 68].forEach(q => k.caja(q, 49, 3, 7, '#f2d06b'));
+      [-1, 1].forEach(s => { k.poli([[55 + s * 12, 14 + y], [55 + s * 27, -1 + y], [55 + s * 28, 20 + y]], o); k.poli([[55 + s * 16, 13 + y], [55 + s * 25, 4 + y], [55 + s * 25, 17 + y]], '#e8a0b0'); });
+      k.elip(55, 30 + y, 32, 23, o); k.elip(55, 30 + y, 29.500, 20.500, c); k.poli([[27, 33 + y], [40, 21 + y], [55, 27 + y], [70, 21 + y], [83, 33 + y], [70, 41 + y], [55, 35 + y], [40, 41 + y]], o); k.poli([[32, 21 + y], [44, 15 + y], [52, 23 + y], [40, 20 + y]], l); k.poli([[78, 21 + y], [66, 15 + y], [58, 23 + y], [70, 20 + y]], l); k.poli([[52, 10 + y], [58, 10 + y], [57, 26 + y], [53, 26 + y]], o);
+      k.elip(53, 41 + y, 12, 8, l); k.elip(51, 37 + y, 4.400, 3, '#1b1526'); const m = 2 + e.at * 6 + (e.risa ? 3 : 0); k.elip(52, 44 + y + m * 0.3, 5.500, m, '#5a1a2c'); k.poli([[48, 43 + y], [51, 43 + y], [49.5, 46.500 + y]], '#fff'); k.ojos(55, 30 + y, 13, 6, t, e, { ce: '#0f1220' });
+      const a = e.at * 18 + seno(t * 4) * 2; k.linea([[34, 56], [20, 52 - a]], o, 9); k.linea([[34, 56], [20, 52 - a]], c, 5.500); k.circ(18, 51 - a, 6, o); k.linea([[78, 56], [90, 50 - seno(t * 4) * 2]], o, 9); k.poli([[82, 46], [100, 46], [97, 58], [85, 58]], '#8a5a2b'); k.poli([[84, 48], [98, 48], [96, 51], [85, 51]], '#c98d4e'); k.circ(88, 44, 4.500, '#e04848'); k.circ(95, 44, 4.500, '#ffb13d'); k.circ(91.500, 40, 4.500, '#7cc06a'); k.circ(86, 55, 4.600, o);
+      if (e.hp < 0.6) { k.linea([[74, 14 + y], [80, 20 + y]], '#ffe6d8', 3); k.linea([[80, 14 + y], [74, 20 + y]], '#ffe6d8', 3); } } },
+
+    g8: { n: 'Arpa Embrujada', r: 'la que revuelve todo lo que pasó', fondo: 'castillo', heroe: 'coo', tiro: 'carta', cae: 'nota', d(k, t, e) {
+      k.encoge(0.95);
+      const v = seno(t * 2) * 2.5, r = e.hp < 0.35, o = r ? '#6a1f2a' : '#6b4310', c = r ? '#d9604a' : '#e0a63a', l = r ? '#ffb08a' : '#ffdf8a', y = v - e.at * 5, vib = (e.at * 3 + e.go * 4 + 0.7);
+      k.elip(58, 74, 26, 3, 'rgba(120,255,170,.35)'); k.poli([[34, 72], [40, 63 + y], [84, 63 + y], [90, 72], [88, 75], [36, 75]], o); k.poli([[38, 71], [43, 65 + y], [82, 65 + y], [86, 71]], c);
+      k.poli([[78, 66 + y], [90, 12 + y], [98, 14 + y], [90, 66 + y]], o); k.poli([[81, 64 + y], [91, 15 + y], [95, 16 + y], [87, 64 + y]], c);
+      k.poli([[20, 16 + y], [24, 6 + y], [36, 3 + y], [52, 12 + y], [70, 14 + y], [84, 2 + y], [98, 4 + y], [99, 16 + y], [86, 15 + y], [70, 25 + y], [50, 23 + y], [34, 14 + y], [28, 18 + y]], o); k.poli([[23, 14 + y], [26, 8 + y], [36, 6 + y], [52, 15 + y], [70, 17 + y], [85, 5 + y], [95, 7 + y], [96, 13 + y], [85, 12 + y], [70, 22 + y], [51, 20 + y], [35, 11 + y], [27, 15 + y]], l);
+      for (let i = 0; i < 6; i++) { const a = 49 + i * 7, b = 22 + (i > 3 ? -(i - 3) * 4 : 0) + y; k.linea([[a, b], [a + seno(t * 40 + i) * vib, (b + 64) / 2 + y / 2], [a + 2, 64 + y]], i % 2 ? '#eafff0' : '#9ff5c0', 1.1); }
+      k.poli([[22, 16 + y], [38, 14 + y], [47, 34 + y], [46, 52 + y], [54, 66 + y], [36, 67 + y], [30, 52 + y], [24, 38 + y]], o); k.poli([[25, 18 + y], [36, 17 + y], [44, 35 + y], [43, 53 + y], [49, 64 + y], [38, 64 + y], [33, 51 + y], [27, 37 + y]], c);
+      k.elip(36, 32 + y, 17, 16, o); k.elip(36, 32 + y, 14.600, 13.800, l); k.ojos(35, 28 + y, 7, 5, t, e); const m = 2.4 + e.at * 5 + (e.risa ? 3 : 0); k.elip(34, 39 + y, 6.500, m, '#5a1230'); k.elip(25, 35 + y, 2.600, 1.600, '#f08a7a'); k.elip(46, 35 + y, 2.600, 1.600, '#f08a7a');
+      [[-2, -2], [2, -2], [0, -5]].forEach(([a, b]) => k.circ(88 + a * 1.5, 38 + b * 1.2 + y, 3, '#3fae62')); k.linea([[88, 38 + y], [88, 43 + y]], '#3fae62', 1.6); [[-3, -1], [3, -1], [0, -5]].forEach(([a, b]) => k.circ(62 + a, 70 + b * 0.8, 2.400, '#3fae62'));
+      [-1, 1].forEach(s => { const q = 40 + seno(t * 3 + s) * 3 - e.at * 14; k.circ(s < 0 ? 12 - e.at * 4 : 104, q + y, 5.500, '#eafff0'); [-3, 0, 3].forEach(j => k.linea([[(s < 0 ? 12 - e.at * 4 : 104) + j, q - 3 + y], [(s < 0 ? 12 - e.at * 4 : 104) + j * 1.4, q - 9 + y]], '#eafff0', 2.400)); });
+      if (e.hp < 0.6) { k.linea([[30, 50 + y], [35, 54 + y], [33, 60 + y]], o, 1.500); k.linea([[70, 22 + y], [74, 34 + y], [68, 40 + y]], '#eafff0', 1.200); } } },
+
+    g9: { n: 'Rocky Salto', r: 'el canguro que boxea con tus planes', fondo: 'palmas', heroe: 'coo', tiro: 'carta', cae: 'bumeran', d(k, t, e) {
+      k.encoge(0.86);
+      const j = Math.abs(seno(t * 4)) * (e.go > 0 ? 0 : 4) + e.at * 4, y = -j, r = e.hp < 0.35, o = r ? '#6a2a22' : '#6e3d1f', c = r ? '#d06a50' : '#c47c42', l = r ? '#ffd0b8' : '#f3d3a4', p = e.at * 24, w = seno(t * 8) * 2;
+      k.poli([[68, 56 + y], [88, 62], [106, 72], [108, 75], [84, 74], [62, 68 + y]], o); k.poli([[70, 59 + y], [87, 65], [103, 73], [84, 72], [66, 66 + y]], c);
+      [[46, 0], [66, 1]].forEach(([a, i]) => { k.elip(a + 4, 62 + y, 12, 9, o, 0.4); k.elip(a + 4, 62 + y, 9.600, 6.800, c, 0.4); k.elip(a - 5, 73 + y * 0.5, 14, 3.600, o); k.elip(a - 5, 72.500 + y * 0.5, 11.500, 2.200, c); });
+      k.elip(58, 48 + y, 19, 20, o); k.elip(58, 48 + y, 16.500, 17.600, c); k.elip(54, 51 + y, 11, 14, l); k.caja(39, 57 + y, 37, 7, '#c8364a', 3); k.caja(50, 55.500 + y, 11, 10, '#ffd34d', 2); k.circ(55.500, 60.500 + y, 3, '#c8902a');
+      k.linea([[70, 40 + y], [82, 44 + y + w]], o, 9); k.linea([[70, 40 + y], [82, 44 + y + w]], c, 5.600); k.circ(86, 40 + y + w, 9.500, '#8f1f30'); k.circ(86, 40 + y + w, 7.600, '#e0405a'); k.circ(83, 37 + y + w, 2.200, '#ff9db0');
+      [[44, -8, 0], [62, 6, 1]].forEach(([a, s]) => { k.poli([[a - 1, 14 + y], [a + s - 5, -6 + y], [a + s + 4, -7 + y], [a + 10, 13 + y]], o); k.poli([[a + 2, 12 + y], [a + s - 2, -3 + y], [a + s + 2, -3 + y], [a + 7, 12 + y]], '#f0a89a'); });
+      k.elip(54, 23 + y, 16.500, 14, o); k.elip(54, 23 + y, 14, 11.800, c); k.elip(41, 28 + y, 12, 8.500, o); k.elip(41, 28 + y, 10, 6.600, l); k.elip(32, 25 + y, 4, 3, '#1b1526'); const m = 1.6 + e.at * 5 + (e.risa ? 2.4 : 0); k.elip(40, 32 + y + m * 0.3, 5.500, m, '#5a1a2c'); k.ojos(52, 20 + y, 7, 4.800, t, e); k.caja(39, 11 + y, 31, 4, '#2f8fc0', 2); k.poli([[68, 11 + y], [78, 8 + y + w], [79, 15 + y + w], [69, 15 + y]], '#2f8fc0');
+      k.linea([[46, 41 + y], [28 - p * 0.5, 46 + y - w - p * 0.3]], o, 9); k.linea([[46, 41 + y], [28 - p * 0.5, 46 + y - w - p * 0.3]], c, 5.600); const gx = 23 - p * 0.55, gy = 44 + y - w - p * 0.3; k.circ(gx, gy, 10.500, '#8f1f30'); k.circ(gx, gy, 8.600, '#e0405a'); k.circ(gx - 3, gy - 3, 2.400, '#ff9db0'); k.caja(gx + 5, gy - 4, 4, 9, '#fff', 1);
+      if (e.hp < 0.6) { k.linea([[60, 26 + y], [66, 31 + y]], '#fff0e0', 3); k.linea([[66, 26 + y], [60, 31 + y]], '#fff0e0', 3); } } }
   };
 
   /* lo que se lanzan: cada uno se dibuja centrado en (0, 0) */
   const TIRO = {
+    terron: (k, g) => { const p = (a, b) => [Math.cos(g) * a - seno(g) * b, seno(g) * a + Math.cos(g) * b]; k.poli([p(-7, -7), p(7, -7), p(7, 7), p(-7, 7)], '#c9cfe0'); k.poli([p(-5.5, -5.5), p(5.5, -5.5), p(5.5, 5.5), p(-5.5, 5.5)], '#fff'); k.circ(...p(-2, -2), 1, '#c9cfe0'); k.circ(...p(2.5, 1.5), 1, '#c9cfe0'); },
+    arce: (k, g) => { const p = (a, b) => [Math.cos(g * 0.7) * a - seno(g * 0.7) * b, seno(g * 0.7) * a + Math.cos(g * 0.7) * b]; k.linea([p(0, 3), p(0, 11)], '#8e3229', 1.8); k.poli([[0, -11], [3, -5], [7, -7], [6, -2], [11, -1], [7, 3], [8, 6], [0, 5], [-8, 6], [-7, 3], [-11, -1], [-6, -2], [-7, -7], [-3, -5]].map(q => p(...q)), '#e8503a'); },
+    bumeran: (k, g) => { const p = (a, b) => [Math.cos(g * 2) * a - seno(g * 2) * b, seno(g * 2) * a + Math.cos(g * 2) * b]; k.linea([p(-9, 6), p(0, -5), p(9, 6)], '#6e3d1f', 7); k.linea([p(-9, 6), p(0, -5), p(9, 6)], '#e0a050', 4.4); k.circ(...p(-6, 2.5), 1.3, '#c8364a'); k.circ(...p(6, 2.5), 1.3, '#c8364a'); },
     carta: (k, g) => { const p = (a, b) => [Math.cos(seno(g) * 0.4) * a - seno(seno(g) * 0.4) * b, seno(seno(g) * 0.4) * a + Math.cos(seno(g) * 0.4) * b]; k.poli([p(-10, -7), p(10, -7), p(10, 7), p(-10, 7)], '#fffaf0'); k.linea([p(-9, -6), p(0, 2), p(9, -6)], '#c9574a', 1.6); k.circ(...p(6, 3), 2, '#eebb5e'); },
     pito: k => { [4, 8, 12].forEach((r, i) => k.arco(6, 0, r, 2.3, 4, ['#ffd36e', '#ff9a5e', '#ff5a7a'][i], 2.6)); },
     tiquete: (k, g) => { const c = Math.cos(g), s = seno(g); k.linea([[-8 * c, -8 * s], [8 * c, 8 * s]], '#f5c02e', 10); k.linea([[-7 * c, -7 * s], [7 * c, 7 * s]], '#1b1530', 2); },

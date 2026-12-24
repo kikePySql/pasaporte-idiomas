@@ -969,7 +969,9 @@
 "0": "e80c45619904.mp3"
 },
 "ten": {
-"0": "6870477c7221.mp3"
+"0": "6870477c7221.mp3",
+"1": "0c8697045021.mp3",
+"2": "6adb546cc005.mp3"
 },
 "eleven": {
 "0": "224659b33f9e.mp3"
@@ -1134,7 +1136,8 @@
 "0": "61eeb5b16ae1.mp3"
 },
 "gym": {
-"0": "fd141d9fa582.mp3"
+"0": "fd141d9fa582.mp3",
+"4": "abbea7a1e961.mp3"
 },
 "dollars": {
 "0": "31bd29c887df.mp3"
@@ -1371,7 +1374,9 @@
 "0": "e767b38484c9.mp3"
 },
 "at": {
-"0": "304b85fc749c.mp3"
+"0": "304b85fc749c.mp3",
+"1": "260c3827c1f8.mp3",
+"2": "89abaa27ce07.mp3"
 },
 "dot": {
 "0": "6c1650712d6c.mp3"
@@ -1572,10 +1577,13 @@
 "0": "84fcd1a62da6.mp3"
 },
 "there": {
-"0": "019c0f2e8244.mp3"
+"0": "019c0f2e8244.mp3",
+"1": "02acdded21e5.mp3",
+"2": "cd2439f924f2.mp3"
 },
 "next to": {
-"0": "f9695ca8c153.mp3"
+"0": "f9695ca8c153.mp3",
+"3": "8bea1b47adf6.mp3"
 },
 "street": {
 "0": "b80ad460a423.mp3"
@@ -2036,7 +2044,9 @@
 "0": "48b8188a2682.mp3"
 },
 "tomorrow": {
-"0": "44f03e55bbc4.mp3"
+"0": "44f03e55bbc4.mp3",
+"1": "1ab54d5c5798.mp3",
+"2": "0d2e98c9291b.mp3"
 },
 "morning": {
 "0": "1de130f80858.mp3"
@@ -2110,7 +2120,9 @@
 "0": "d620d23e6b1f.mp3"
 },
 "first": {
-"0": "abe7af4b1b0c.mp3"
+"0": "abe7af4b1b0c.mp3",
+"1": "5c70fcc22506.mp3",
+"2": "23cd4b9adc09.mp3"
 },
 "second": {
 "0": "83b9bd59b50a.mp3"
@@ -2678,7 +2690,9 @@
 "0": "7b014adf3ac7.mp3"
 },
 "because": {
-"0": "3d1d26854f3b.mp3"
+"0": "3d1d26854f3b.mp3",
+"1": "364b467f3744.mp3",
+"2": "2677ba2c13b0.mp3"
 },
 "i love chocolate!": {
 "0": "5c64a6d714dc.mp3"
@@ -2705,7 +2719,9 @@
 "0": "369b6690351b.mp3"
 },
 "cook": {
-"0": "582923d3d83e.mp3"
+"0": "582923d3d83e.mp3",
+"1": "ff96168f5307.mp3",
+"2": "427f9abd6286.mp3"
 },
 "study": {
 "0": "b3c8767721a2.mp3"
@@ -2863,7 +2879,9 @@
 "0": "095eab36b85a.mp3"
 },
 "then": {
-"0": "b69753c48cf3.mp3"
+"0": "b69753c48cf3.mp3",
+"1": "323aa03767c5.mp3",
+"2": "2c62175533c6.mp3"
 },
 "in the morning": {
 "0": "4a2823de1422.mp3"
@@ -3070,7 +3088,8 @@
 "1": "1cc5255fa124.mp3"
 },
 "see you there!": {
-"1": "2e0a5d336235.mp3"
+"1": "2e0a5d336235.mp3",
+"0": "6d813d1ae836.mp3"
 },
 "good morning!": {
 "0": "f0db9dff8f70.mp3",
@@ -3377,5 +3396,3443 @@
 },
 "can i have your last name, please?": {
 "2": "77479dc3c9b3.mp3"
+},
+"kitchen": {
+"0": "c1b95ad9405e.mp3",
+"1": "be65792ff7e5.mp3",
+"2": "8d4aad6fa36f.mp3"
+},
+"bedroom": {
+"0": "bc40a0a24a72.mp3",
+"1": "e5cbc8e3fcc2.mp3",
+"2": "3538ae4e64d4.mp3"
+},
+"bathroom": {
+"0": "768fbbc03049.mp3",
+"1": "5e94e64bea8a.mp3",
+"2": "65c736963f99.mp3"
+},
+"garden": {
+"0": "fde16e5e3ed9.mp3",
+"1": "bd4e75cdb6e0.mp3",
+"2": "abbd2ccb7808.mp3"
+},
+"there's a kitchen.": {
+"0": "5177f414881f.mp3",
+"1": "75a0778afd5b.mp3",
+"2": "caa044ee8446.mp3"
+},
+"there are two bedrooms.": {
+"0": "01711209c7fa.mp3",
+"1": "f70998a7c981.mp3",
+"2": "484cb3f8172c.mp3"
+},
+"is there a bathroom?": {
+"0": "53a07ccfc270.mp3",
+"1": "38b86ad54848.mp3",
+"2": "c21b1cb45c6e.mp3"
+},
+"no, there isn't.": {
+"0": "5a2a4dff1ca1.mp3",
+"1": "564d9a2b03cf.mp3",
+"2": "443874ea43dc.mp3"
+},
+"keys": {
+"0": "480a7e354b45.mp3",
+"1": "1f1bdd79ddcd.mp3",
+"2": "b8d39fe6381d.mp3"
+},
+"box": {
+"0": "4174abe9d437.mp3",
+"1": "e154fe427736.mp3",
+"2": "43a4ad0464ee.mp3"
+},
+"table": {
+"0": "5dd90783e9fd.mp3",
+"1": "11b066212ab4.mp3",
+"2": "c52750759dd1.mp3"
+},
+"drawer": {
+"0": "f4d10da317ed.mp3",
+"1": "0578b84690cd.mp3",
+"2": "309f81924aac.mp3"
+},
+"where are my keys?": {
+"0": "d25045a9da20.mp3",
+"1": "83cbd6b6970b.mp3",
+"2": "e6375a77877a.mp3"
+},
+"it's under the table.": {
+"0": "08691522a595.mp3",
+"1": "0bfe7c450e2a.mp3",
+"2": "1f934f3b8af7.mp3"
+},
+"they're in the box.": {
+"0": "f35abb51ad35.mp3",
+"1": "c834771b5b8d.mp3",
+"2": "d38fd31a0532.mp3"
+},
+"it's behind the door.": {
+"0": "7ba32d094357.mp3",
+"1": "36fcb8976fa9.mp3",
+"2": "ffcad91aefa0.mp3"
+},
+"bank": {
+"0": "2aa235a2c2d0.mp3",
+"1": "009037d2438a.mp3",
+"2": "3dcb8de0648c.mp3"
+},
+"station": {
+"0": "612cb5f2bfa3.mp3",
+"1": "fa3cc732a3e3.mp3",
+"2": "5b4a2423b364.mp3"
+},
+"supermarket": {
+"0": "78121a22802c.mp3",
+"1": "c06da4c21e33.mp3",
+"2": "39025f0cdaaf.mp3"
+},
+"hospital": {
+"0": "d06e531968b7.mp3",
+"1": "a9d4f9f2c804.mp3",
+"2": "f23c4ea2238d.mp3"
+},
+"is there a bank near here?": {
+"0": "d4b7855e7dae.mp3",
+"1": "07bd00a916eb.mp3",
+"2": "17e47c50e0db.mp3"
+},
+"it's opposite the station.": {
+"0": "8b110eddfe7c.mp3",
+"1": "ec37976bd7bc.mp3",
+"2": "c2d4b89ccc88.mp3"
+},
+"there are a lot of shops.": {
+"0": "41c2165f2bb9.mp3",
+"1": "4a09ef371c0c.mp3",
+"2": "161af8020b12.mp3"
+},
+"it's very quiet.": {
+"0": "6e1e70722dc8.mp3",
+"1": "6129e2628f3a.mp3",
+"2": "beecdf20a5c0.mp3"
+},
+"nurse": {
+"0": "f0174e8e7eef.mp3",
+"1": "0e32e78cfc9a.mp3",
+"2": "33d4808402fd.mp3"
+},
+"driver": {
+"0": "afc081a8e296.mp3",
+"1": "f9294e64a9c2.mp3",
+"2": "a44118454377.mp3"
+},
+"doctor": {
+"0": "81a60cc8652d.mp3",
+"1": "eae3bf66e8a5.mp3",
+"2": "062d1587d98b.mp3"
+},
+"she works in a hospital.": {
+"0": "cf1ea350d126.mp3",
+"1": "c31a8eeed790.mp3",
+"2": "b31c95e60335.mp3"
+},
+"he never watches tv.": {
+"0": "4b1a6c978af7.mp3",
+"1": "5fc1ec1ecf0a.mp3",
+"2": "bb60c137c834.mp3"
+},
+"he doesn't eat meat.": {
+"0": "cabfe0bb3669.mp3",
+"1": "ea70091f2db6.mp3",
+"2": "de6e93defa09.mp3"
+},
+"does she work here?": {
+"0": "164a1ab17ee8.mp3",
+"1": "7e1f59496cc5.mp3",
+"2": "c2c6e412fa7a.mp3"
+},
+"cooking": {
+"0": "aba5fd8d91aa.mp3",
+"1": "61001f09fbe3.mp3",
+"2": "a8c661f12e0a.mp3"
+},
+"reading": {
+"0": "74097494fcc3.mp3",
+"1": "e0ef7017c916.mp3",
+"2": "84926062ce43.mp3"
+},
+"running": {
+"0": "943a2cfda15b.mp3",
+"1": "9131c2a9b5cf.mp3",
+"2": "01cf402f0033.mp3"
+},
+"sleeping": {
+"0": "5c2e363c1a74.mp3",
+"1": "db2320da685a.mp3",
+"2": "9adc25f8786a.mp3"
+},
+"what are you doing?": {
+"0": "b241fc888368.mp3",
+"1": "e9dcf981b6d0.mp3",
+"2": "43fed095e0cb.mp3"
+},
+"i'm waiting for the bus.": {
+"0": "335ad973077f.mp3",
+"1": "3d927350b440.mp3",
+"2": "0fd844c9bc92.mp3"
+},
+"she's talking to kai.": {
+"0": "8d13ab6ca444.mp3",
+"1": "f0a4053bc641.mp3",
+"2": "653cff240862.mp3"
+},
+"i'm not working today.": {
+"0": "f1a561ad9eea.mp3",
+"1": "698b3e9cf317.mp3",
+"2": "24a5e4d6ad9c.mp3"
+},
+"swim": {
+"0": "e489959d5365.mp3",
+"1": "1e2ffb3067a4.mp3",
+"2": "6023ba8d4957.mp3"
+},
+"drive": {
+"0": "ba65a14402a2.mp3",
+"1": "f08d4580a447.mp3",
+"2": "aa2caf10dae2.mp3"
+},
+"sing": {
+"0": "466b8bd68ce6.mp3",
+"1": "64f4b81a081f.mp3",
+"2": "4b39cc3d05c5.mp3"
+},
+"dance": {
+"0": "7685448404f3.mp3",
+"1": "dd7f110328ff.mp3",
+"2": "c751e19351b8.mp3"
+},
+"i can swim.": {
+"0": "b34f2e80b392.mp3",
+"1": "e936d05f0d84.mp3",
+"2": "523c6b369603.mp3"
+},
+"i can't drive.": {
+"0": "f5cfa4b42407.mp3",
+"1": "f4a482336020.mp3",
+"2": "0849defba727.mp3"
+},
+"can you play the guitar?": {
+"0": "72bda489c068.mp3",
+"1": "5c384dc783cb.mp3",
+"2": "bb86b23343bf.mp3"
+},
+"she can speak three languages.": {
+"0": "91c7d2292fa6.mp3",
+"1": "4022a36a030a.mp3",
+"2": "f1a235dc2713.mp3"
+},
+"tall": {
+"0": "4871d2ce5092.mp3",
+"1": "591063492034.mp3",
+"2": "4b13cadcddb1.mp3"
+},
+"short": {
+"0": "82e6c9f987b0.mp3",
+"1": "a08c8dd3cd8e.mp3",
+"2": "cad11ea72142.mp3"
+},
+"glasses": {
+"0": "0c07700ff1bd.mp3",
+"1": "8c5321ebcab3.mp3",
+"2": "f587052d8f79.mp3"
+},
+"beard": {
+"0": "56a498c00734.mp3",
+"1": "36f44059ad51.mp3",
+"2": "e73230f879ea.mp3"
+},
+"what does she look like?": {
+"0": "1106cc7ff2ed.mp3",
+"1": "5d9a9d1e8d6f.mp3",
+"2": "e73f09666305.mp3"
+},
+"she has long black hair.": {
+"0": "ef61c25ca844.mp3",
+"1": "56113e0b45c3.mp3",
+"2": "dd4544265175.mp3"
+},
+"he's wearing a red jacket.": {
+"0": "7a6479b6389c.mp3",
+"1": "70149872f24f.mp3",
+"2": "861444e72248.mp3"
+},
+"who's the woman in the hat?": {
+"0": "40914c20d786.mp3",
+"1": "4aa6ae3983c5.mp3",
+"2": "4f6542a9e014.mp3"
+},
+"hiking": {
+"0": "567329cdf4b6.mp3",
+"1": "1eaab76f61e5.mp3",
+"2": "89a40c12026b.mp3"
+},
+"camping": {
+"0": "90cd5f525d1e.mp3",
+"1": "c69e83c236fe.mp3",
+"2": "e9d6f20c6ac7.mp3"
+},
+"shopping": {
+"0": "0587040ce131.mp3",
+"1": "a486957600dd.mp3",
+"2": "3e24fb983222.mp3"
+},
+"painting": {
+"0": "ae8dfec9f737.mp3",
+"1": "ba70906fd8fe.mp3",
+"2": "6c6e406b649f.mp3"
+},
+"i love cooking.": {
+"0": "8735af1c0e21.mp3",
+"1": "8f1061a20ec9.mp3",
+"2": "51e271b2d8b5.mp3"
+},
+"i hate getting up early.": {
+"0": "d9e525c7d317.mp3",
+"1": "57d4e2d0ea26.mp3",
+"2": "93c7644eadf6.mp3"
+},
+"i want to see the sea.": {
+"0": "d7f196267c31.mp3",
+"1": "0dfef3e53654.mp3",
+"2": "ac2a8a22ab0a.mp3"
+},
+"do you want to come?": {
+"0": "3093993a3fe5.mp3",
+"1": "c5bad3dc14e7.mp3",
+"2": "531823df0b29.mp3"
+},
+"egg": {
+"0": "cb8ddc066738.mp3",
+"1": "6c693b9c87da.mp3",
+"2": "dd57c671227e.mp3"
+},
+"bread": {
+"0": "ca1ca655298c.mp3",
+"1": "9609c3b2695b.mp3",
+"2": "5f26d3176af2.mp3"
+},
+"sugar": {
+"0": "dae634a036df.mp3",
+"1": "fd95a5d42aea.mp3",
+"2": "a7bfb58516b1.mp3"
+},
+"rice": {
+"0": "58e41e293894.mp3",
+"1": "5f0e89caaab2.mp3",
+"2": "063c6031951b.mp3"
+},
+"we have some eggs.": {
+"0": "07104236bf0d.mp3",
+"1": "855b839b2a9a.mp3",
+"2": "65e0bbe2ad62.mp3"
+},
+"is there any milk?": {
+"0": "7ab9a9d6b3ee.mp3",
+"1": "73a30ed01372.mp3",
+"2": "85e9dfb8a5ef.mp3"
+},
+"we don't have any sugar.": {
+"0": "6be246fe56cd.mp3",
+"1": "aff874800c0d.mp3",
+"2": "f1433891b65d.mp3"
+},
+"we need some bread.": {
+"0": "295729a549ef.mp3",
+"1": "50f7dbecd49b.mp3",
+"2": "77aa87c07fe6.mp3"
+},
+"soup": {
+"0": "8bec496d9c87.mp3",
+"1": "4efd0865c16a.mp3",
+"2": "4c8d736b7fb0.mp3"
+},
+"salad": {
+"0": "3a6410056d5f.mp3",
+"1": "39291418435f.mp3",
+"2": "ea05b3783877.mp3"
+},
+"burger": {
+"0": "140da74644d9.mp3",
+"1": "f81ade917630.mp3",
+"2": "bd508554b7e4.mp3"
+},
+"dessert": {
+"0": "45acbc3bb575.mp3",
+"1": "4a104857c9ce.mp3",
+"2": "57d2419ed7fb.mp3"
+},
+"are you ready to order?": {
+"0": "fd8164f0a0ab.mp3",
+"1": "b5563b1d1023.mp3",
+"2": "7fcbe133edbc.mp3"
+},
+"i'll have the soup.": {
+"0": "0b5e0fb6e94f.mp3",
+"1": "4652824afafd.mp3",
+"2": "58f7c92e100f.mp3"
+},
+"without onions, please.": {
+"0": "00ca22c3238d.mp3",
+"1": "ca7c4febb4cf.mp3",
+"2": "216bec1745bf.mp3"
+},
+"can we have the bill, please?": {
+"0": "ee7fd17eaf9f.mp3",
+"1": "c1343e466c6e.mp3",
+"2": "35856313669c.mp3"
+},
+"basket": {
+"0": "e325a5b3f196.mp3",
+"1": "1ce5cba4610a.mp3",
+"2": "c38b77069955.mp3"
+},
+"potatoes": {
+"0": "41d2bea382ca.mp3",
+"1": "2bfcfd944f58.mp3",
+"2": "8dcf9e35032f.mp3"
+},
+"cheap": {
+"0": "09d5dd2d871b.mp3",
+"1": "41d303ba86be.mp3",
+"2": "f5aff0f2d189.mp3"
+},
+"expensive": {
+"0": "a62f94a55096.mp3",
+"1": "ad36ca3aeb8b.mp3",
+"2": "c960f0934a26.mp3"
+},
+"how many apples do you want?": {
+"0": "c94bb3a7f2f9.mp3",
+"1": "243d42417e6a.mp3",
+"2": "ed84aceef3b3.mp3"
+},
+"how much cheese do you want?": {
+"0": "4256911eaaf5.mp3",
+"1": "a8e1104b331b.mp3",
+"2": "8bb6e28a6ac0.mp3"
+},
+"a kilo of potatoes, please.": {
+"0": "c44bbc0a9595.mp3",
+"1": "a9ba604d6a16.mp3",
+"2": "98fa6163982d.mp3"
+},
+"it's too expensive.": {
+"0": "71c1d703c3fb.mp3",
+"1": "d93c59413bc0.mp3",
+"2": "3c5fa96d44d0.mp3"
+},
+"head": {
+"0": "155eb75cb02e.mp3",
+"1": "33ce7c71ebbc.mp3",
+"2": "681a8518a4e2.mp3"
+},
+"stomach": {
+"0": "bd7d4a66a850.mp3",
+"1": "87b1184f3555.mp3",
+"2": "d4970ae9dbe3.mp3"
+},
+"back": {
+"0": "cd83a649f8c8.mp3",
+"1": "f0ab65411969.mp3",
+"2": "b3f4ab346c12.mp3"
+},
+"throat": {
+"0": "8fd0af9b6c8d.mp3",
+"1": "2cbe1d677345.mp3",
+"2": "2e814f257580.mp3"
+},
+"my head hurts.": {
+"0": "47522d2ecade.mp3",
+"1": "c834ff75d5e3.mp3",
+"2": "d184058abc23.mp3"
+},
+"i have a cold.": {
+"0": "b2c8392e3afe.mp3",
+"1": "cecb5d9c2568.mp3",
+"2": "60c533bf8e42.mp3"
+},
+"you should rest.": {
+"0": "551fa6181e1a.mp3",
+"1": "46aa6a17279d.mp3",
+"2": "fe2f38617e27.mp3"
+},
+"take this twice a day.": {
+"0": "001261d0815a.mp3",
+"1": "79e999b5004d.mp3",
+"2": "d70b4b25b9ad.mp3"
+},
+"yesterday": {
+"0": "0ce95f23f800.mp3",
+"1": "6e2e1eeaf062.mp3",
+"2": "a0d965a8f114.mp3"
+},
+"last night": {
+"0": "33883a3fe47a.mp3",
+"1": "de78810ae591.mp3",
+"2": "b6cd7064a736.mp3"
+},
+"last week": {
+"0": "62d7814627d3.mp3",
+"1": "4292ac3e9b00.mp3",
+"2": "a29b0406b684.mp3"
+},
+"at home": {
+"0": "e06dbd728640.mp3",
+"1": "49a5d0fab4fd.mp3",
+"2": "3d727aef87fd.mp3"
+},
+"i was at home.": {
+"0": "587699e6654f.mp3",
+"1": "5d592e1cef29.mp3",
+"2": "bad4214516d2.mp3"
+},
+"where were you yesterday?": {
+"0": "94da23bf394b.mp3",
+"1": "220f4ab3c0a2.mp3",
+"2": "3529185ee60f.mp3"
+},
+"we were very happy.": {
+"0": "206ab97a498e.mp3",
+"1": "ba5eb0c5add3.mp3",
+"2": "d76f48aad1d3.mp3"
+},
+"it wasn't expensive.": {
+"0": "9af80375a929.mp3",
+"1": "1bb62a2b398e.mp3",
+"2": "c27e2ab21722.mp3"
+},
+"walked": {
+"0": "a89ea93977bb.mp3",
+"1": "681e8f078d0a.mp3",
+"2": "88e10038fd64.mp3"
+},
+"played": {
+"0": "3c0df713b411.mp3",
+"1": "b40972100ef5.mp3",
+"2": "8438f30b0dbd.mp3"
+},
+"cooked": {
+"0": "b91b21a7612d.mp3",
+"1": "8964957c3995.mp3",
+"2": "01ac6999b51a.mp3"
+},
+"watched": {
+"0": "fd5cc78357b8.mp3",
+"1": "29806918a03f.mp3",
+"2": "0ceed5f20504.mp3"
+},
+"she called me yesterday.": {
+"0": "7e191984d360.mp3",
+"1": "ccd23874956a.mp3",
+"2": "a2ebdc570fab.mp3"
+},
+"i didn't work yesterday.": {
+"0": "175ba0a666c2.mp3",
+"1": "bd2153aefe8d.mp3",
+"2": "257a95d952b6.mp3"
+},
+"did you like it?": {
+"0": "cba633a29a8a.mp3",
+"1": "429654d89f8b.mp3",
+"2": "21e6f7b8847d.mp3"
+},
+"we listened to music.": {
+"0": "c45194448648.mp3",
+"1": "b230ff876400.mp3",
+"2": "2aa666629c89.mp3"
+},
+"went": {
+"0": "d71e9b286d78.mp3",
+"1": "b495f682db93.mp3",
+"2": "6f1eb67d29d8.mp3"
+},
+"saw": {
+"0": "bacf13d0a04a.mp3",
+"1": "38fd2f1e0989.mp3",
+"2": "6b21c052b72f.mp3"
+},
+"ate": {
+"0": "4a9bcbfbf9f4.mp3",
+"1": "1943c9aef7fe.mp3",
+"2": "9b75c519a2cb.mp3"
+},
+"bought": {
+"0": "5e205ba58649.mp3",
+"1": "dcc3f07405a9.mp3",
+"2": "b99a470174e8.mp3"
+},
+"i went to the beach.": {
+"0": "4b1cc5d7fecc.mp3",
+"1": "a03f7f12dbf3.mp3",
+"2": "577a9be255f5.mp3"
+},
+"where did you go?": {
+"0": "16811aa44bc1.mp3",
+"1": "c7c046de0f45.mp3",
+"2": "28ff0f758c41.mp3"
+},
+"i didn't go to the castle.": {
+"0": "994446d8bea9.mp3",
+"1": "df8f912868d8.mp3",
+"2": "c686d3c41b96.mp3"
+},
+"we had a great time.": {
+"0": "c8a850af7d1c.mp3",
+"1": "bfbd8616f8e0.mp3",
+"2": "b9f01833e0ba.mp3"
+},
+"finally": {
+"0": "e9e6de1c1b31.mp3",
+"1": "aa2e755e7b9a.mp3",
+"2": "7dce3e2e510a.mp3"
+},
+"when i was a child, i lived in colombia.": {
+"0": "ad1fac9997c0.mp3",
+"1": "58eb4148c4e8.mp3",
+"2": "a427e522e5ea.mp3"
+},
+"i came here three years ago.": {
+"0": "1f64906fec78.mp3",
+"1": "929a231780ad.mp3",
+"2": "f3067ae3aab7.mp3"
+},
+"why did you come here?": {
+"0": "ac7e861c4811.mp3",
+"1": "c7cd4a3d1cc7.mp3",
+"2": "4da5133f9e08.mp3"
+},
+"because i love music.": {
+"0": "489da0527567.mp3",
+"1": "f23b25922cc0.mp3",
+"2": "05477385c764.mp3"
+},
+"next week": {
+"0": "dd4d3a353f47.mp3",
+"1": "66722ac66b2e.mp3",
+"2": "4ed011314ba6.mp3"
+},
+"tonight": {
+"0": "e4f83df18b58.mp3",
+"1": "010910a639ef.mp3",
+"2": "ccf47c7326fe.mp3"
+},
+"this weekend": {
+"0": "c8a0b9e9567c.mp3",
+"1": "9e458ef73ae3.mp3",
+"2": "09aa90560aed.mp3"
+},
+"i'm going to learn to surf.": {
+"0": "b82962c0da96.mp3",
+"1": "c1ade6f5abee.mp3",
+"2": "70403e4a9594.mp3"
+},
+"what are you going to do?": {
+"0": "7e4d984f1559.mp3",
+"1": "b5ffae512f30.mp3",
+"2": "b5a54cb9c668.mp3"
+},
+"i'm not going to work.": {
+"0": "43ac3cb95a06.mp3",
+"1": "88bb2b0e2e58.mp3",
+"2": "c0a4a14395cd.mp3"
+},
+"it's going to be hot.": {
+"0": "aa794ee211de.mp3",
+"1": "8ae31756af82.mp3",
+"2": "44511fa5aad4.mp3"
+},
+"passport": {
+"0": "bb877b6a05b6.mp3",
+"1": "15d25482aad5.mp3",
+"2": "dbcd1dae4c46.mp3"
+},
+"suitcase": {
+"0": "07523bdc2d8c.mp3",
+"1": "d42b236af195.mp3",
+"2": "88f5f7c3a7ef.mp3"
+},
+"gate": {
+"0": "0a6a3aa58aa6.mp3",
+"1": "3a5e795942b1.mp3",
+"2": "30309a7b07ff.mp3"
+},
+"room": {
+"0": "e4c8c960d20e.mp3",
+"1": "978fc90603af.mp3",
+"2": "53a05d7b40f6.mp3"
+},
+"i have a reservation.": {
+"0": "b7b56cfd321e.mp3",
+"1": "ec89475e827a.mp3",
+"2": "a7c1af8f5010.mp3"
+},
+"for two nights, please.": {
+"0": "ee8cef39df39.mp3",
+"1": "aa9d2a68fea4.mp3",
+"2": "6c62bd95f8d6.mp3"
+},
+"what time is breakfast?": {
+"0": "53c9d9f37b5f.mp3",
+"1": "504529b98a3b.mp3",
+"2": "12ad6561acd8.mp3"
+},
+"there's a problem with the shower.": {
+"0": "c7bdf6743183.mp3",
+"1": "f89c27251980.mp3",
+"2": "8fae6a17f7e6.mp3"
+},
+"bigger": {
+"0": "f827653872a3.mp3",
+"1": "816bf4d280cf.mp3",
+"2": "4c5e31e1fc22.mp3"
+},
+"smaller": {
+"0": "80c31feedf78.mp3",
+"1": "f0f372400aac.mp3",
+"2": "cdea4cfff5b5.mp3"
+},
+"faster": {
+"0": "dbda97c6be6c.mp3",
+"1": "73f4cfee08d8.mp3",
+"2": "631c63b66256.mp3"
+},
+"better": {
+"0": "6cf833ec4fed.mp3",
+"1": "45803656b188.mp3",
+"2": "ebfb569c3ff3.mp3"
+},
+"it's cheaper than the hotel.": {
+"0": "aed0f6da7273.mp3",
+"1": "6082231163e7.mp3",
+"2": "743263d4f848.mp3"
+},
+"it's more expensive than the bus.": {
+"0": "491af7515f36.mp3",
+"1": "ef7c6f5aab80.mp3",
+"2": "153dc98824fa.mp3"
+},
+"it's the best beach.": {
+"0": "dd6b9b26399c.mp3",
+"1": "869cbe4c007a.mp3",
+"2": "4926bc39e147.mp3"
+},
+"which one is better?": {
+"0": "4b14b8f8a650.mp3",
+"1": "7d3ea9d617fc.mp3",
+"2": "01674ab71c98.mp3"
+},
+"message": {
+"0": "609d1cb5adc4.mp3",
+"1": "60a5c67f8bbc.mp3",
+"2": "a6bb9586c91c.mp3"
+},
+"barbecue": {
+"0": "07ab76f5a183.mp3",
+"1": "034ff095e37b.mp3",
+"2": "765d8f6321ee.mp3"
+},
+"invitation": {
+"0": "11a4f5d79f0f.mp3",
+"1": "5257decd539d.mp3",
+"2": "a0737172c659.mp3"
+},
+"goodbye": {
+"0": "1ccdc030b8b0.mp3",
+"1": "6969a6dd476a.mp3",
+"2": "3774bfdb7100.mp3"
+},
+"let's have a barbecue!": {
+"0": "d6736db797bf.mp3",
+"1": "be964c5ddf7a.mp3",
+"2": "56b2ba3e2536.mp3"
+},
+"i'd love to, but i can't.": {
+"0": "dfa2d04c7039.mp3",
+"1": "c0ada1cb5fcc.mp3",
+"2": "bbd53af4d1c2.mp3"
+},
+"can i speak to ruby, please?": {
+"0": "db72ca74607e.mp3",
+"1": "c25eb1f21a94.mp3",
+"2": "53aee141f2c4.mp3"
+},
+"keep in touch!": {
+"0": "53c5c595227d.mp3",
+"1": "658cb0ee4807.mp3",
+"2": "b038e577f8a7.mp3"
+},
+"is there a garden?": {
+"0": "e733fcbfa14f.mp3",
+"1": "9974edadead6.mp3",
+"2": "0c53a49ff2b8.mp3"
+},
+"where's the bathroom?": {
+"0": "c6f653eee842.mp3",
+"1": "41e4e1e37054.mp3",
+"2": "8257f3926228.mp3"
+},
+"sofa": {
+"3": "52dd91d4133c.mp3"
+},
+"door": {
+"3": "dd8f54cdaf1e.mp3"
+},
+"window": {
+"3": "d7133a2ce718.mp3"
+},
+"tv": {
+"3": "4ab012be3592.mp3"
+},
+"fridge": {
+"3": "45f5705ffe84.mp3"
+},
+"shower": {
+"3": "9e3f9e609f9f.mp3"
+},
+"washing machine": {
+"3": "73ac53d530ed.mp3"
+},
+"stairs": {
+"3": "6070b9497158.mp3"
+},
+"wi-fi": {
+"3": "b1614d6b99f3.mp3"
+},
+"they": {
+"0": "a5a6e04f6c8a.mp3",
+"1": "5d9a418cc9fb.mp3",
+"2": "2c40a4af8685.mp3"
+},
+"there isn't a garden.": {
+"0": "b2231190b33a.mp3"
+},
+"are there windows?": {
+"0": "e3d0b705a59f.mp3"
+},
+"hello! you're alex, right? come in!": {
+"3": "f2f3063c3e70.mp3"
+},
+"yes, i am. nice to meet you!": {
+"0": "cd145e60208d.mp3"
+},
+"this is the flat. there are two bedrooms and a big kitchen.": {
+"3": "1227aa073398.mp3"
+},
+"yes, there is. it's next to your room.": {
+"3": "7cb7a7cdcf8b.mp3"
+},
+"and is there wi-fi?": {
+"0": "335023658353.mp3"
+},
+"yes, of course! so, do you like it?": {
+"3": "c75974d01481.mp3"
+},
+"yes! i'll take it!": {
+"0": "c47811ddc4f8.mp3"
+},
+"great! here are your keys. welcome home!": {
+"3": "7425535161c9.mp3"
+},
+"it's nice. how much is it?": {
+"0": "a5cb15cb3009.mp3"
+},
+"it's two hundred pounds a week.": {
+"3": "aea7fee8c981.mp3"
+},
+"ok. i'll take it!": {
+"0": "fae407622348.mp3"
+},
+"oh, no. thank you, olivia. goodbye!": {
+"0": "7ed109c8d8a1.mp3"
+},
+"no problem! good luck, alex!": {
+"3": "bac981df98c6.mp3"
+},
+"no, there isn't. but there's a park next to the flat.": {
+"3": "30b5dc2cc29a.mp3"
+},
+"nice! is there a bathroom?": {
+"0": "38d8f03e6d0b.mp3"
+},
+"hello from london! i'm olivia.": {
+"3": "9db948cd92f8.mp3"
+},
+"this is my street.": {
+"3": "3ec1924d3769.mp3"
+},
+"there are pink, blue and yellow houses.": {
+"3": "1094155c2068.mp3"
+},
+"there's a small café next to my flat.": {
+"3": "98bfdbefe59c.mp3"
+},
+"there isn't a garden, but there's a red door!": {
+"3": "32f57c40ae78.mp3"
+},
+"yes, there is.": {
+"0": "e19b19ef171c.mp3"
+},
+"no, there aren't.": {
+"0": "06b7a49f34e3.mp3"
+},
+"living room": {
+"0": "dfad3ea755ce.mp3"
+},
+"the rent": {
+"0": "aef180ba0af6.mp3"
+},
+"it's in the box.": {
+"0": "f343dc026366.mp3",
+"1": "33f0de467e86.mp3",
+"2": "4010df916c2f.mp3"
+},
+"it's on the table.": {
+"0": "d1776099dc7f.mp3",
+"1": "decf95d2c8c3.mp3",
+"2": "80758e2d39fd.mp3"
+},
+"it's in the drawer.": {
+"0": "81ed0677e729.mp3",
+"1": "1d1e50b33fb5.mp3",
+"2": "5108a07115be.mp3"
+},
+"in": {
+"3": "8135bec8f4ad.mp3"
+},
+"on": {
+"3": "84b4ff565379.mp3"
+},
+"under": {
+"3": "b788b4138f29.mp3"
+},
+"behind": {
+"3": "6b41805d78db.mp3"
+},
+"in front of": {
+"3": "99fc9a6bb4fd.mp3"
+},
+"between": {
+"3": "d1d946afe312.mp3",
+"0": "2db04fd789d5.mp3"
+},
+"near": {
+"3": "b5083b4af424.mp3"
+},
+"on the box": {
+"0": "b48632a8affb.mp3",
+"1": "1f922685e3cf.mp3",
+"2": "e1be18b5199b.mp3"
+},
+"in the box": {
+"0": "3f64bc2c5c1b.mp3",
+"1": "aac4342fc997.mp3",
+"2": "4045b4b63189.mp3"
+},
+"kiss": {
+"0": "08ebd819b483.mp3",
+"1": "889d9b3f7969.mp3",
+"2": "b950b6871ec4.mp3"
+},
+"the cat is on the sofa.": {
+"0": "cec52569aaeb.mp3"
+},
+"hi, alex! are you ok?": {
+"4": "0cbfa46c7434.mp3"
+},
+"no! where are my keys?": {
+"0": "8a8beca6aea2.mp3"
+},
+"hmm. are they on the table?": {
+"4": "ae58f9f55de9.mp3"
+},
+"no, they aren't.": {
+"0": "e766169286b8.mp3"
+},
+"are they in your bag?": {
+"4": "a655a8219189.mp3"
+},
+"no. there's a book in my bag.": {
+"0": "0f6efc505f80.mp3"
+},
+"oh, look! what's that under the cat?": {
+"4": "4449632dd530.mp3"
+},
+"my keys! they're under the cat!": {
+"0": "c299123ca491.mp3"
+},
+"he likes keys! your bus is in front of the shop.": {
+"4": "028736a76524.mp3"
+},
+"thank you, harry! bye!": {
+"0": "c4824f2e5a06.mp3"
+},
+"bye, alex! run!": {
+"4": "25216dadc352.mp3"
+},
+"it's ok. how much is this book?": {
+"0": "2121a913c1af.mp3"
+},
+"for you? five pounds. sit down, have a tea!": {
+"4": "31654c2f709e.mp3"
+},
+"i don't know. can you repeat that, please?": {
+"0": "f51f1f89cda8.mp3"
+},
+"your bag. look in your bag.": {
+"4": "c29ff80e1a67.mp3"
+},
+"there's a book, but there aren't any keys.": {
+"0": "db9cc9d85286.mp3"
+},
+"they're on the sofa.": {
+"0": "00a4ef6a8f5d.mp3"
+},
+"hi! i'm harry. i work in this bookshop.": {
+"4": "d925ece123bf.mp3"
+},
+"there are books on the chairs, under the tables and on the stairs!": {
+"4": "c27687c8319b.mp3"
+},
+"where's my cat?": {
+"4": "f674395851ae.mp3"
+},
+"he's behind the big blue book.": {
+"4": "d1fdf46f93fe.mp3"
+},
+"he sleeps there every day.": {
+"4": "b1af5820338a.mp3"
+},
+"the keys are on the floor.": {
+"0": "cf282161bf61.mp3"
+},
+"here they are!": {
+"0": "3fe5b5d3b713.mp3"
+},
+"look!": {
+"0": "8b7b3bd85f2f.mp3"
+},
+"it's next to the station.": {
+"0": "c76c7efc8980.mp3",
+"1": "5aa5ad088586.mp3",
+"2": "5276cac57b4f.mp3"
+},
+"there's a new supermarket.": {
+"0": "1e36c494d4d5.mp3",
+"1": "72fa22c0f0b2.mp3",
+"2": "531e50a4dce8.mp3"
+},
+"the hospital is very big.": {
+"0": "8583c565568d.mp3",
+"1": "9f952e042bdc.mp3",
+"2": "9ad9dbb000a7.mp3"
+},
+"pharmacy": {
+"4": "2f217887a125.mp3"
+},
+"bakery": {
+"4": "02b1a9704eed.mp3"
+},
+"school": {
+"4": "2d1a18c5d5cb.mp3"
+},
+"church": {
+"4": "99d9b17d8c26.mp3"
+},
+"cinema": {
+"4": "cdabec228dc6.mp3"
+},
+"post office": {
+"4": "4432053b50f7.mp3"
+},
+"noisy": {
+"4": "231078d27f3f.mp3"
+},
+"quiet": {
+"0": "831c45f9fc89.mp3",
+"1": "ccac43576c7b.mp3",
+"2": "878cea49fc41.mp3"
+},
+"clean": {
+"4": "e6d5c45e09bc.mp3"
+},
+"quite": {
+"0": "7fa16b80487d.mp3",
+"1": "dc516be657ad.mp3",
+"2": "3b03e9862165.mp3"
+},
+"there aren't any trees.": {
+"0": "8a35fc780cee.mp3"
+},
+"alex, you live here now. is there a bank near here?": {
+"4": "e88a1690a908.mp3"
+},
+"yes, there is. it's opposite the station.": {
+"0": "b0ac98140c3f.mp3"
+},
+"good! and is there a cinema?": {
+"4": "65c7a25dd22e.mp3"
+},
+"are there any good restaurants?": {
+"4": "ef237aee7ba3.mp3"
+},
+"yes, there are a lot of restaurants.": {
+"0": "602e28bdbd94.mp3"
+},
+"you know a lot! so, do you like it here?": {
+"4": "d188938bb04c.mp3"
+},
+"yes! it's noisy, but i love it.": {
+"0": "53814a4ffb55.mp3"
+},
+"then you're a londoner now!": {
+"4": "86e5b9a37230.mp3"
+},
+"it's ok, but i like new york too.": {
+"0": "b5d91bf32c98.mp3"
+},
+"ha! new york is good. but is there a cat in your bookshop?": {
+"4": "bc2345d67967.mp3"
+},
+"yes, there are some near the market.": {
+"0": "9effadbbe4c6.mp3"
+},
+"no, there isn't. but there's a park.": {
+"0": "e41626fa71c3.mp3"
+},
+"oh, the park is beautiful!": {
+"4": "eab7c18cae0f.mp3"
+},
+"yes, and it's very quiet.": {
+"0": "f99613e9f10d.mp3"
+},
+"are there any restaurants?": {
+"0": "5653be5c1b71.mp3"
+},
+"this bridge is near my flat.": {
+"3": "24ea2f92ebaa.mp3"
+},
+"there are a lot of people here on sunday.": {
+"3": "687ed6cc165d.mp3"
+},
+"there's a market between the bridge and the station.": {
+"3": "8480b378b5b1.mp3"
+},
+"there aren't any cars in the market.": {
+"3": "1e545ca1221e.mp3"
+},
+"it's old, it's big, and i love it!": {
+"3": "4863be84593c.mp3"
+},
+"opposite": {
+"0": "875fe587f906.mp3"
+},
+"it's five minutes from here.": {
+"0": "48f82a42023d.mp3"
+},
+"she's a nurse.": {
+"0": "4956d1d66f15.mp3",
+"1": "5b0b149db610.mp3",
+"2": "d76553760e61.mp3"
+},
+"he's a cook.": {
+"0": "7b5e499450fb.mp3",
+"1": "d4beaef55675.mp3",
+"2": "311ae711ef58.mp3"
+},
+"he's a bus driver.": {
+"0": "6ae91b3d6b58.mp3",
+"1": "fdd7b3d71d25.mp3",
+"2": "028e2e6d7050.mp3"
+},
+"she's a doctor.": {
+"0": "0ce6a0e04c7c.mp3",
+"1": "aa7ea58d0813.mp3",
+"2": "73f58c988050.mp3"
+},
+"drinks tea": {
+"3": "e61870fa5f50.mp3"
+},
+"runs": {
+"3": "be3945e776b1.mp3"
+},
+"plays the guitar": {
+"3": "b5e796f194d1.mp3"
+},
+"walks the dog": {
+"3": "f1cf62b7f822.mp3"
+},
+"studies": {
+"3": "87efcb98e519.mp3"
+},
+"cleans": {
+"3": "9c6113987a44.mp3"
+},
+"always": {
+"3": "6df98a10028d.mp3"
+},
+"usually": {
+"3": "bfb880c11a4b.mp3"
+},
+"sometimes": {
+"3": "697aa0caafa3.mp3"
+},
+"never": {
+"3": "531bcc046c4c.mp3"
+},
+"works": {
+"0": "cf33cbd73ebc.mp3",
+"1": "0ddaa9afe839.mp3",
+"2": "bd719cfab1e0.mp3"
+},
+"lives": {
+"0": "099c25a881c6.mp3",
+"1": "8d2f165a545c.mp3",
+"2": "45fe41221985.mp3"
+},
+"leaves": {
+"0": "b08b9d47cb62.mp3",
+"1": "443e56787cf9.mp3",
+"2": "299784bff11a.mp3"
+},
+"she always drinks tea.": {
+"0": "c57b0b8ab0fd.mp3"
+},
+"tea? so, do you know the neighbours?": {
+"3": "800a31a11ecc.mp3"
+},
+"yes, please. i know tom.": {
+"0": "8f88f8c6f8f7.mp3"
+},
+"what does tom do?": {
+"3": "3a44aa5e1a9e.mp3"
+},
+"he's a cook. he works at night.": {
+"0": "47f6e2087402.mp3"
+},
+"really? so what does he do in the morning?": {
+"3": "39c6279e94b0.mp3"
+},
+"he sleeps!": {
+"0": "556195b6d624.mp3"
+},
+"hmm! and who plays the guitar at six in the morning?": {
+"3": "14dd88e4ca40.mp3"
+},
+"not tom. he never plays the guitar.": {
+"0": "80c253f5bd8d.mp3"
+},
+"then it's mrs. green! she's eighty!": {
+"3": "8cae05f1a6ee.mp3"
+},
+"i don't know. does harry play the guitar?": {
+"0": "848268ece54e.mp3"
+},
+"yes, he does! harry! you and your guitar!": {
+"3": "c7fc17e1e354.mp3"
+},
+"no, i don't. who lives here?": {
+"0": "93fc3efc8eef.mp3"
+},
+"mrs. green lives next door. she has four cats! and tom lives at number three.": {
+"3": "0fe4cb08d79b.mp3"
+},
+"oh, i know tom!": {
+"0": "dab7a0cb23b0.mp3"
+},
+"this is my grandmother, rose.": {
+"4": "8737ec596273.mp3"
+},
+"she lives in london and she's eighty years old.": {
+"4": "8562cb1e93ab.mp3"
+},
+"she always drinks tea at four o'clock.": {
+"4": "27caaf785cc1.mp3"
+},
+"she doesn't like coffee.": {
+"4": "136071c5d37a.mp3"
+},
+"on sunday she swims in the lake. in winter too!": {
+"4": "6042d687f15c.mp3"
+},
+"yes, she does.": {
+"0": "01b9dca09251.mp3"
+},
+"no, he doesn't.": {
+"0": "d5c15e7904f8.mp3"
+},
+"what does he do?": {
+"0": "9f59249ca4d6.mp3"
+},
+"she's cooking.": {
+"0": "c8fca32da87a.mp3",
+"1": "1673afd2336e.mp3",
+"2": "ff3cdda82559.mp3"
+},
+"he's reading.": {
+"0": "e92d53641318.mp3",
+"1": "a32973d154db.mp3",
+"2": "0573b401542d.mp3"
+},
+"she's running.": {
+"0": "c56878a52b1e.mp3",
+"1": "c5d6173f6444.mp3",
+"2": "ca1afdc5f48e.mp3"
+},
+"the dog is sleeping.": {
+"0": "5db5e90a2d23.mp3",
+"1": "2a72d5efb7c4.mp3",
+"2": "33ce49373f1f.mp3"
+},
+"eating": {
+"0": "9acd38a59615.mp3"
+},
+"drinking": {
+"0": "0ff427d49663.mp3"
+},
+"writing": {
+"0": "bf337a081df1.mp3"
+},
+"studying": {
+"0": "cc92c4c749e5.mp3"
+},
+"listening to music": {
+"0": "64f89a81f96c.mp3"
+},
+"watching a movie": {
+"0": "18e959747089.mp3"
+},
+"dancing": {
+"0": "41b10b3c3650.mp3"
+},
+"driving": {
+"0": "6c6c98d841be.mp3"
+},
+"cleaning": {
+"0": "039b56a0938a.mp3"
+},
+"swimming": {
+"0": "d221e1816508.mp3"
+},
+"walking": {
+"0": "8041f7a7c345.mp3",
+"1": "36a3f3d2c6e0.mp3",
+"2": "1e6560e6a5af.mp3"
+},
+"working": {
+"0": "fa7688e176a4.mp3",
+"1": "c7f2b26dae07.mp3",
+"2": "b12e610991cc.mp3"
+},
+"i'm cooking.": {
+"0": "853adc555799.mp3"
+},
+"they're playing.": {
+"0": "27eca429bcbe.mp3"
+},
+"hey, alex! can you hear me? what are you doing?": {
+"1": "5a19076295d9.mp3"
+},
+"hi, kai! i'm cooking dinner.": {
+"0": "4e6e3950219c.mp3"
+},
+"nice! what are you making?": {
+"1": "ba49e0e186ba.mp3"
+},
+"i'm making pasta.": {
+"0": "5760edd1cb2f.mp3"
+},
+"yum! are you working today?": {
+"1": "15dc7e2c4fea.mp3"
+},
+"no, i'm not working today.": {
+"0": "d0bd55a8b137.mp3"
+},
+"then come to the beach! oh no… my dog is eating my lunch!": {
+"1": "c4f6f8740f69.mp3"
+},
+"ha ha! i'm coming, and i have pasta!": {
+"0": "553a884731aa.mp3"
+},
+"you're the best! we're waiting for you!": {
+"1": "94e08e4dd30d.mp3"
+},
+"oh no! call me later, kai!": {
+"0": "a09fd30dfc20.mp3"
+},
+"ok! bye! no, no, no! not the sandwich!": {
+"1": "1b71d8be4b4f.mp3"
+},
+"yes! and you? what are you doing?": {
+"0": "e8b23bf33a71.mp3"
+},
+"i'm sitting on the beach with zoe. we're watching the sun. and you?": {
+"1": "35a4fb241cc5.mp3"
+},
+"i'm cooking dinner.": {
+"0": "5fa41e20981a.mp3"
+},
+"hi! it's kai. i'm in san francisco.": {
+"1": "d7a9b508928b.mp3"
+},
+"right now i'm sitting on the beach.": {
+"1": "1a963f13126b.mp3"
+},
+"my dog is running in the water.": {
+"1": "5c58ba215bdf.mp3"
+},
+"some people are taking photos of the bridge.": {
+"1": "2b192745ce89.mp3"
+},
+"what are you doing? call me!": {
+"1": "d6492fc15f9a.mp3"
+},
+"i cook every day.": {
+"0": "d353c64fe27f.mp3"
+},
+"i'm cooking now.": {
+"0": "50d5edecec64.mp3"
+},
+"can you hear me?": {
+"0": "893652d6dc46.mp3"
+},
+"call me later!": {
+"0": "811ecc301a7c.mp3"
+},
+"she can drive.": {
+"0": "218a92862b39.mp3",
+"1": "8a2c5999a011.mp3",
+"2": "6a21ec1fdb22.mp3"
+},
+"can you sing?": {
+"0": "dde6aa24596b.mp3",
+"1": "c920715872de.mp3",
+"2": "1f833cb4dc92.mp3"
+},
+"he can't dance.": {
+"0": "466efe9047fc.mp3",
+"1": "8d7cd6c4366b.mp3",
+"2": "1f942e6eff91.mp3"
+},
+"ride a bike": {
+"0": "8045900d6e90.mp3"
+},
+"draw": {
+"0": "eeee8bd9207d.mp3"
+},
+"play the piano": {
+"0": "4fcf01734aa7.mp3"
+},
+"play chess": {
+"0": "06358252bcea.mp3"
+},
+"bake a cake": {
+"0": "bb54c123ceb6.mp3"
+},
+"take good photos": {
+"0": "ba07de6be749.mp3"
+},
+"use a computer": {
+"0": "5eb757e203c6.mp3"
+},
+"sew": {
+"0": "23d304f18858.mp3"
+},
+"surf": {
+"0": "f2a42192daa9.mp3"
+},
+"fix things": {
+"0": "2bc72462aee3.mp3"
+},
+"i can't swim.": {
+"0": "b6a3ee510e3b.mp3",
+"1": "aa588963e3fc.mp3",
+"2": "98339cc43771.mp3"
+},
+"thing": {
+"0": "42059fe61805.mp3",
+"1": "164eafb13ea5.mp3",
+"2": "3c4329352d82.mp3"
+},
+"i can cook very well.": {
+"0": "e0e74e74d0e6.mp3"
+},
+"hi, alex! i'm zoe. i have some questions for you. can you swim?": {
+"0": "3d85b3dec7db.mp3"
+},
+"yes, i can. i can swim very well.": {
+"1": "46289139c108.mp3"
+},
+"great. can you speak spanish?": {
+"0": "74f50e880901.mp3"
+},
+"yes, i can speak spanish and english.": {
+"1": "c7bef817a647.mp3"
+},
+"perfect! and can you drive the bus?": {
+"0": "e843f5473208.mp3"
+},
+"no, i can't. but i can ride a bike!": {
+"1": "43516b79bbb7.mp3"
+},
+"ha! a bike with twenty children? that's fun!": {
+"0": "ef7eecc238b2.mp3"
+},
+"and i can cook, too!": {
+"1": "b4b30f8a3a0a.mp3"
+},
+"we need a cook! can you start on monday?": {
+"0": "859d9821bc0d.mp3"
+},
+"yes, i can! thank you!": {
+"1": "75db19315406.mp3"
+},
+"welcome to the camp, alex!": {
+"0": "fe1ed449b844.mp3"
+},
+"i can't on monday. can i start on tuesday?": {
+"1": "faaaf2d8b764.mp3"
+},
+"tuesday is ok! see you!": {
+"0": "5a81db48602b.mp3"
+},
+"no, i can't. sorry.": {
+"1": "9496444822ef.mp3"
+},
+"no problem, kai can drive. what can you do with children?": {
+"0": "ce3f8b02ef55.mp3"
+},
+"i can draw and i can cook.": {
+"1": "e218129e1158.mp3"
+},
+"yes, a little.": {
+"1": "e0049ee5d1b8.mp3"
+},
+"hello from san francisco! i'm zoe.": {
+"0": "66317c987c9a.mp3"
+},
+"this street has eight turns. you can walk or drive.": {
+"0": "b9ecb6ddacbb.mp3"
+},
+"i can't drive, so i walk.": {
+"0": "d7dec5e8f6a6.mp3"
+},
+"my brother can ride a bike here. he's crazy!": {
+"0": "00533a69b213.mp3"
+},
+"can you see the sea? it's behind the houses.": {
+"0": "22ee533a2274.mp3"
+},
+"yes, i can.": {
+"0": "28ab097e1a87.mp3"
+},
+"no, i can't.": {
+"0": "3887d0229b32.mp3"
+},
+"very well": {
+"0": "6abd316d9a78.mp3"
+},
+"a little": {
+"0": "c5998f18014f.mp3"
+},
+"not very well": {
+"0": "3628c6d28ca0.mp3"
+},
+"he's very tall.": {
+"0": "a667ad2ea6a1.mp3",
+"1": "5f00367c6f96.mp3",
+"2": "f8f05c1492a7.mp3"
+},
+"she has short hair.": {
+"0": "2c376716fbb0.mp3",
+"1": "d13324eb063c.mp3",
+"2": "58790f96b861.mp3"
+},
+"she's wearing glasses.": {
+"0": "637e9b8da318.mp3",
+"1": "744fc3eb47c3.mp3",
+"2": "ebfe80cb9efc.mp3"
+},
+"he has a beard.": {
+"0": "6be2338c7920.mp3",
+"1": "d8983bcdd761.mp3",
+"2": "29e700bbb354.mp3"
+},
+"jeans": {
+"0": "a6a7de6cc32e.mp3"
+},
+"dress": {
+"0": "7bfc22bf7a41.mp3"
+},
+"scarf": {
+"0": "4754d4401df6.mp3"
+},
+"blonde hair": {
+"0": "b58660b09f4f.mp3"
+},
+"curly hair": {
+"0": "2f50276ee7dc.mp3"
+},
+"blue eyes": {
+"0": "5da677546e00.mp3"
+},
+"young": {
+"0": "3b668bc96ae5.mp3"
+},
+"her": {
+"0": "f53381d65c95.mp3",
+"1": "9f14b21e4e8c.mp3",
+"2": "14a87e0d3aef.mp3"
+},
+"shirt": {
+"0": "8c924c752017.mp3",
+"1": "eb1be0354ff9.mp3",
+"2": "ea8211d269ad.mp3"
+},
+"he's tall.": {
+"0": "93827ac70f3c.mp3"
+},
+"she has blue eyes.": {
+"0": "348f1c5000b9.mp3"
+},
+"alex, help me! i can't find my sister!": {
+"1": "25382ed4bfbc.mp3"
+},
+"ok! what does she look like?": {
+"0": "3c3fdbd57533.mp3"
+},
+"she's short and she has curly hair.": {
+"1": "133894c7dda3.mp3"
+},
+"what's she wearing?": {
+"0": "5c7876373762.mp3"
+},
+"a green dress and a yellow cap.": {
+"1": "19054996193c.mp3"
+},
+"i can see a girl in a green dress!": {
+"0": "f689cff401bb.mp3"
+},
+"where is she?": {
+"1": "8f31c1538805.mp3"
+},
+"she's near the sea lions.": {
+"0": "989d9888e584.mp3"
+},
+"and what's she doing?": {
+"1": "528c3d3b8c12.mp3"
+},
+"she's taking photos of us!": {
+"0": "9a446a2ccfa5.mp3"
+},
+"ha! she can see us! hi, mia!": {
+"1": "7000148f3232.mp3"
+},
+"she's eating ice cream.": {
+"0": "5b79a528731e.mp3"
+},
+"of course! she always finds the ice cream!": {
+"1": "a47cec888d76.mp3"
+},
+"is she wearing glasses?": {
+"0": "789dcbac1aaf.mp3"
+},
+"yes, she is! big, red glasses.": {
+"1": "0eb37ac99e8a.mp3"
+},
+"and what's she wearing?": {
+"0": "61d8bb41d6a2.mp3"
+},
+"she's tall.": {
+"0": "8e9be56c2e83.mp3"
+},
+"look at these sea lions! they're big and noisy.": {
+"1": "4a2dd7cb66ed.mp3"
+},
+"the old one is sleeping in the sun.": {
+"1": "8288c03373a6.mp3"
+},
+"the small one has big black eyes.": {
+"1": "a91371f0bdd4.mp3"
+},
+"the man in the photo is my dad.": {
+"1": "435b53e2ce3b.mp3"
+},
+"he's tall, he has grey hair, and he's wearing a yellow hat.": {
+"1": "44f42bc0dab4.mp3"
+},
+"the man with the beard": {
+"0": "3561a2cb31cc.mp3"
+},
+"the girl in the green dress": {
+"0": "3b502cdfaa23.mp3"
+},
+"i like hiking.": {
+"0": "19627b848dee.mp3",
+"1": "58ed18af740c.mp3",
+"2": "8e51f9e05032.mp3"
+},
+"we love camping.": {
+"0": "38659fd65c61.mp3",
+"1": "9c7a6e3c00e0.mp3",
+"2": "1d6132c127b0.mp3"
+},
+"he hates shopping.": {
+"0": "68787535ab25.mp3",
+"1": "370552d3c435.mp3",
+"2": "b1e758702721.mp3"
+},
+"she loves painting.": {
+"0": "892b72c35272.mp3",
+"1": "9fce08ddaa22.mp3",
+"2": "967a207735ca.mp3"
+},
+"singing": {
+"0": "87e9002e3106.mp3"
+},
+"playing video games": {
+"0": "cc70f5fb882a.mp3"
+},
+"travelling": {
+"0": "dadd3abf330f.mp3"
+},
+"going to the movies": {
+"0": "2b6418a49e45.mp3"
+},
+"i love it!": {
+"0": "88226e1856cd.mp3"
+},
+"i like it.": {
+"0": "7a4ec33b2c90.mp3"
+},
+"it's ok.": {
+"0": "7e876687858c.mp3"
+},
+"i hate it!": {
+"0": "028e5c35e3a9.mp3"
+},
+"i want to go.": {
+"0": "62d61f5fb591.mp3",
+"1": "68bc1edf3632.mp3",
+"2": "671c99bc914e.mp3"
+},
+"i won't go.": {
+"0": "716b2b7af0ac.mp3",
+"1": "5e31f0ae4dc9.mp3",
+"2": "1d4a69498120.mp3"
+},
+"see": {
+"0": "328700aaf6fe.mp3",
+"1": "9cdc7b2863bb.mp3",
+"2": "6bc172619eaa.mp3"
+},
+"she likes swimming.": {
+"0": "9e686caf46a7.mp3"
+},
+"it's saturday tomorrow! what do you like doing?": {
+"0": "fa3ae8fcb4d6.mp3"
+},
+"i love swimming and i like hiking.": {
+"1": "369dced34b1d.mp3"
+},
+"hiking! i love hiking! we can start at five in the morning!": {
+"0": "06be8584b6dc.mp3"
+},
+"at five? i hate getting up early!": {
+"1": "7410e2356297.mp3"
+},
+"ha! you're like kai. ok, at ten. do you like camping?": {
+"0": "620cba221f7c.mp3"
+},
+"i don't know. is it fun?": {
+"1": "3576063a9a6b.mp3"
+},
+"yes! you can see the stars and hear the sea.": {
+"0": "2f8e8089749d.mp3"
+},
+"then i want to try it!": {
+"1": "78b49a840c64.mp3"
+},
+"great! do you want to invite kai?": {
+"0": "46904f8e7463.mp3"
+},
+"yes! i like him. he's fun.": {
+"1": "0cdda3773b6e.mp3"
+},
+"perfect! and his dog loves the beach!": {
+"0": "684b776a05e8.mp3"
+},
+"no, he hates camping.": {
+"1": "15e2b0dd8f38.mp3"
+},
+"true! he wants a hotel with wi-fi!": {
+"0": "429f73a21d51.mp3"
+},
+"yes, i love it!": {
+"1": "5755e9e4d15a.mp3"
+},
+"good idea! do you want to go at six in the morning?": {
+"0": "04ead4c154c7.mp3"
+},
+"no, thank you! i hate getting up early.": {
+"1": "9f4f2c058f89.mp3"
+},
+"i like her.": {
+"0": "96a2e108b223.mp3"
+},
+"i love walking here in the morning.": {
+"0": "8b6c2f87f26d.mp3"
+},
+"these trees are very tall and very old.": {
+"0": "e8177e5c5d4e.mp3"
+},
+"kai doesn't like getting up early.": {
+"0": "c07bc272382d.mp3"
+},
+"he wants to sleep, and i want to walk!": {
+"0": "ab9cdb0babad.mp3"
+},
+"do you want to come with me?": {
+"0": "a84fb78072be.mp3"
+},
+"me too!": {
+"0": "f5bc5721940c.mp3"
+},
+"really?": {
+"0": "71ede9ef86c9.mp3"
+},
+"how about you?": {
+"0": "4f90e3571542.mp3"
+},
+"there isn't any rice.": {
+"0": "1c1f7b8fd34a.mp3",
+"1": "12120536f7eb.mp3",
+"2": "96c28d2bc972.mp3"
+},
+"cheese": {
+"2": "aa1d2f64d7cf.mp3"
+},
+"chicken": {
+"2": "ed44ad99010c.mp3"
+},
+"fish": {
+"2": "3ac6632543b9.mp3"
+},
+"tomatoes": {
+"2": "dda105824f5b.mp3"
+},
+"onions": {
+"2": "7179b51cdc98.mp3"
+},
+"apples": {
+"2": "9cc44733687a.mp3"
+},
+"bananas": {
+"2": "b05764749bbb.mp3"
+},
+"butter": {
+"2": "17f554fa6324.mp3"
+},
+"salt": {
+"2": "e311901c6a37.mp3"
+},
+"oil": {
+"2": "efa940d89cd2.mp3"
+},
+"carrots": {
+"2": "0f68100808d2.mp3"
+},
+"ice": {
+"0": "44a59b9b695d.mp3",
+"1": "ec7925b658b7.mp3",
+"2": "c573821b6348.mp3"
+},
+"bird": {
+"0": "85481e1fd1af.mp3",
+"1": "4eb93e7a5ffd.mp3",
+"2": "50702ab43629.mp3"
+},
+"we need three tomatoes.": {
+"0": "e6d8a979328c.mp3"
+},
+"let's make pancakes! can you open the fridge? is there any milk?": {
+"2": "b8f1f433518b.mp3"
+},
+"yes, there's some milk.": {
+"0": "014df3a8102f.mp3"
+},
+"good! and how about eggs?": {
+"2": "8937b57092a6.mp3"
+},
+"we have three eggs.": {
+"0": "8e7c61304d38.mp3"
+},
+"perfect. now, the butter.": {
+"2": "ecc48927d083.mp3"
+},
+"oh no, there isn't any butter!": {
+"0": "c6d820d6d86c.mp3"
+},
+"no butter? what can we do?": {
+"2": "80f1b0f8c0e2.mp3"
+},
+"i can go to the supermarket.": {
+"0": "bc8297551d8c.mp3"
+},
+"thank you! and we need some fruit, too!": {
+"2": "635f5564d7f4.mp3"
+},
+"do you have any oil?": {
+"0": "5e55b6180589.mp3"
+},
+"oil! great idea! mmm, pancakes!": {
+"2": "0bfbdf319587.mp3"
+},
+"there are some eggs.": {
+"0": "7368cac6c550.mp3"
+},
+"we need two. do we have two?": {
+"2": "0acaae8cd50f.mp3"
+},
+"yes, we have three.": {
+"0": "7bb884b6ee61.mp3"
+},
+"hi from toronto! i'm priya, and i love food.": {
+"2": "feaad7570ce1.mp3"
+},
+"today i'm making a picnic.": {
+"2": "03bed789bc1d.mp3"
+},
+"there's some bread, some cheese, and a lot of fruit.": {
+"2": "16300e8a8afa.mp3"
+},
+"there isn't any coffee, but there's some hot chocolate.": {
+"2": "7f8c712f7feb.mp3"
+},
+"can you see the tower? we're eating near the lake!": {
+"2": "a5c5783f4e8d.mp3"
+},
+"a bottle of water": {
+"0": "b40dd9f0a78a.mp3"
+},
+"a glass of milk": {
+"0": "1eab3ed06d86.mp3"
+},
+"a slice of bread": {
+"0": "002faa0dfef1.mp3"
+},
+"can i have a salad, please?": {
+"0": "fc4958e073b9.mp3",
+"1": "11a22b35ac9f.mp3",
+"2": "f5a43833a0aa.mp3"
+},
+"i'd like a burger.": {
+"0": "f97211164501.mp3",
+"1": "5d77a9fd49d0.mp3",
+"2": "e75f905b3dc2.mp3"
+},
+"would you like a dessert?": {
+"0": "50fc4d8bfa64.mp3",
+"1": "04b3921eb189.mp3",
+"2": "4c5d72d5fd78.mp3"
+},
+"the menu": {
+"1": "bbd25d5934d3.mp3"
+},
+"fork": {
+"1": "62f3f0697d00.mp3"
+},
+"knife": {
+"1": "ff43488719f6.mp3"
+},
+"spoon": {
+"1": "a3610cfffbfe.mp3"
+},
+"juice": {
+"1": "31266342eac0.mp3"
+},
+"fries": {
+"1": "c4d4b230410b.mp3"
+},
+"steak": {
+"1": "e19ea4d27860.mp3"
+},
+"spicy": {
+"1": "b377fb274f65.mp3"
+},
+"delicious": {
+"1": "1d90271c12d2.mp3"
+},
+"tip": {
+"1": "b42c4f5a2566.mp3"
+},
+"desert": {
+"0": "2d290badb3f1.mp3",
+"1": "039eb6697bc5.mp3",
+"2": "bc1d794e948f.mp3"
+},
+"soap": {
+"0": "98925adc3f98.mp3",
+"1": "5b6b3fa0adee.mp3",
+"2": "3a4e1fa325dc.mp3"
+},
+"a table for two, please.": {
+"0": "ec50d8a87543.mp3"
+},
+"i'll have the soup, please.": {
+"0": "b7ff20622cef.mp3"
+},
+"good evening! how can i help you?": {
+"1": "1c50a4e3e2f6.mp3"
+},
+"of course. here's the menu. would you like a drink?": {
+"1": "5519ef40dae9.mp3"
+},
+"yes, please. two juices.": {
+"0": "944f2eae548e.mp3"
+},
+"a salad for her, and i'll have a burger.": {
+"0": "25be0c269901.mp3"
+},
+"good choice! everything on the burger?": {
+"1": "5b8ae1253206.mp3"
+},
+"and here's your food. enjoy! … would you like a dessert?": {
+"1": "4519132af3bd.mp3"
+},
+"yes, please! we'd like the apple pie.": {
+"0": "d995ec701a7a.mp3"
+},
+"one apple pie, two spoons! it's hot, be careful!": {
+"1": "c5b4dd0ccf69.mp3"
+},
+"no, thank you. can we have the bill, please?": {
+"0": "c15e93233494.mp3"
+},
+"here you are. thank you, and good night!": {
+"1": "b3deecfc5029.mp3"
+},
+"what's good here?": {
+"0": "941a9e477bc9.mp3"
+},
+"the burger is delicious. it has cheese and onions.": {
+"1": "80df754fef7d.mp3"
+},
+"ok! i'll have the burger, and a salad for her.": {
+"0": "cf9ded0c3984.mp3"
+},
+"no, thank you. just water.": {
+"0": "b9d6a1cf2203.mp3"
+},
+"a burger without onions, please.": {
+"0": "9bb53ee19cd8.mp3"
+},
+"hi, i'm marc. i'm a waiter in this café.": {
+"1": "9fa2548daac1.mp3"
+},
+"here you can eat food from every country.": {
+"1": "491dc4c71f7d.mp3"
+},
+"my favourite dish is soup with bread and cheese.": {
+"1": "40a0bd8f03ae.mp3"
+},
+"would you like to try it?": {
+"1": "3584d4fe6a25.mp3"
+},
+"for dessert, we have apple pie!": {
+"1": "5b435593dd69.mp3"
+},
+"that's all, thank you.": {
+"0": "56221f50f7b3.mp3"
+},
+"it's delicious!": {
+"0": "0c10aa28cfe0.mp3"
+},
+"enjoy!": {
+"0": "ceef71eb1ccb.mp3"
+},
+"put them in the basket, please.": {
+"0": "c89769bedac7.mp3",
+"1": "54dedf3c5100.mp3",
+"2": "bb179203ff52.mp3"
+},
+"it's very cheap!": {
+"0": "413604f56687.mp3",
+"1": "ca8b0e08a533.mp3",
+"2": "3a4917bd840f.mp3"
+},
+"a kilo of": {
+"2": "f05f723a63f4.mp3"
+},
+"half a kilo of": {
+"2": "ab37d7f6d0fd.mp3"
+},
+"a can of": {
+"2": "7718a72f7b59.mp3"
+},
+"a bottle of": {
+"2": "8f686ad5d69d.mp3"
+},
+"a box of": {
+"2": "3d469c82357c.mp3"
+},
+"a bag of": {
+"2": "0fe484296cdc.mp3"
+},
+"grapes": {
+"2": "a255af291278.mp3"
+},
+"oranges": {
+"2": "db47ea9e620e.mp3"
+},
+"strawberries": {
+"2": "4eada3de82fe.mp3"
+},
+"lettuce": {
+"2": "dbe9e99039df.mp3"
+},
+"chip": {
+"0": "3954aaa29a15.mp3",
+"1": "c71f38dcd7bb.mp3",
+"2": "82fd04dc6534.mp3"
+},
+"much": {
+"0": "0d60269cac84.mp3",
+"1": "2eb435ad0f2f.mp3",
+"2": "d8377241bc72.mp3"
+},
+"match": {
+"0": "9ba0c4c4a68c.mp3",
+"1": "669baa1b510e.mp3",
+"2": "682ca7e27132.mp3"
+},
+"two bottles of milk.": {
+"0": "90d64de94b2a.mp3"
+},
+"how much is that?": {
+"0": "c435f80ed49f.mp3"
+},
+"fresh fruit! good morning, alex! what would you like?": {
+"2": "4bb4510ae82e.mp3"
+},
+"i'd like some apples, please.": {
+"1": "7954533c7161.mp3"
+},
+"how many do you want?": {
+"2": "6f11dbeff518.mp3"
+},
+"six, please.": {
+"1": "62547d9ffca6.mp3"
+},
+"here you are. anything else?": {
+"2": "a6d224e55126.mp3"
+},
+"yes, some cheese, please.": {
+"1": "33fb2d739cd8.mp3"
+},
+"half a kilo, please. how much is that?": {
+"1": "b3890c3bcd09.mp3"
+},
+"the apples and the cheese… that's twenty-five dollars.": {
+"2": "b21e4f7f9e00.mp3"
+},
+"oh, it's too expensive. i have twenty dollars.": {
+"1": "aa1dcebef0a3.mp3"
+},
+"for a friend? twenty is ok!": {
+"2": "4beafc9f4cee.mp3"
+},
+"ok. then just the apples, please.": {
+"1": "ee1ac6da046e.mp3"
+},
+"three dollars. thank you, alex!": {
+"2": "b9b69936f505.mp3"
+},
+"how much are the apples?": {
+"1": "caeacc1d019f.mp3"
+},
+"they're fifty cents each. very cheap!": {
+"2": "119b3e387a6d.mp3"
+},
+"great! i'd like some, please.": {
+"1": "4dc4bd0b05b9.mp3"
+},
+"it's saturday, and i'm at the market.": {
+"2": "4fb8f3bdbc13.mp3"
+},
+"i need a kilo of tomatoes and two bottles of milk.": {
+"2": "7008046fdafd.mp3"
+},
+"the cheese is delicious, but it's too expensive.": {
+"2": "803d7ef9e4d6.mp3"
+},
+"how many apples can i buy with five dollars?": {
+"2": "595a63bab2b4.mp3"
+},
+"ten! this market is cheap!": {
+"2": "2b5ecb427aad.mp3"
+},
+"that's all, thanks.": {
+"0": "04cdaf01b181.mp3"
+},
+"my stomach hurts.": {
+"0": "e79408f946f8.mp3",
+"1": "2481414d9498.mp3",
+"2": "dd2b56118b87.mp3"
+},
+"my back hurts.": {
+"0": "a570492117bb.mp3",
+"1": "8ec1b18e6580.mp3",
+"2": "260e580e41fd.mp3"
+},
+"my throat hurts.": {
+"0": "a12d4180f451.mp3",
+"1": "9959a1a26793.mp3",
+"2": "9c58635c8ad4.mp3"
+},
+"eyes": {
+"0": "78163c4da0be.mp3"
+},
+"tooth": {
+"0": "20561c786f90.mp3"
+},
+"arm": {
+"0": "d4a8688ad3a1.mp3"
+},
+"hand": {
+"0": "48250cbd2ac4.mp3"
+},
+"leg": {
+"0": "aa59ff25501c.mp3"
+},
+"foot": {
+"0": "d710320508a8.mp3"
+},
+"a fever": {
+"0": "15f43aaa37e6.mp3"
+},
+"a cough": {
+"0": "257940efee5e.mp3"
+},
+"medicine": {
+"0": "601085fbee38.mp3"
+},
+"mouth": {
+"0": "ccf9210094fe.mp3",
+"1": "2858d5640fc8.mp3",
+"2": "e288dad910fa.mp3"
+},
+"mouse": {
+"0": "606a448836ca.mp3",
+"1": "a67b0f7ccdb9.mp3",
+"2": "8e91bf597a4d.mp3"
+},
+"i don't feel well.": {
+"0": "83bb9472c834.mp3",
+"1": "d90627bff801.mp3"
+},
+"hello! what's the matter?": {
+"0": "a216c305e760.mp3"
+},
+"do you have a fever?": {
+"0": "d276be131123.mp3"
+},
+"no, i don't.": {
+"1": "1a8ed9987f1a.mp3"
+},
+"ok. when did it start?": {
+"0": "b55745d758f1.mp3"
+},
+"two days ago.": {
+"1": "8489d18bac22.mp3"
+},
+"i think it's a cold. take this twice a day, and you should rest.": {
+"0": "ecc11a9fa28b.mp3"
+},
+"twice a day. ok, thank you!": {
+"1": "4b30695c54c6.mp3"
+},
+"you're welcome. get well soon!": {
+"0": "5ce84a65a6bc.mp3"
+},
+"should i drink tea, too?": {
+"1": "f6d864458b14.mp3"
+},
+"yes! hot tea with honey. get well soon!": {
+"0": "588b0f8d4d97.mp3"
+},
+"your throat. today? two days ago?": {
+"0": "d53e2b634cbc.mp3"
+},
+"oh, i'm sorry. what hurts?": {
+"0": "3cd74e2f8cf5.mp3"
+},
+"it's very cold in toronto today!": {
+"1": "c50dd4433e5d.mp3"
+},
+"we're ice skating, and my feet hurt.": {
+"1": "d5189e81ad21.mp3"
+},
+"priya has a cold, so she's drinking tea.": {
+"1": "f58000ecbb6d.mp3"
+},
+"you should visit us in winter.": {
+"1": "25549ea85703.mp3"
+},
+"but you should wear a hat, a scarf and two jackets!": {
+"1": "4f7fbb313c5c.mp3"
+},
+"what's the matter?": {
+"0": "47f1b0813709.mp3"
+},
+"get well soon!": {
+"0": "78965fd8e3b2.mp3"
+},
+"i'm allergic to…": {
+"0": "082110d1b15c.mp3"
+},
+"it was cold yesterday.": {
+"0": "c36b461d846a.mp3",
+"1": "56bdbe1a327e.mp3",
+"2": "571ab9f1e64e.mp3"
+},
+"where were you last night?": {
+"0": "9f8afdca7173.mp3",
+"1": "5a36fb49926d.mp3",
+"2": "9807e9e8bc82.mp3"
+},
+"we were here last week.": {
+"0": "05277053cb37.mp3",
+"1": "faf8949d181b.mp3",
+"2": "6e020abeb3ce.mp3"
+},
+"last month": {
+"3": "270f5d4e1aa4.mp3"
+},
+"last year": {
+"3": "e6a4fbec44c9.mp3"
+},
+"two days ago": {
+"3": "4001a868090a.mp3"
+},
+"it was rainy.": {
+"3": "009cd196ea84.mp3"
+},
+"it was fun.": {
+"3": "efed64ef50ff.mp3"
+},
+"it was boring.": {
+"3": "d251e170a3e2.mp3"
+},
+"it was delicious.": {
+"3": "2f77d572c07f.mp3"
+},
+"i was born in…": {
+"3": "b6576bf8c3f6.mp3"
+},
+"when i was a child": {
+"3": "4a33ca546826.mp3"
+},
+"it was great!": {
+"3": "124f0e4125b4.mp3"
+},
+"were": {
+"0": "25bb8fc47e05.mp3",
+"1": "37d853d5f69e.mp3",
+"2": "6bd115804eab.mp3"
+},
+"where": {
+"0": "1104d4916df4.mp3",
+"1": "dd472b80887d.mp3",
+"2": "d1ce282e0367.mp3"
+},
+"was": {
+"0": "a45209396b7b.mp3",
+"1": "c24d49c6b81f.mp3",
+"2": "153495e077b1.mp3"
+},
+"how was the party?": {
+"0": "339ed9d239e2.mp3"
+},
+"morning, alex! you weren't at home on saturday. where were you?": {
+"3": "8d5af1ac1427.mp3"
+},
+"i was at a concert.": {
+"0": "c71aedccbe1c.mp3"
+},
+"oh! how was it?": {
+"3": "23187f393576.mp3"
+},
+"it was great! the music was beautiful.": {
+"0": "538828d4730c.mp3"
+},
+"were you there with friends?": {
+"3": "c9493e7a3a4f.mp3"
+},
+"yes, i was there with sean.": {
+"0": "d0159528d9f1.mp3"
+},
+"with sean! and the tickets? were they expensive?": {
+"3": "f14996d7b9e7.mp3"
+},
+"no, they weren't. they were free!": {
+"0": "9647511eef80.mp3"
+},
+"lucky you! i was at home with a cold.": {
+"3": "2dbd89111fe7.mp3"
+},
+"oh no! are you ok now?": {
+"0": "290f286b0c54.mp3"
+},
+"much better, thank you! tea?": {
+"3": "a014ebeb40f8.mp3"
+},
+"we were sad without you!": {
+"0": "780e5a10b2d0.mp3"
+},
+"aww! the next concert is on friday, and i'm free!": {
+"3": "a13a56568de6.mp3"
+},
+"yes, they were.": {
+"0": "23930b53693a.mp3"
+},
+"it was fun, but it was cold.": {
+"0": "04f15f4d2066.mp3"
+},
+"we were happy.": {
+"0": "db28dd0d239a.mp3"
+},
+"were you at the party?": {
+"0": "474e60621fb7.mp3"
+},
+"hello from dublin! i'm nora.": {
+"3": "31e7e63386f1.mp3"
+},
+"yesterday i was on this bridge with my grandfather.": {
+"3": "ddb0a619d4ad.mp3"
+},
+"it was cold, but we were happy.": {
+"3": "965f1dd82463.mp3"
+},
+"he was born near here in 1945.": {
+"3": "20c47b2d7798.mp3"
+},
+"the old houses were very small!": {
+"3": "90f24b0242f6.mp3"
+},
+"yes, i was.": {
+"0": "cf98ac179bb7.mp3"
+},
+"no, i wasn't.": {
+"0": "bfb98f431b97.mp3"
+},
+"he walked in the park.": {
+"0": "971adb49e28a.mp3",
+"1": "ffc68f24e780.mp3",
+"2": "480570a2e36f.mp3"
+},
+"he played the violin.": {
+"0": "d7eb12bbd5bf.mp3",
+"1": "5389657e59a6.mp3",
+"2": "9eeb7ce398cd.mp3"
+},
+"he cooked dinner.": {
+"0": "5faa1a96bd5a.mp3",
+"1": "a17c9201ca9e.mp3",
+"2": "959aea9f6fee.mp3"
+},
+"he watched a movie.": {
+"0": "e4235d85c39b.mp3",
+"1": "d8566d151f00.mp3",
+"2": "9d9b1490bf7b.mp3"
+},
+"stayed at home": {
+"4": "d47a395fdfa6.mp3"
+},
+"studied": {
+"4": "3afc106804cd.mp3"
+},
+"cleaned the house": {
+"4": "cc0a7ec8f2e8.mp3"
+},
+"danced": {
+"4": "a63cbf5421bc.mp3"
+},
+"visited my family": {
+"4": "59b124ab1c7b.mp3"
+},
+"helped a friend": {
+"4": "efa0485c862f.mp3"
+},
+"it rained": {
+"4": "82654fa0e77a.mp3"
+},
+"finished work": {
+"4": "e0c8667b1981.mp3"
+},
+"travelled": {
+"4": "de4b0d7104da.mp3"
+},
+"laughed": {
+"4": "73a2bae686b1.mp3"
+},
+"play": {
+"0": "a6679fc7bca4.mp3",
+"1": "4f8d7499b3e1.mp3",
+"2": "58b1203ce65a.mp3"
+},
+"we walked in the park.": {
+"0": "b6efd18a0a7b.mp3"
+},
+"what did you do yesterday?": {
+"0": "0125b08a2e89.mp3"
+},
+"alex! my violin isn't here! what did you do yesterday?": {
+"4": "9f18b9bb8561.mp3"
+},
+"i cooked dinner and i watched a movie.": {
+"0": "efbc90a84f51.mp3"
+},
+"did you play my violin?": {
+"4": "ff6b3452b876.mp3"
+},
+"no, i didn't play your violin.": {
+"0": "a80c6854a8fb.mp3"
+},
+"hmm. did nora visit you yesterday?": {
+"4": "a435234e3da8.mp3"
+},
+"yes, she did. she stayed for dinner.": {
+"0": "5a0e798ce914.mp3"
+},
+"and did she talk about me?": {
+"4": "2efacf0e6605.mp3"
+},
+"yes. she asked about your violin!": {
+"0": "9f5e6a721bab.mp3"
+},
+"my violin? why?": {
+"4": "d2c23b6cb42b.mp3"
+},
+"it's your birthday tomorrow…": {
+"0": "acadad7d6f2d.mp3"
+},
+"oh! she fixed it for my birthday? i love that woman!": {
+"4": "ac2770ffa199.mp3"
+},
+"i don't know. call her!": {
+"0": "34d9b967505a.mp3"
+},
+"hello, nora? you have it! and you painted it green?!": {
+"4": "84711c044ea5.mp3"
+},
+"no, she didn't. she called me.": {
+"0": "b0a3106f9be2.mp3"
+},
+"she called you? what did she want?": {
+"4": "93b511a6b9b7.mp3"
+},
+"she asked about your violin!": {
+"0": "2c536cf54b7f.mp3"
+},
+"hi! i'm sean. nora and i visited the cliffs yesterday.": {
+"4": "c8167c049220.mp3"
+},
+"we walked for three hours.": {
+"4": "9df2f8687df3.mp3"
+},
+"it rained, but we didn't stop.": {
+"4": "3a7fc346a467.mp3"
+},
+"a sheep followed us and nora laughed a lot.": {
+"4": "401090eb97ec.mp3"
+},
+"did you like the photo?": {
+"4": "ce2c71a4c596.mp3"
+},
+"yes, i did.": {
+"0": "f3b4c653cef1.mp3"
+},
+"no, i didn't.": {
+"0": "2009e360801b.mp3"
+},
+"what did you do?": {
+"0": "9061e3beb29a.mp3"
+},
+"she went to a castle.": {
+"0": "d4bfa7d2f2c4.mp3",
+"1": "906dc84b8cf8.mp3",
+"2": "ac74251a2375.mp3"
+},
+"she saw a fox.": {
+"0": "0673a2ba5269.mp3",
+"1": "16639ae6ccb9.mp3",
+"2": "c5f58716e89f.mp3"
+},
+"she ate fish and chips.": {
+"0": "3cd8493290e1.mp3",
+"1": "41552cf9c1f4.mp3",
+"2": "4d2d5519f8d8.mp3"
+},
+"she bought a scarf.": {
+"0": "cbabc47f1ac6.mp3",
+"1": "e347c992eff4.mp3",
+"2": "aa49b00234c3.mp3"
+},
+"have · had": {
+"3": "84f6335d9dfc.mp3"
+},
+"take · took": {
+"3": "8a4e234492dd.mp3"
+},
+"drink · drank": {
+"3": "47460c4a71b9.mp3"
+},
+"meet · met": {
+"3": "dadea4562bcc.mp3"
+},
+"read · read": {
+"3": "b7f8db45797c.mp3"
+},
+"write · wrote": {
+"3": "b3e0fe3694da.mp3"
+},
+"sleep · slept": {
+"3": "dddf236db2d6.mp3"
+},
+"come · came": {
+"3": "82fcd16afb49.mp3"
+},
+"make · made": {
+"3": "683305a88d97.mp3"
+},
+"lose · lost": {
+"3": "8f187b2867bf.mp3"
+},
+"so": {
+"0": "2f0cb1b11439.mp3",
+"1": "4251d09c2739.mp3",
+"2": "c74f0d2f6965.mp3"
+},
+"we saw a fox.": {
+"0": "eaf5fae190eb.mp3"
+},
+"alex! you're back! where did you go?": {
+"4": "a0c35ffc93b5.mp3"
+},
+"i went to the castle.": {
+"0": "711cbf7f70ed.mp3"
+},
+"nice! what did you see there?": {
+"4": "a4864ba252f5.mp3"
+},
+"i saw a fox near the door!": {
+"0": "246e4221288f.mp3"
+},
+"a fox! did you take a photo?": {
+"4": "191420751af3.mp3"
+},
+"yes, i did. look!": {
+"0": "e6dd02a14b48.mp3"
+},
+"beautiful place! and did you buy anything?": {
+"4": "4591a7655bcd.mp3"
+},
+"no, i didn't buy anything.": {
+"0": "34e15f87a084.mp3"
+},
+"good! they're expensive! did you eat?": {
+"4": "759c207e874f.mp3"
+},
+"yes, i ate fish and chips.": {
+"0": "6adf9e2c61ce.mp3"
+},
+"and you didn't bring any for me? ha! see you tomorrow!": {
+"4": "9ed5cfe0a19c.mp3"
+},
+"no, i didn't. i'm very hungry!": {
+"0": "82603e29fb4c.mp3"
+},
+"come to my house! nora made soup!": {
+"4": "c9c11ec85a63.mp3"
+},
+"no, i didn't. it was very fast.": {
+"0": "481cebb26f5d.mp3"
+},
+"we ate fish and chips.": {
+"0": "c76b0e967ee2.mp3"
+},
+"last weekend we went to a castle.": {
+"3": "7673378eb46b.mp3"
+},
+"we took the bus and saw a hundred sheep.": {
+"3": "f46738ae1c2d.mp3"
+},
+"sean bought a map, but he read it wrong!": {
+"3": "d8df79dcf047.mp3"
+},
+"we ate soup in an old house.": {
+"3": "950bd43bea22.mp3"
+},
+"i met a lot of people.": {
+"0": "1b1cf850f6ca.mp3"
+},
+"what did you see?": {
+"0": "7639f9bf651e.mp3"
+},
+"what did you buy?": {
+"0": "3a3ef297f17f.mp3"
+},
+"first, i lived in colombia.": {
+"0": "172b2674b7da.mp3",
+"1": "b0df4dffa141.mp3",
+"2": "4b53f8b51a43.mp3"
+},
+"then i came here.": {
+"0": "e5a0eef3dcb1.mp3",
+"1": "3f96d1f73a82.mp3",
+"2": "9b5cf5e82c0b.mp3"
+},
+"finally, i found a job.": {
+"0": "5665a580382e.mp3",
+"1": "ce823cdb66b2.mp3",
+"2": "4e54b16f3441.mp3"
+},
+"i was born": {
+"3": "7d7f3965e5f6.mp3"
+},
+"i started school": {
+"3": "d6e3ec01ee74.mp3"
+},
+"i moved to a new city": {
+"3": "3ee03239f49a.mp3"
+},
+"i finished school": {
+"3": "826b1e4b00d6.mp3"
+},
+"i found a job": {
+"3": "eb0ce603ca9f.mp3"
+},
+"i got married": {
+"3": "a188f795b382.mp3"
+},
+"i got a dog": {
+"3": "3f72b95979f4.mp3"
+},
+"i learned english": {
+"3": "a79314ef87d9.mp3"
+},
+"a long time ago": {
+"3": "9561796cf05a.mp3"
+},
+"after that": {
+"3": "2d124f1fe252.mp3"
+},
+"live": {
+"0": "ef68138769b5.mp3",
+"1": "8d0e277b97e9.mp3",
+"2": "34adb94a9c5a.mp3"
+},
+"leave": {
+"0": "10e86d193310.mp3",
+"1": "b0405cbb83f5.mp3",
+"2": "fe141e859eff.mp3"
+},
+"when i was ten, i lived in colombia.": {
+"0": "4574210c0b13.mp3"
+},
+"then i found a job.": {
+"0": "44cccd3eaaf9.mp3"
+},
+"sit down, dear. tell me your story. where did you live when you were a child?": {
+"3": "42e0a6ef3839.mp3"
+},
+"colombia! that's far! when did you come here?": {
+"3": "509b0d046522.mp3"
+},
+"i came two years ago.": {
+"0": "685475c8270d.mp3"
+},
+"and why did you come?": {
+"3": "d8eb620afe20.mp3"
+},
+"because i wanted to learn english.": {
+"0": "6938d9bb99f1.mp3"
+},
+"was it difficult?": {
+"3": "108dd11b92d9.mp3"
+},
+"yes. first i was sad, but then i met sean and nora.": {
+"0": "32c336bd0389.mp3"
+},
+"i came to this house sixty years ago, you know.": {
+"3": "aab9fe482e21.mp3"
+},
+"really? tell me your story, please!": {
+"0": "61d47708987c.mp3"
+},
+"it was 1966, and it rained all day. then a man with a violin opened the door…": {
+"3": "c7570a0e9cb9.mp3"
+},
+"sixty years! did you like it?": {
+"0": "042dc7ef1d1f.mp3"
+},
+"no! it was cold! but i loved the man with the violin.": {
+"3": "8b7681942a89.mp3"
+},
+"no, it was fun!": {
+"0": "4f7684196ee9.mp3"
+},
+"because i love music, and i wanted to learn english.": {
+"0": "e97a64483848.mp3"
+},
+"when i was ten, i lived in cali.": {
+"0": "1a51005281e0.mp3"
+},
+"then i met nora.": {
+"0": "53e88f45140b.mp3"
+},
+"i came because i love music.": {
+"0": "4f612dd2121c.mp3"
+},
+"when i was seven, my mother worked in this library.": {
+"4": "8a0ae306c954.mp3"
+},
+"first i didn't like it, because it was very quiet.": {
+"4": "72490c042d3a.mp3"
+},
+"then i found a book about music.": {
+"4": "394921d86fe1.mp3"
+},
+"ten years ago i bought my first violin.": {
+"4": "8d0e052e2b75.mp3"
+},
+"so this library changed my life!": {
+"4": "7b0c7735d13e.mp3"
+},
+"it rained, so we stayed at home.": {
+"0": "67f2b78c60d2.mp3"
+},
+"what happened?": {
+"0": "3916cb7ed66d.mp3"
+},
+"and then?": {
+"0": "de70aae4d0d1.mp3"
+},
+"i'm going to swim tomorrow.": {
+"0": "9ec16a5334e8.mp3",
+"1": "c220e42eda67.mp3",
+"2": "b2b038bb180a.mp3"
+},
+"we're going to visit the zoo next week.": {
+"0": "fc9965ea8f48.mp3",
+"1": "a3fcc4a4fc3f.mp3",
+"2": "3867aab018e4.mp3"
+},
+"she's going to cook tonight.": {
+"0": "39e16580e7ec.mp3",
+"1": "8a13acd670fb.mp3",
+"2": "f15bbd129aea.mp3"
+},
+"it's going to rain this weekend.": {
+"0": "0599296b3ec1.mp3",
+"1": "942e77e60c09.mp3",
+"2": "0a2c92e146bf.mp3"
+},
+"see the koalas": {
+"4": "01042d396161.mp3"
+},
+"go to the beach": {
+"4": "0151318455ae.mp3"
+},
+"go to the opera": {
+"4": "c4750e677284.mp3"
+},
+"take a boat": {
+"4": "99013cbe0016.mp3"
+},
+"go diving": {
+"4": "da791cf78e8e.mp3"
+},
+"have a barbecue": {
+"4": "5b9ab893849d.mp3"
+},
+"take photos": {
+"4": "ced167ee6feb.mp3"
+},
+"buy tickets": {
+"4": "ca7702f3794e.mp3"
+},
+"wear sunscreen": {
+"4": "e334397bd18e.mp3"
+},
+"do nothing": {
+"4": "c6c639be9d6b.mp3"
+},
+"beach": {
+"0": "ae97455ea93c.mp3",
+"1": "b5278eb82591.mp3",
+"2": "8eaadf8b1546.mp3"
+},
+"peach": {
+"0": "5920e3469f58.mp3",
+"1": "23e9ed451504.mp3",
+"2": "588ce9847b5f.mp3"
+},
+"we're going to visit the zoo.": {
+"0": "2c3083d7036c.mp3"
+},
+"welcome to sydney, alex! what are you going to do here?": {
+"4": "4500dc6fc76c.mp3"
+},
+"i'm going to learn to surf!": {
+"0": "331afc712bc9.mp3"
+},
+"i can teach you! are you going to be free tomorrow?": {
+"4": "ecd598876372.mp3"
+},
+"yes, i am. i'm not going to work this week.": {
+"0": "26a6655302cb.mp3"
+},
+"great! it's going to be hot. what are you going to wear?": {
+"4": "0c7765102b76.mp3"
+},
+"a t-shirt and a lot of sunscreen!": {
+"0": "f446216cab10.mp3"
+},
+"perfect! at six in the morning?": {
+"4": "1c8945e6a63f.mp3"
+},
+"ok! i'm going to go to bed now!": {
+"0": "1a812b74fd8b.mp3"
+},
+"ha! good plan! see you tomorrow!": {
+"4": "e1859cfea552.mp3"
+},
+"at six? is it going to be cold?": {
+"0": "8d495c83e960.mp3"
+},
+"a little! but the sun is going to be beautiful!": {
+"4": "9d80e626ff6e.mp3"
+},
+"i'm going to see the koalas!": {
+"0": "004bfdd9e12b.mp3"
+},
+"they sleep all day! and what else?": {
+"4": "2a297bb8e7e8.mp3"
+},
+"hello from sydney! i'm ruby.": {
+"3": "03398890313e.mp3"
+},
+"tomorrow i'm going to sing here!": {
+"3": "729400a16ba1.mp3"
+},
+"my family is going to come from melbourne.": {
+"3": "12b8eb85ac1e.mp3"
+},
+"after that, we're going to have dinner near the sea.": {
+"3": "68cf1c4f534e.mp3"
+},
+"i'm not going to sleep tonight!": {
+"3": "41d18d62f0e8.mp3"
+},
+"are you going to come?": {
+"0": "32ce4ecbb379.mp3"
+},
+"the day after tomorrow": {
+"0": "e83beb6e93f1.mp3"
+},
+"here's my passport.": {
+"0": "030baeda83fd.mp3",
+"1": "a7cb4509caf1.mp3",
+"2": "b49174e0ed51.mp3"
+},
+"i have one suitcase.": {
+"0": "3a0437f5b754.mp3",
+"1": "51a72f03d614.mp3",
+"2": "cc87caa49cc6.mp3"
+},
+"where is gate ten?": {
+"0": "7c595cf57b3e.mp3",
+"1": "7850b4a395ce.mp3",
+"2": "7ec8c5ae3908.mp3"
+},
+"your room is on the second floor.": {
+"0": "5b028509195c.mp3",
+"1": "e6a6b57d5ddb.mp3",
+"2": "c4158a49c712.mp3"
+},
+"boarding pass": {
+"4": "8a20b42cf62a.mp3"
+},
+"window seat": {
+"4": "c213d4e1d1e1.mp3"
+},
+"aisle seat": {
+"4": "d18074527ee2.mp3"
+},
+"the flight is late.": {
+"4": "354978558008.mp3"
+},
+"customs": {
+"4": "fc0fc0058120.mp3"
+},
+"towels": {
+"4": "2e5f7a6e3de0.mp3"
+},
+"lift": {
+"4": "da784ce02630.mp3"
+},
+"key card": {
+"4": "c34e34fed487.mp3"
+},
+"reception": {
+"4": "48b42ed350f5.mp3"
+},
+"get": {
+"0": "41384e52a659.mp3",
+"1": "2d6f1654a0a5.mp3",
+"2": "4a78c849d67d.mp3"
+},
+"i have to go to gate ten.": {
+"0": "f06864ac186e.mp3"
+},
+"could you call a taxi, please?": {
+"0": "9304ebda6c2c.mp3"
+},
+"good evening, welcome! how can i help you?": {
+"3": "c960ad4440ee.mp3"
+},
+"hello. i have a reservation.": {
+"0": "625a4635d42f.mp3"
+},
+"lovely. what's your last name, please?": {
+"3": "7ade544ff905.mp3"
+},
+"it's ruiz. r, u, i, z.": {
+"0": "45c2a7d03ec9.mp3"
+},
+"thank you. for two nights?": {
+"3": "4aa120bc4514.mp3"
+},
+"no, for three nights, please.": {
+"0": "016b9bdeae7e.mp3"
+},
+"oh, sorry! three nights. here's your key. room 305, on the third floor.": {
+"3": "388cbcab43f2.mp3"
+},
+"thank you. what time is breakfast?": {
+"0": "352371a02405.mp3"
+},
+"from seven to ten, on the first floor.": {
+"3": "08472e87feab.mp3"
+},
+"perfect, thank you!": {
+"0": "bba159a2195f.mp3"
+},
+"…reception, good evening?": {
+"3": "937722a72f72.mp3"
+},
+"hi, there's a problem with the shower.": {
+"0": "5fb11f280d7e.mp3"
+},
+"i'm so sorry! we're going to give you a room with a sea view!": {
+"3": "7893e8d3e223.mp3"
+},
+"hi, could you send some towels, please?": {
+"0": "fb8aca4f725b.mp3"
+},
+"of course! and a chocolate for you. good night!": {
+"3": "e36534a975f0.mp3"
+},
+"is there a lift?": {
+"0": "ea5954b1e1de.mp3"
+},
+"yes, it's next to the stairs. and breakfast is from seven to ten.": {
+"3": "9e6ff9168fa0.mp3"
+},
+"good morning from my hotel!": {
+"4": "0c7624e3fe5f.mp3"
+},
+"i work at the reception, and i can see the bridge from here.": {
+"4": "318ea563b594.mp3"
+},
+"today a woman lost her passport.": {
+"4": "12931a7748e4.mp3"
+},
+"we looked in her suitcase and under the bed.": {
+"4": "62c2416a4fbd.mp3"
+},
+"it was in her hat!": {
+"4": "93d9284b9949.mp3"
+},
+"first floor": {
+"0": "6f6559055a6c.mp3"
+},
+"second floor": {
+"0": "20639f26a214.mp3"
+},
+"third floor": {
+"0": "90de23bf7f25.mp3"
+},
+"have a nice trip!": {
+"0": "aa86cfe3ccfc.mp3"
+},
+"the kangaroo is bigger.": {
+"0": "351ab26c7ec0.mp3",
+"1": "96abab21816b.mp3",
+"2": "bdbee26b4d49.mp3"
+},
+"the koala is smaller.": {
+"0": "4fe0018cd6c9.mp3",
+"1": "d0a677c9a299.mp3",
+"2": "658e6d07c039.mp3"
+},
+"the train is faster.": {
+"0": "7849730155e1.mp3",
+"1": "8e62c7e60e2c.mp3",
+"2": "691ff33be9f1.mp3"
+},
+"this one is better.": {
+"0": "eeeb5b0815de.mp3",
+"1": "eb9c6d9d6b4b.mp3",
+"2": "23831a9cc637.mp3"
+},
+"slower": {
+"3": "bb8be3ece683.mp3"
+},
+"older": {
+"3": "2d455e1b9a83.mp3"
+},
+"younger": {
+"3": "afb9a8a44ef4.mp3"
+},
+"hotter": {
+"3": "0f0c2cb6ca87.mp3"
+},
+"easier": {
+"3": "ac44a7cc9c39.mp3"
+},
+"more beautiful": {
+"3": "f501bb43c040.mp3"
+},
+"more interesting": {
+"3": "a5fa141f5bbe.mp3"
+},
+"more dangerous": {
+"3": "2edee1c1b7bf.mp3"
+},
+"the biggest": {
+"3": "7712c073de71.mp3"
+},
+"the worst": {
+"3": "72e2404ac610.mp3"
+},
+"bitter": {
+"0": "f46267900b77.mp3",
+"1": "227b5d10dd09.mp3",
+"2": "bef20fd37c8c.mp3"
+},
+"than": {
+"0": "7a3b2f0879b4.mp3",
+"1": "a77d34b153c8.mp3",
+"2": "32f7efca071d.mp3"
+},
+"the koala is smaller than the kangaroo.": {
+"0": "a323052d95f3.mp3"
+},
+"ok, alex. bus or plane? which one is better?": {
+"4": "9f53d6c19935.mp3"
+},
+"i think the plane is better. it's faster.": {
+"0": "8df9b490a9bd.mp3"
+},
+"but it's more expensive than the bus!": {
+"4": "b132f9832c72.mp3"
+},
+"yes, but the bus is slower. twelve hours!": {
+"0": "f8dcbce5c468.mp3"
+},
+"hmm, you're right. and the hotel? the big one or the small one?": {
+"4": "4f9b6ae39fd3.mp3"
+},
+"the small one. it's quieter than the big one.": {
+"0": "70aeb8a14780.mp3"
+},
+"good! and who's the best surfer in sydney?": {
+"4": "46a8eb1f2f37.mp3"
+},
+"you are the best, jack!": {
+"0": "5fb7204b2a4b.mp3"
+},
+"ha! you're my best friend now. let's go!": {
+"4": "f3ca3c9d925a.mp3"
+},
+"ruby is better than you!": {
+"0": "5461bf6d51eb.mp3"
+},
+"that's true! but i'm more handsome!": {
+"4": "3407e6cd5da6.mp3"
+},
+"the big one. it's more comfortable.": {
+"0": "36bf3c21725b.mp3"
+},
+"i think the bus is better. it's cheaper.": {
+"0": "8f8bab27b2ed.mp3"
+},
+"but it's slower than the plane. twelve hours!": {
+"4": "4cdd2cd299ad.mp3"
+},
+"yes, but we can see more things.": {
+"0": "2bfcb28c3995.mp3"
+},
+"it's the biggest beach.": {
+"0": "316ebcefdb79.mp3"
+},
+"jack says this is the best beach in sydney.": {
+"3": "44c4cf27ef22.mp3"
+},
+"it's bigger than my favourite beach, but it's noisier too.": {
+"3": "c47609cf28b8.mp3"
+},
+"the water is colder in july.": {
+"3": "8d511ce51631.mp3"
+},
+"the ice cream here is more expensive than in the city.": {
+"3": "27216805eea7.mp3"
+},
+"but the pool is the most beautiful place in the world!": {
+"3": "8135c2803879.mp3"
+},
+"i think…": {
+"0": "1654f37a62ac.mp3"
+},
+"you're right.": {
+"0": "e6dfe927d7ca.mp3"
+},
+"the same": {
+"0": "b8a068176e13.mp3"
+},
+"can i leave a message?": {
+"0": "6861d8f326eb.mp3",
+"1": "f391bf9e6739.mp3",
+"2": "e96ab970f214.mp3"
+},
+"thank you for the invitation.": {
+"0": "bde1859dde6c.mp3",
+"1": "0ec2c290854c.mp3",
+"2": "f95f61299245.mp3"
+},
+"goodbye, sydney!": {
+"0": "5cd1faf08d92.mp3",
+"1": "5858e845f553.mp3",
+"2": "c8bf10b40599.mp3"
+},
+"this is alex.": {
+"4": "8582de090d1f.mp3"
+},
+"one moment, please.": {
+"4": "6504f6a62875.mp3"
+},
+"i'll call back later.": {
+"4": "14df54420a7b.mp3"
+},
+"she's not here.": {
+"4": "3c783dd97bec.mp3"
+},
+"how about sunday?": {
+"4": "2eb463d836d4.mp3",
+"0": "3ff686369d72.mp3"
+},
+"that sounds great!": {
+"4": "342678f90e41.mp3"
+},
+"thank you for everything.": {
+"4": "afb45758b5cb.mp3",
+"0": "ea7305c308c1.mp3"
+},
+"i'm going to miss you.": {
+"4": "ed902a3a00eb.mp3"
+},
+"have a safe trip!": {
+"4": "66025405d24c.mp3"
+},
+"my house is your house.": {
+"4": "30e0f866012d.mp3"
+},
+"fly": {
+"0": "5b11e21dc283.mp3",
+"1": "82d46a7303b0.mp3",
+"2": "9af756cd6502.mp3"
+},
+"fry": {
+"0": "84767b502d66.mp3",
+"1": "4181345cb6c7.mp3",
+"2": "32446ae7e7be.mp3"
+},
+"call": {
+"0": "1bcfab69e146.mp3",
+"1": "7175ac34445c.mp3",
+"2": "a37571676300.mp3"
+},
+"hello?": {
+"3": "2a0051763dae.mp3"
+},
+"hi, this is alex. can i speak to ruby, please?": {
+"0": "81c0f6c01d6f.mp3"
+},
+"alex! it's me! how are you?": {
+"3": "f23eccd0c4f3.mp3"
+},
+"i'm great! let's have a barbecue on saturday!": {
+"0": "ef5681e54e2d.mp3"
+},
+"i'd love to, but i can't. i'm going to sing on saturday.": {
+"3": "839532f5f39b.mp3"
+},
+"ok. how about sunday?": {
+"0": "94bbd1787b29.mp3"
+},
+"sunday sounds great! what can i bring?": {
+"3": "18752f022760.mp3"
+},
+"some bread, please. and your guitar!": {
+"0": "11f621a94435.mp3"
+},
+"done! you know, your english is so much better now!": {
+"3": "d5c50122eb5b.mp3"
+},
+"thank you! i learned a lot with you.": {
+"0": "bafab5a3c540.mp3"
+},
+"and i learned one word in spanish: ¡parce! keep in touch!": {
+"3": "4ac780989e2f.mp3"
+},
+"i'm going to miss you all!": {
+"0": "72c79caf1ac2.mp3"
+},
+"then come back soon! our house is your house!": {
+"3": "63eff35e4964.mp3"
+},
+"fine! i'm going to fly home next week.": {
+"0": "21086195285e.mp3"
+},
+"next week? oh no! we have to do something!": {
+"3": "e3576bae3b43.mp3"
+},
+"let's have a barbecue on saturday!": {
+"0": "de80947bd071.mp3"
+},
+"alex! last night was the best barbecue of the year!": {
+"4": "a28884c4c12b.mp3"
+},
+"ruby sang, and a parrot stole your bread.": {
+"4": "bcf66914867c.mp3"
+},
+"when you came, you said three words in english.": {
+"4": "7ccc5201be56.mp3"
+},
+"now you tell stories, and we laugh!": {
+"4": "e56e69642324.mp3"
+},
+"keep in touch, and come back soon!": {
+"4": "2387d6b429eb.mp3"
+},
+"how about tomorrow?": {
+"0": "dcd946ae0ac2.mp3"
+},
+"i have to work.": {
+"0": "b719724e9cc7.mp3"
+},
+"there are two bedrooms, but there isn't a garden.": {
+"3": "1a59dbebb141.mp3"
+},
+"your keys are under the table.": {
+"4": "5590c91ebf05.mp3"
+},
+"the bank is opposite the station.": {
+"4": "2355a115594d.mp3"
+},
+"he never eats meat, but he sometimes eats fish.": {
+"3": "705fec5d06bf.mp3"
+},
+"she works at night.": {
+"0": "889b759b49ef.mp3"
+},
+"does she live here?": {
+"0": "63cd72d8c2fc.mp3"
+},
+"i'm cooking, and zoe is reading.": {
+"1": "bef6253762bc.mp3"
+},
+"i'm working.": {
+"0": "488fe94f103b.mp3"
+},
+"she can swim, but she can't drive.": {
+"0": "4d156dfceb89.mp3"
+},
+"he's tall, and he has short brown hair.": {
+"0": "37aacf88427f.mp3"
+},
+"what does he look like?": {
+"0": "a5d6474e3819.mp3"
+},
+"i want to go to the beach, but he wants to sleep.": {
+"0": "31f985dc1189.mp3"
+},
+"we have some rice, but we don't have any eggs.": {
+"2": "397c7bd1232d.mp3"
+},
+"can i have some bread?": {
+"0": "02bfb8c113e7.mp3"
+},
+"how many oranges do you want?": {
+"2": "2b0991be9a36.mp3"
+},
+"my stomach hurts, and i have a fever.": {
+"0": "fa035014a830.mp3"
+},
+"we were at home because it was cold.": {
+"3": "4b436244313f.mp3"
+},
+"i cleaned the house, but i didn't cook.": {
+"4": "1909856ab091.mp3"
+},
+"i went to the beach, and i ate ice cream.": {
+"3": "72c244b115a8.mp3"
+},
+"i came here three years ago because i found a job.": {
+"4": "de92bd84b9c5.mp3"
+},
+"two years ago": {
+"0": "760208b3c8f2.mp3"
+},
+"i'm going to visit my sister next week.": {
+"4": "c56c7332d98f.mp3"
+},
+"i'm going to swim.": {
+"0": "b008bff30536.mp3"
+},
+"breakfast is from seven to ten, on the first floor.": {
+"3": "880f5e0c2b22.mp3"
+},
+"the bus is cheaper, but the train is faster.": {
+"4": "affa50fce809.mp3"
+},
+"i'd love to, but i have to work.": {
+"3": "410d10f34885.mp3"
+},
+"hello, this is alex.": {
+"0": "30631d27b331.mp3"
 }
 }

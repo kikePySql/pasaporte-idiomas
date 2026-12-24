@@ -1,5 +1,5 @@
 /* App de inglés: una biblioteca de guías, como la app de matemáticas. construir.py mete aquí dentro los juegos (motor/idioma.js).
-   Cada guía es un lugar de Nueva York con varios temas y un jefe final (contenido/…/zz-guias.js); cada tema es un módulo del contenido (m01.js, s01.js…).
+   Cada guía es un lugar con varios temas y un jefe final (contenido/…/zz-guias.js); cada tema es un módulo del contenido (m01.js, s01.js…).
    Todo el avance vive en este navegador, con la misma clave de la primera versión de la app. */
 (function () {
   const C = window.CURSO, G = window.GUIA, $ = (s, r) => (r || document).querySelector(s), vista = $('#vista');
@@ -32,7 +32,7 @@
   const AVION = 'M21 16v-2l-8-5V3.500C13 2.670 12.330 2 11.500 2S10 2.670 10 3.500V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z';   // «flight», Material Icons (Apache 2.0)
   const icono = n => el('span', { class: 'ic', 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24">${n === 'avion' ? `<path d="${AVION}" class="lleno"/>` : TRAZO[n]}</svg>` });
   // la ruta del vuelo: el avión avanza con cada rato terminado
-  function vuelo(hechos, total, destino) {
+  function vuelo(hechos, total, destino, origen) {
     const A = [26, 112], B = [314, 46], K = [150, -14], q = u => [0, 1].map(i => (1 - u) ** 2 * A[i] + 2 * u * (1 - u) * K[i] + u * u * B[i]);
     const u = total ? hechos / total : 0, [x, y] = q(u), [x2, y2] = q(Math.min(1, u + 0.01)), [x1, y1] = q(Math.max(0, u - 0.01)), g = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI + 90;
     const tira = (a, b) => Array.from({ length: 41 }, (_, i) => q(a + (b - a) * i / 40).map(v => v.toFixed(1)).join(' ')).join('L'), est = Array.from({ length: 34 }, (_, i) => [(i * 97) % 340, (i * 53) % 78, i % 5 ? 0.7 : 1.2]);
@@ -40,7 +40,7 @@
       <g class="nube n1"><path d="M60 52h44a9 9 0 0 0-3-17 14 14 0 0 0-26-4 11 11 0 0 0-15 21z"/></g><g class="nube n2"><path d="M210 96h34a7 7 0 0 0-2-13 11 11 0 0 0-20-3 9 9 0 0 0-12 16z"/></g>
       <path d="M-5 150C70 130 250 130 345 150" fill="none" stroke="var(--borde2)"/><path d="M${tira(u, 1)}" class="falta"/>${u ? `<path d="M${tira(0, u)}" class="hecho"/>` : ''}
       ${Array.from({ length: total / 3 - 1 }, (_, i) => q((i + 1) * 3 / total)).map(([a, b], i) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.200" fill="${(i + 1) * 3 / total <= u + 1e-9 ? 'var(--oro)' : 'var(--borde2)'}"/>`).join('')}
-      <circle cx="${A[0]}" cy="${A[1]}" r="4.500" fill="var(--oro)"/><circle cx="${B[0]}" cy="${B[1]}" r="4.5" class="late"/><circle cx="${B[0]}" cy="${B[1]}" r="4.500" fill="var(--fondo)" stroke="var(--oro)" stroke-width="2"/><text x="16" y="131">Casa</text><text x="324" y="70" text-anchor="end">${destino}</text>
+      <circle cx="${A[0]}" cy="${A[1]}" r="4.500" fill="var(--oro)"/><circle cx="${B[0]}" cy="${B[1]}" r="4.5" class="late"/><circle cx="${B[0]}" cy="${B[1]}" r="4.500" fill="var(--fondo)" stroke="var(--oro)" stroke-width="2"/><text x="16" y="131">${origen}</text><text x="324" y="70" text-anchor="end">${destino}</text>
       <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(1)})"><g class="flota"><path d="M-2 14L-1 44M2 14L1 44" class="estela"/><path transform="scale(1.35) translate(-11.5 -12)" d="${AVION}" fill="#fff"/><circle cx="-12.5" cy="4.5" r="1.8" fill="var(--rojo)" class="luz"/><circle cx="12.5" cy="4.5" r="1.8" fill="var(--verde)" class="luz l2"/></g></g></svg>`;
   }
 
@@ -199,19 +199,27 @@
   const coma = () => (E.nombre ? ', ' + E.nombre : '');
 
   /* ——— portada: por dónde vas y las guías ——— */
+  const NIVELES = [['a0', 'Primer viaje: Nueva York', 'Para empezar sin saber nada (nivel A0). Cada guía es un lugar de la ciudad, con varios temas y un jefe al final.'], ['a1', 'Segundo viaje: cinco ciudades', 'Para hablar de tu vida, de ayer y de tus planes (nivel A1). Conviene ir en orden, pero puedes abrir la que quieras.']];
+  const nivelDe = g => ((G.a1 || []).includes(g) ? 'a1' : 'a0');
+  // el vuelo va primero a Nueva York (A0) y después a Sídney, con una parada por tema
+  function mapa() {
+    const av = niv => { const ms = GS.filter(g => nivelDe(g) === niv).flatMap(g => g.temas.map(t => mision(t.m))); return [ms.reduce((a, m) => a + m.ratos.filter((x, k) => hecho(m.id, k)).length, 0), ms.reduce((a, m) => a + m.ratos.length, 0)]; };
+    const [h0, t0] = av('a0'), [h1, t1] = av('a1');
+    return t1 && (h0 >= t0 || h1 > 0) ? vuelo(h1, t1, 'Sídney', C.destino.ciudad) : vuelo(h0, t0, C.destino.ciudad, 'Casa');
+  }
   function inicio() {
-    const s = sigueEn(), hay = puntos() > 0, r = racha(), v = vencidas().length, partes = G.modulos.reduce((a, m) => a + m.ratos.length, 0), hechas = G.modulos.reduce((a, m) => a + m.ratos.filter((x, k) => hecho(m.id, k)).length, 0);
+    const s = sigueEn(), hay = puntos() > 0, r = racha(), v = vencidas().length;
     const va = s.m ? { href: `#tema-${s.m.id}`, a: hay ? 'Seguir donde ibas' : 'Empezar', b: `${num(s.m.id)} · ${s.m.titulo}` } : { href: `#jefe-${s.g.id}`, a: vencido(s.g) ? 'Pelear otra vez' : 'Enfrentar al jefe', b: `${JEFES[s.g.id].n} · ${s.g.t}` };
     return el('div', { class: 'pag' }, el('section', { class: 'portada' },
-      el('div', { class: 'port-t' }, el('h1', {}, E.nombre ? `Hola${coma()}` : 'Inglés desde cero'), el('p', {}, !hay ? 'Un viaje por Nueva York: escuchas, hablas y conoces gente. Empiezas sin saber nada.' : r.hoy ? 'Ya estudiaste hoy. Lo que hagas de más también suma.' : 'Un rato corto hoy mantiene la racha.')),
-      el('div', { class: 'mapa', html: vuelo(hechas, partes, C.destino.ciudad) }),
+      el('div', { class: 'port-t' }, el('h1', {}, E.nombre ? `Hola${coma()}` : 'Inglés desde cero'), el('p', {}, !hay ? 'Un viaje por seis ciudades: escuchas, hablas y conoces gente. Empiezas sin saber nada.' : r.hoy ? 'Ya estudiaste hoy. Lo que hagas de más también suma.' : 'Un rato corto hoy mantiene la racha.')),
+      el('div', { class: 'mapa', html: mapa() }),
       el('a', { class: 'grande', href: va.href }, el('span', {}, el('b', {}, va.a), el('small', {}, va.b)), icono('sig')),
       hay ? el('div', { class: 'cifras' }, el('div', {}, el('b', {}, String(aprendidas())), el('small', {}, 'palabras y frases')), el('a', { href: '#pasaporte' }, el('b', {}, `${cuenta()} de ${total()}`), el('small', {}, 'en tu pasaporte')), el('div', {}, el('b', {}, String(r.n)), el('small', {}, r.n === 1 ? 'día seguido' : 'días seguidos'))) : null),
       v ? el('a', { class: 'invita', href: '#repaso' }, icono('repaso'), el('span', {}, el('b', {}, v === 1 ? 'Tienes 1 palabra por repasar' : `Tienes ${v} palabras por repasar`), el('small', {}, 'Un par de minutos, para que no se te olviden.')), icono('sig')) : null,
-      el('section', {}, el('h2', {}, 'Tus guías'), el('p', { class: 'nota' }, 'Cada guía es un lugar de Nueva York, con varios temas y un jefe al final. Conviene ir en orden, pero puedes abrir la que quieras.'),
-        el('ol', { class: 'guias' }, GS.map((g, i) => el('li', {}, el('a', { class: 'lugar', href: `#guia-${g.id}`, 'data-lugar': g.id }, el('span', { class: 'foto' }, el('img', { src: IMGS[g.img], alt: '' }), vencido(g) ? el('span', { class: 'superada' }, icono('ya'), 'Jefe vencido') : null),
-          el('span', { class: 'lt' }, el('small', {}, `Guía ${i + 1} · ${g.lugar}`), el('b', {}, g.t), el('span', {}, g.d), barra(avGuia(g), g.t), el('small', {}, `${g.temas.length} temas · ${JEFES[g.id].n} al final`))))))),
-      el('section', {}, el('h2', {}, 'Próximos destinos'), el('p', { class: 'nota' }, 'El siguiente nivel, en camino.'), el('ul', { class: 'vienen' }, G.vienen.map(([a, b]) => el('li', {}, icono('avion'), el('span', {}, el('b', {}, a), el('small', {}, b)))))));
+      ...NIVELES.map(([niv, titulo, nota]) => el('section', {}, el('h2', {}, titulo), el('p', { class: 'nota' }, nota),
+        el('ol', { class: 'guias' }, GS.map((g, i) => (nivelDe(g) !== niv ? null : el('li', {}, el('a', { class: 'lugar', href: `#guia-${g.id}`, 'data-lugar': g.id }, el('span', { class: 'foto' }, el('img', { src: IMGS[g.img], alt: '', loading: 'lazy' }), vencido(g) ? el('span', { class: 'superada' }, icono('ya'), 'Jefe vencido') : null),
+          el('span', { class: 'lt' }, el('small', {}, `Guía ${i + 1} · ${g.lugar}`), el('b', {}, g.t), el('span', {}, g.d), barra(avGuia(g), g.t), el('small', {}, `${g.temas.length} temas · ${JEFES[g.id].n} al final`)))))))),
+      ));
   }
 
   /* ——— una guía: sus temas, su jefe y su hoja ——— */
@@ -396,7 +404,7 @@
     const lista = () => { const e = $('.espera', d); if (!e) return; e.replaceWith(el('button', { class: 'btn prim', onclick: () => { d.close(); pide(); } }, 'Instalar ahora')); d.querySelectorAll('ol').forEach(x => x.remove()); }; addEventListener('instalable', lista); d.addEventListener('close', () => removeEventListener('instalable', lista));
   }
   addEventListener('appinstalled', () => { window.INSTALADA = true; verBotones(''); aviso('¡Lista! Ábrela desde su ícono.'); });
-  const ENLACE = location.origin + location.pathname.replace(/index\.html$/, ''), INVITA = 'Mira esta app para aprender inglés desde cero, viajando por Nueva York. Es gratis.';
+  const ENLACE = location.origin + location.pathname.replace(/index\.html$/, ''), INVITA = 'Mira esta app para aprender inglés desde cero, viajando por seis ciudades. Es gratis.';
   async function comparte() {
     if (navigator.share && (esAndroid || esIOS)) { try { await navigator.share({ title: document.title, text: INVITA, url: ENLACE }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     const c = el('input', { type: 'text', class: 'id-campo', readonly: '', value: ENLACE, 'aria-label': 'Enlace de la app', onclick: () => c.select() }), copiar = el('button', { class: 'btn', onclick: async () => { try { await navigator.clipboard.writeText(ENLACE); copiar.textContent = '¡Enlace copiado!'; } catch (e) { c.focus(); c.select(); copiar.textContent = 'Cópialo del cuadro'; } } }, 'Copiar el enlace');
@@ -414,5 +422,9 @@
   addEventListener('hashchange', ruta); ruta();
   if (!E.nombre && !E.hola) { const d = dialogo('hola', PX.icono('coo_feliz', 96), el('h2', {}, '¿Cómo te llamas?'), el('p', {}, 'Soy Coo, tu paloma mensajera. Así sé a nombre de quién van las postales.'), ponNombre(() => d.close(), 'Empezar'), el('button', { class: 'luego', onclick: () => d.close() }, 'Seguir sin nombre')); d.addEventListener('close', () => { E.hola = 1; guarda(); ruta(); }); $('input', d).focus(); }
   let guardaOk = true; try { localStorage.setItem('app-idiomas-prueba', '1'); localStorage.removeItem('app-idiomas-prueba'); } catch (e) { guardaOk = false; } if (!guardaOk) aviso('Este navegador no deja guardar el avance. Ábrela en una ventana normal.');
-  if ('serviceWorker' in navigator && !enMarco && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && !enMarco && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // lo de A1 se guarda sin afán, para que la instalación no pese el doble; con ahorro de datos solo se baja lo que se abre
+    if (!(navigator.connection || {}).saveData) navigator.serviceWorker.ready.then(r => setTimeout(() => r.active.postMessage('completa'), 8000)).catch(() => {});
+  }
 })();
