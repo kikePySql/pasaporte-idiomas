@@ -1,9 +1,9 @@
-/* App de idiomas. construir.py mete aquí dentro los mismos juegos de las guías (scripts/guia-interactiva/idioma.js), así
-   que un arreglo en un juego sirve para la app y para las guías.
-   Pantallas: #/ (escoger idioma), #/en (nivel), #/en/a0 (ruta), #/en/a0/leccion/<misión>/<rato>, /repaso y /ajustes.
-   Toda la app es un viaje: cada idioma es un destino (cursos.json), con su álbum y su avance aparte; el archivo del curso se carga al entrar. */
+window.CURSO={"codigo": "en", "nombre": "Inglés", "destino": {"ciudad": "Nueva York", "codigo": "JFK"}};
+/* App de inglés: una biblioteca de guías, como la app de matemáticas. construir.py mete aquí dentro los juegos (motor/idioma.js).
+   Cada guía es un lugar de Nueva York con varios temas y un jefe final (contenido/…/zz-guias.js); cada tema es un módulo del contenido (m01.js, s01.js…).
+   Todo el avance vive en este navegador, con la misma clave de la primera versión de la app. */
 (function () {
-  const CURSOS = window.CURSOS, $ = (s, r) => (r || document).querySelector(s), vista = $('#vista');
+  const C = window.CURSO, G = window.GUIA, $ = (s, r) => (r || document).querySelector(s), vista = $('#vista');
   const el = (tag, attrs, ...hijos) => {
     const e = document.createElement(tag);
     for (const k in attrs || {}) {
@@ -26,6 +26,8 @@
     hablar: '<rect x="9" y="3.500" width="6" height="10.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.800"/>',
     libro: '<path d="M12 6.5C9.5 4.8 6.5 4.5 3.5 5v13c3-.5 6-.2 8.5 1.5 2.5-1.7 5.5-2 8.5-1.5V5c-3-.5-6-.2-8.5 1.5zM12 6.5v13"/>',
     postal: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
+    atras: '<path d="M15 5l-7 7 7 7"/>', sig: '<path d="M9 5l7 7-7 7"/>', baja: '<path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/>', perfil: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    comparte: '<path d="M8.4 10.8l7.2-4M8.4 13.2l7.2 4"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="5.5" r="2.7"/><circle cx="18" cy="18.5" r="2.7"/>',
     ya: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', candado: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>'
   };
   const AVION = 'M21 16v-2l-8-5V3.500C13 2.670 12.330 2 11.500 2S10 2.670 10 3.500V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z';   // «flight», Material Icons (Apache 2.0)
@@ -44,31 +46,18 @@
   }
 
   /* ——— ajustes: valen para toda la app y se guardan aparte del avance ——— */
-  const AJ = { son: true, vib: true, vol: 1, vel: 1, voz: 0, letra: 1, ancho: 'normal', cielo: 'noche', mov: 'todas', trad: false, tec: false, tope: 20 };
+  const AJ = { son: true, vib: true, vol: 1, vel: 1, voz: 0, letra: 1, mov: 'todas', trad: false, tec: false, tope: 20 };
   try { Object.assign(AJ, JSON.parse(localStorage.getItem('app-idiomas-ajustes') || '{}')); } catch (e) {}
   function aplica(soloVer) {
-    const d = document.documentElement; d.dataset.cielo = AJ.cielo; d.dataset.mov = AJ.mov; d.dataset.ancho = AJ.ancho; d.style.setProperty('--letra', AJ.letra);
+    const d = document.documentElement; d.dataset.mov = AJ.mov; d.style.setProperty('--letra', AJ.letra);
     if (!soloVer) try { localStorage.setItem('app-idiomas-ajustes', JSON.stringify(AJ)); } catch (e) {}
   }
   aplica(true);
 
-  /* ——— instalar: el navegador avisa apenas abre la página, antes de escoger curso, así que se escucha desde aquí ——— */
-  let instalar = null;
+  const enMarco = (() => { try { return window.top !== window; } catch (e) { return true; } })();   // vista previa: sin instalar ni compartir
   const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; pintaInstalar(); });
-  window.addEventListener('appinstalled', () => { instalar = null; pintaInstalar(); });
-  function comoInstalar() {
-    const caja = el('div', { class: 'instalar' });
-    if (instalada()) caja.append(el('p', { class: 'instr' }, 'Ya está instalada y funciona sin internet.'));
-    else if (instalar) caja.append(el('button', { class: 'btn prim', type: 'button', onclick: () => { const p = instalar; instalar = null; p.prompt(); p.userChoice.then(pintaInstalar, pintaInstalar); } }, 'Instalar en el celular'));
-    else caja.append(el('p', { class: 'instr' }, esIOS ? 'Para instalarla en el iPhone: ábrela en Safari, toca Compartir y luego «Agregar a inicio». Hazlo antes de empezar, porque el avance de Safari no pasa a la app instalada.' : 'Para instalarla: menú ⋮ de Chrome → «Agregar a la pantalla principal».'));
-    return caja;
-  }
-  function pintaInstalar() { document.querySelectorAll('.instalar').forEach(x => x.replaceWith(comoInstalar())); }
 
-  /* ——— un curso abierto ——— */
-  function arranca(C, G, BASE) {
   const CLAVE = 'app-idiomas-' + C.codigo + '-v1';
   const baraja = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
@@ -104,7 +93,7 @@
   }
   document.addEventListener('pointerdown', despierta, { passive: true });
   const MEM = {}, PAQ = window.GUIA_PAQ || {}, CAJAS = {};   // los audios vienen juntos por misión: un archivo por misión y no mil sueltos
-  const caja = p => CAJAS[p] || (CAJAS[p] = fetch(`audio/${C.codigo}/${p}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(() => { delete CAJAS[p]; return null; }));
+  const caja = p => CAJAS[p] || (CAJAS[p] = fetch(`audio/${C.codigo}/${p}.mp3`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(() => { delete CAJAS[p]; return null; }));
   const baja = f => MEM[f] || (MEM[f] = caja(PAQ[f][0]).then(b => { if (!b) { delete MEM[f]; return null; } return URL.createObjectURL(new Blob([b.slice(PAQ[f][1], PAQ[f][1] + PAQ[f][2])], { type: 'audio/mpeg' })); }));
   async function prepara(m) {   // baja de una vez todo lo que suena en la misión
     const f = new Set(), ve = x => {
@@ -323,7 +312,7 @@
     const ofrece = () => { pie.innerHTML = ''; pie.append(boton('▶ Ahora sin ayuda: toca lo que oyes', jugar, true)); };
     const ver = () => {
       modo = 'ver'; meta = null; info.innerHTML = ''; pie.innerHTML = ''; lienzo.classList.remove('jugando');
-      instr.innerHTML = 'Toca cada círculo: oye la palabra y mírala.'; bar.pon(vistos.size, bots.length);
+      instr.innerHTML = `Toca cada ${foto ? 'círculo' : 'dibujo'}: oye la palabra y mírala.`; bar.pon(vistos.size, bots.length);
       if (vistos.size === bots.length) ofrece();
     };
     const jugar = () => {
@@ -715,74 +704,128 @@
   window.GUIA_IDIOMA = { normal, aceptada, diferencia, vencidas, presenta, califica, entendidas, estado: () => E };
 
 
-  /* ——— la ruta: misiones partidas en ratos ——— */
-  const mision = id => G.modulos.find(m => m.id === id), hecho = (m, r) => !!E.ratos[`${m}-${r}`];
+  /* ——— guías, temas y partes ———
+     Una guía (GUIA.guias) junta temas de un mismo lugar; un tema es un módulo con sus tres partes (ratos). El avance usa las mismas claves de siempre
+     (E.w por juego, E.ratos por parte, E.post por postal), así que lo que alguien ya llevaba sigue contando. E.jefes guarda las peleas. */
+  E.post = E.post || {}; E.jefes = E.jefes || {};
+  const GS = G.guias, mision = id => G.modulos.find(m => m.id === id), guiaDe = id => GS.find(g => g.temas.some(t => t.m === id)), dato = id => guiaDe(id).temas.find(t => t.m === id), num = id => { const g = guiaDe(id); return `${GS.indexOf(g) + 1}.${g.temas.findIndex(t => t.m === id) + 1}`; };
+  const hecho = (m, r) => !!E.ratos[`${m}-${r}`], esJuego = b => b && typeof b === 'object';
   const pasosDe = m => { const p = []; m.bloques.forEach(b => { if (typeof b === 'string' && /^\s*<h2>/.test(b)) p.push([b]); else if (p.length) p[p.length - 1].push(b); }); return p; };
+  const juegosDe = (m, r) => { const t = pasosDe(m); return m.ratos[r].pasos.flatMap(i => t[i]).filter(esJuego); };
+  const avParte = (m, r) => { if (hecho(m.id, r)) return 1; const j = juegosDe(m, r); return j.length ? j.filter(b => E.w[b.id]).length / j.length : 0; };
+  const avTema = m => m.ratos.reduce((s, x, r) => s + avParte(m, r), 0) / m.ratos.length, vencido = g => !!(E.jefes[g.id] || {}).ok;
+  const avGuia = g => (g.temas.reduce((s, t) => s + avTema(mision(t.m)), 0) + (vencido(g) ? 1 : 0)) / (g.temas.length + 1);
   const aprendidas = () => new Set(Object.keys(E.id.c).map(k => k.split('|')[0])).size;
-  const siguienteRato = () => { for (const m of G.modulos) for (let r = 0; r < m.ratos.length; r++) if (!hecho(m.id, r)) return [m, r]; return null; };
+  const sigueEn = () => { const u = (E.ultimo && mision(E.ultimo)) || G.modulos.filter(m => avTema(m) > 0).pop(); if (u && avTema(u) < 1) return { m: u }; const desde = u ? G.modulos.indexOf(u) : 0, l = G.modulos.slice(desde).concat(G.modulos.slice(0, desde)), g = u && guiaDe(u.id); if (g && !vencido(g) && g.temas.every(t => avTema(mision(t.m)) >= 1)) return { g }; const m = l.find(x => avTema(x) < 1); return m ? { m } : { g: GS.find(x => !vencido(x)) || GS[0] }; };
 
-  /* ——— álbum: una estampa por rato y un sello dorado cuando las palabras de la misión aguantan una semana en la memoria ———
-     Nada se guarda aparte: sale de los ratos hechos y de las fechas del repaso, así que el avance viejo ya trae sus estampas. */
-  const SEMANA = 7, firme = p => { const c = E.id.c[p.id + '|r']; return !!c && c.scheduled_days >= SEMANA; };
-  const firmes = m => m.palabras.filter(firme).length, dorado = m => (m.palabras.length ? firmes(m) === m.palabras.length : G.modulos.every(x => !x.palabras.length || dorado(x)));
-  const estampas = m => (m.estampas || []).map((s, r) => Object.assign({ tiene: hecho(m.id, r), falta: `Termina «${m.ratos[r].n}»` }, s));
-  // postales para leer: la primera sale al terminar la misión; la segunda, al leer y responder la primera; con el sello dorado brillan
-  E.post = E.post || {};
+  /* ——— premios: una estampa por parte, una o dos postales por tema, el sello dorado cuando sus palabras aguantan una semana en la memoria y la carta del jefe ——— */
+  const SEMANA = 7, firme = p => { const c = E.id.c[p.id + '|r']; return !!c && c.scheduled_days >= SEMANA; }, firmes = m => m.palabras.filter(firme).length;
+  const dorado = m => (m.palabras.length ? firmes(m) === m.palabras.length : G.modulos.every(x => !x.palabras.length || dorado(x)));
+  const estampas = m => (m.estampas || []).map((s, r) => Object.assign({ tiene: hecho(m.id, r), falta: `${num(m.id)}, parte ${r + 1}` }, s));
   const completaM = m => m.ratos.every((x, r) => hecho(m.id, r)), leida = p => !!E.post[p.img];
-  const postales = m => (m.postales || []).map((p, k, L) => Object.assign({ k, tiene: k ? leida(L[k - 1]) : completaM(m), falta: k ? 'Lee la postal de arriba' : 'Termina la misión' }, p));
-  const todo = m => estampas(m).concat(postales(m));
-  const cuenta = () => G.modulos.reduce((a, m) => a + todo(m).filter(s => s.tiene).length + (dorado(m) ? 1 : 0), 0);
-  const total = () => G.modulos.reduce((a, m) => a + todo(m).length + 1, 0);
+  const postales = m => (m.postales || []).map((p, k, L) => Object.assign({ k, tiene: k ? leida(L[k - 1]) : completaM(m), falta: k ? 'Llega al leer la primera' : 'Llega al terminar el tema' }, p));
+  const premios = m => [...estampas(m), ...postales(m), { tiene: dorado(m) }], junta = f => G.modulos.reduce((s, m) => s + premios(m).filter(f).length, 0);
+  const cuenta = () => junta(x => x.tiene) + GS.filter(vencido).length, total = () => junta(() => true) + GS.length;
   const pega = s => el('img', { src: IMGS[s.img], alt: s.n, loading: 'lazy' });
-  function sello(m) { return el('span', { class: 'oro' + (dorado(m) ? '' : ' no'), html: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="diente"/><circle cx="50" cy="50" r="36" class="aro"/><path transform="translate(50 50) rotate(45) scale(1.900) translate(-11.500 -12)" d="${AVION}"/></svg>` }); }
+  const sello = m => el('span', { class: 'oro' + (dorado(m) ? '' : ' no'), html: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="diente"/><circle cx="50" cy="50" r="36" class="aro"/><path transform="translate(50 50) rotate(45) scale(1.9) translate(-11.5 -12)" d="${AVION}"/></svg>` });
   const marca = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M6 50h88M50 6v88M16 24c20 12 48 12 68 0M16 76c20-12 48-12 68 0"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path class="lleno" transform="translate(50 50) rotate(45) scale(2.3) translate(-11.5 -12)" d="${AVION}"/></svg>`;
-  const s0 = () => G.modulos.length === G.ruta.length && G.modulos.every(completaM);   // todo el nivel terminado
-  function album(cual) {
-    const n = G.modulos.length, hojas = [], donde = el('span', { class: 'nhoja' });
-    const hoja = (clase, ...x) => hojas.push(el('section', { class: 'pl ' + clase }, ...x));
-    hoja('tapa', el('div', { class: 'emblema', html: marca }), el('b', {}, 'PASAPORTE'), el('span', {}, `${C.nombre} · ${C.destino.ciudad}`), el('button', { class: 'abre', type: 'button', onclick: () => pon(1) }, 'Abrir'));
-    const limpio = () => (E.nombre || 'viajero').normalize('NFD').replace(/[^A-Za-z ]/g, '').trim().toUpperCase().replace(/ +/g, '<') || 'VIAJERO', mrz = el('code', { class: 'mrz', 'aria-hidden': 'true' });
-    const pintaM = () => { mrz.textContent = `P<${C.codigo.toUpperCase()}<<${limpio()}`.padEnd(30, '<').slice(0, 30) + '\n' + `${BASE.split('/')[2].toUpperCase()}${C.destino.codigo}${String(cuenta()).padStart(3, '0')}`.padEnd(30, '<'); };
-    const nom = el('input', { class: 'nombre', type: 'text', maxlength: '24', placeholder: 'Escribe tu nombre', 'aria-label': 'Tu nombre', value: E.nombre || '', autocomplete: 'off', oninput: () => { E.nombre = nom.value.trim(); guardaSolo(); pintaM(); } }); pintaM();
-    const dato = (a, b) => el('div', {}, el('i', {}, a), b);
-    hoja('papel datos-p', el('h2', {}, 'Datos del viajero'), el('label', {}, el('i', {}, 'Nombre'), nom), el('div', { class: 'cuadro' }, dato('Destino', C.destino.ciudad), dato('Nivel', BASE.split('/')[2].toUpperCase()), dato('Palabras', String(aprendidas())), dato('Colección', `${cuenta()} de ${total()}`)),
-      C.niveles && s0() ? el('p', { class: 'visa' }, '★ Nivel Pre-A1 completo') : null, el('p', {}, 'Cada rato te da una estampa. Al terminar una misión te llega una postal para leer, y si la lees llega otra más bonita.'), mrz);
-    G.modulos.forEach((m, i) => {
-      const g = el('div', { class: 'hoja' }), pista1 = estampas(m).some(s => s.tiene) ? 'Toca una estampa para oírla.' : 'Aquí van las estampas de esta misión.', deta = el('div', { class: 'deta', 'aria-live': 'polite' }, el('span', {}, pista1));
-      estampas(m).forEach(s => g.append(s.tiene ? el('button', { class: 'cromo', type: 'button', 'aria-label': s.n, onclick: () => { di(s.t, null, false, s.voz || 0); deta.replaceChildren(el('b', {}, s.t), el('span', {}, s.es)); } }, pega(s)) : el('div', { class: 'cromo no' }, pega(s), el('small', {}, s.falta))));
-      g.append(el('button', { class: 'cromo dor' + (dorado(m) ? '' : ' no'), type: 'button', onclick: () => deta.replaceChildren(el('span', {}, dorado(m) ? 'Sello dorado: estas palabras ya son tuyas.' : !m.palabras.length ? 'Este sello sale cuando tengas los dorados de todas las demás misiones.' : `El sello dorado sale cuando las ${m.palabras.length} palabras y frases de esta misión te duren una semana en la memoria. Llevas ${firmes(m)}.`)) }, sello(m), dorado(m) || !m.palabras.length ? null : el('small', {}, `${firmes(m)} de ${m.palabras.length} firmes`)));
-      hoja('papel', el('h2', {}, el('small', {}, `Escala ${i + 1}`), m.titulo), g, deta, el('i', { class: 'fol' }, String(i * 2 + 2)));
-      if (m.postales) hoja('papel' + (dorado(m) ? ' brilla' : ''), el('h2', {}, el('small', {}, `Escala ${i + 1}`), 'Postales'), ...postales(m).map(p => p.tiene
-        ? el('a', { class: 'tarj' + (leida(p) ? '' : ' nueva'), href: `${BASE}/postal/${m.id}/${p.k}` }, pega(p), el('span', {}, p.n, el('small', {}, leida(p) ? '✓ Leída' : `Léela: te escribió ${p.de}`)))
-        : el('div', { class: 'tarj no' }, pega(p), el('span', {}, icono('candado'), p.falta))), el('i', { class: 'fol' }, String(i * 2 + 3)));
+
+  /* ——— puntos, nivel y racha: salen del avance, no se guardan aparte ——— */
+  const NIV = ['Maleta lista', 'En la fila de embarque', 'Primer vuelo', 'Aterrizaje suave', 'Mapa en la mano', 'Conversación corta', 'Pie en la ciudad', 'Mesa para dos', 'Sin subtítulos', 'Voz propia', 'Sello dorado', 'Alma viajera'];
+  const puntos = () => Object.keys(E.w).length * 15 + Object.keys(E.ratos).length * 20 + Object.keys(E.post).length * 10 + GS.filter(vencido).length * 150 + (E.xp || 0), piso = i => 60 * i * (i + 1);
+  const nivel = p => { let i = 0; while (i < NIV.length - 1 && p >= piso(i + 1)) i++; return { n: NIV[i], i, desde: piso(i), sig: i < NIV.length - 1 ? piso(i + 1) : null }; };
+  const clave = d => d.toLocaleDateString('en-CA'), mil = n => Math.round(n).toLocaleString('es-CO');
+  function racha() { const d = new Date(); d.setHours(12, 0, 0, 0); const hoy = !!E.dias[clave(d)]; if (!hoy) d.setDate(d.getDate() - 1); let n = 0; while (E.dias[clave(d)]) { n++; d.setDate(d.getDate() - 1); } return { n, hoy }; }
+
+  /* ——— piezas que se repiten ——— */
+  const barra = (v, t) => el('span', { class: 'barra', role: 'progressbar', 'aria-valuenow': Math.round(v * 100), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': t || 'Avance' }, el('i', { style: `width:${Math.round(v * 100)}%` }));
+  const atras = (t, href) => el('a', { class: 'atras', href }, icono('atras'), t);
+  function dialogo(clase, ...h) { const d = el('dialog', { class: 'dlg ' + clase }, ...h); d.addEventListener('click', e => e.target === d && d.close()); d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); return d; }
+  function fiesta() {   // estrellas y aviones que caen un momento
+    if (AJ.mov === 'nada') return; const f = el('div', { class: 'fiesta', 'aria-hidden': 'true' });
+    for (let i = 0; i < 26; i++) f.append(el('i', { style: `left:${(i * 37) % 100}%;animation-delay:${(i % 9) * 0.09}s;--g:${(i * 71) % 360}deg;--c:var(--${['oro', 'cian', 'verde', 'rojo'][i % 4]})`, html: i % 5 ? '★' : `<svg viewBox="0 0 24 24"><path d="${AVION}"/></svg>` }));
+    ([...document.querySelectorAll('dialog[open]')].pop() || document.body).append(f); setTimeout(() => f.remove(), 3200);
+  }
+  const ponNombre = (listo, boton) => { const i = el('input', { type: 'text', maxlength: 24, autocomplete: 'off', placeholder: 'Tu nombre', 'aria-label': 'Tu nombre', value: E.nombre || '' }); return el('form', { class: 'nom', onsubmit: e => { e.preventDefault(); E.nombre = i.value.trim(); guarda(); listo(); } }, i, el('button', { class: 'btn prim' }, boton || 'Guardar')); };
+  const coma = () => (E.nombre ? ', ' + E.nombre : '');
+
+  /* ——— portada: por dónde vas y las guías ——— */
+  function inicio() {
+    const s = sigueEn(), hay = puntos() > 0, r = racha(), v = vencidas().length, partes = G.modulos.reduce((a, m) => a + m.ratos.length, 0), hechas = G.modulos.reduce((a, m) => a + m.ratos.filter((x, k) => hecho(m.id, k)).length, 0);
+    const va = s.m ? { href: `#tema-${s.m.id}`, a: hay ? 'Seguir donde ibas' : 'Empezar', b: `${num(s.m.id)} · ${s.m.titulo}` } : { href: `#jefe-${s.g.id}`, a: vencido(s.g) ? 'Pelear otra vez' : 'Enfrentar al jefe', b: `${JEFES[s.g.id].n} · ${s.g.t}` };
+    return el('div', { class: 'pag' }, el('section', { class: 'portada' },
+      el('div', { class: 'port-t' }, el('h1', {}, E.nombre ? `Hola${coma()}` : 'Inglés desde cero'), el('p', {}, !hay ? 'Un viaje por Nueva York: escuchas, hablas y conoces gente. Empiezas sin saber nada.' : r.hoy ? 'Ya estudiaste hoy. Lo que hagas de más también suma.' : 'Un rato corto hoy mantiene la racha.')),
+      el('div', { class: 'mapa', html: vuelo(hechas, partes, C.destino.ciudad) }),
+      el('a', { class: 'grande', href: va.href }, el('span', {}, el('b', {}, va.a), el('small', {}, va.b)), icono('sig')),
+      hay ? el('div', { class: 'cifras' }, el('div', {}, el('b', {}, String(aprendidas())), el('small', {}, 'palabras y frases')), el('a', { href: '#pasaporte' }, el('b', {}, `${cuenta()} de ${total()}`), el('small', {}, 'en tu pasaporte')), el('div', {}, el('b', {}, String(r.n)), el('small', {}, r.n === 1 ? 'día seguido' : 'días seguidos'))) : null),
+      v ? el('a', { class: 'invita', href: '#repaso' }, icono('repaso'), el('span', {}, el('b', {}, v === 1 ? 'Tienes 1 palabra por repasar' : `Tienes ${v} palabras por repasar`), el('small', {}, 'Un par de minutos, para que no se te olviden.')), icono('sig')) : null,
+      el('section', {}, el('h2', {}, 'Tus guías'), el('p', { class: 'nota' }, 'Cada guía es un lugar de Nueva York, con varios temas y un jefe al final. Conviene ir en orden, pero puedes abrir la que quieras.'),
+        el('ol', { class: 'guias' }, GS.map((g, i) => el('li', {}, el('a', { class: 'lugar', href: `#guia-${g.id}`, 'data-lugar': g.id }, el('span', { class: 'foto' }, el('img', { src: IMGS[g.img], alt: '' }), vencido(g) ? el('span', { class: 'superada' }, icono('ya'), 'Jefe vencido') : null),
+          el('span', { class: 'lt' }, el('small', {}, `Guía ${i + 1} · ${g.lugar}`), el('b', {}, g.t), el('span', {}, g.d), barra(avGuia(g), g.t), el('small', {}, `${g.temas.length} temas · ${JEFES[g.id].n} al final`))))))),
+      el('section', {}, el('h2', {}, 'Próximos destinos'), el('p', { class: 'nota' }, 'El siguiente nivel, en camino.'), el('ul', { class: 'vienen' }, G.vienen.map(([a, b]) => el('li', {}, icono('avion'), el('span', {}, el('b', {}, a), el('small', {}, b)))))));
+  }
+
+  /* ——— una guía: sus temas, su jefe y su hoja ——— */
+  function guia(id) {
+    const g = GS.find(x => x.id === id), i = GS.indexOf(g), q = E.jefes[g.id] || {}, j = JEFES[g.id], sig = g.temas.map(t => mision(t.m)).find(m => avTema(m) < 1) || mision(g.temas[0].m), hay = g.temas.some(t => avTema(mision(t.m)) > 0);
+    const cv = el('canvas', { class: 'arena', role: 'img', 'aria-label': j.n }); setTimeout(() => cv.isConnected && ARENA(cv, j), 0);
+    return el('div', { class: 'pag' }, atras('Guías', '#'), el('h1', {}, g.t), el('p', { class: 'nota' }, `Guía ${i + 1} · ${g.lugar}. ${g.d}`),
+      el('div', { class: 'dos' }, el('div', {},
+        el('a', { class: 'abre-g', href: `#tema-${sig.id}` }, el('img', { src: IMGS[g.img], alt: '' }), el('span', { class: 'gt' }, el('b', {}, hay ? 'Seguir la guía' : 'Empezar la guía'), el('small', {}, `${num(sig.id)} · ${sig.titulo}`)), icono('sig')),
+        el('ol', { class: 'temas' }, g.temas.map(t => { const m = mision(t.m), v = avTema(m); return el('li', {}, el('a', { href: `#tema-${m.id}` }, el('span', { class: 'un' }, v >= 1 ? icono('ya') : num(m.id)), el('span', { class: 'ut' }, el('b', {}, m.titulo), el('small', {}, t.que), barra(v, m.titulo)))); }))),
+      el('div', {}, el('section', { class: 'caja' }, cv, el('h2', {}, `Jefe final: ${j.n}`), el('p', { class: 'nota' }, `Es ${j.r}. ` + (q.ok ? 'Ya lo venciste. Si vuelves, salen otras preguntas.' : 'Son 10 preguntas, sin reloj. Con 8 buenas lo vences. Si ya sabes esto, puedes venir directo.')), q.n && !q.ok ? el('p', { class: 'nota' }, `Tu mejor intento: ${q.mejor} %.`) : null, el('a', { class: 'btn prim', href: `#jefe-${g.id}` }, q.ok ? 'Pelear otra vez' : q.n ? 'Intentar otra vez' : 'Enfrentarlo')),
+        el('section', { class: 'caja' }, el('h2', {}, 'Hoja de la guía'), el('p', { class: 'nota' }, 'Todas las palabras y las frases en una página, con su audio y su ayuda de pronunciación.'), el('a', { class: 'btn', href: `#hoja-${g.id}` }, icono('libro'), 'Ver la hoja')))));
+  }
+
+  /* ——— un tema: todo en una página. Tres partes; al completar los juegos de una, sale su estampa ——— */
+  const tapa = s => el('div', { class: 'premio' + (s.tiene ? ' si' : '') }, el('div', { class: 'cromo' + (s.tiene ? '' : ' no') }, pega(s)), el('div', {}, el('b', {}, s.tiene ? s.n : 'Tu estampa de esta parte'), el('small', {}, s.tiene ? 'Ya está en tu pasaporte.' : 'Completa los juegos de arriba y te la ganas.')));
+  const formas = (T, k) => el('section', { class: 'paso' }, el('h2', {}, k), T.formas.map(f => el('div', { class: 'forma' }, el('div', { class: 'f', html: f.f }), el('p', { html: f.e }), el('div', { class: 'ej' }, el('span', { class: 'say' }, f.t), el('span', { class: 'id-es' }, f.es)))));
+  const ojos = T => el('section', { class: 'paso' }, el('h2', {}, 'Ojo con esto'), el('ul', { class: 'ojo' }, T.ojo.map(x => el('li', { html: x }))));
+  function menu(g, act) {   // los temas de la guía: tira en el celular, columna en el computador
+    const n = el('div', { class: 'menu', role: 'navigation', 'aria-label': 'Temas de la guía' }, g.temas.map(t => { const m = mision(t.m), a = el('a', { href: `#tema-${m.id}`, class: avTema(m) >= 1 ? 'ya' : '' }, el('i', {}, avTema(m) >= 1 ? '✓' : num(m.id)), el('span', {}, m.titulo)); if (m.id === act) a.setAttribute('aria-current', 'page'); return a; }), el('a', { href: `#jefe-${g.id}`, class: 'mj' + (vencido(g) ? ' ya' : '') }, el('i', {}, vencido(g) ? '✓' : '★'), el('span', {}, JEFES[g.id].n)));
+    if (act === 'jefe') n.lastChild.setAttribute('aria-current', 'page');
+    setTimeout(() => { const a = n.querySelector('[aria-current]'); if (a) n.scrollLeft = a.offsetLeft - 40; }, 0); return n;
+  }
+  const tope = g => el('header', { class: 'tope' }, el('a', { class: 'cerrar', href: `#guia-${g.id}`, 'aria-label': 'Volver a la guía' }, icono('atras')), el('b', {}, g.t), el('button', { class: 'cerrar', type: 'button', 'aria-label': 'Ajustes', onclick: () => dialogo('', el('h2', {}, 'Ajustes'), controles(true), el('button', { class: 'btn', onclick: e => e.target.closest('dialog').close() }, 'Cerrar')) }, icono('ajustes')));
+  function tema(id) {
+    const m = mision(id), g = guiaDe(id), i = g.temas.findIndex(t => t.m === id), t = g.temas[i], todos = pasosDe(m), hoja = el('div', { class: 'hoja-t' }), cajas = {}, premio = [], T = m.teoria; let nP = 0;
+    E.ultimo = id; guardaSolo(); prepara(m);
+    hoja.append(el('div', { class: 'cab' }, el('img', { src: IMGS[t.art], alt: '' }), el('div', {}, el('small', {}, `Tema ${num(id)}`), el('h1', {}, m.titulo), el('p', {}, t.que))));
+    if (!i && avTema(m) < 1) hoja.append(el('div', { class: 'coo' }, PX.icono('coo_feliz', 64), el('p', {}, ...(g === GS[0] ? [`Hola${coma()}. Soy Coo, y llevo el correo. `, el('b', {}, 'Toca, escucha y repite en voz alta.'), ' Cada tema tiene tres partes: cada parte te da una estampa y el tema completo, una postal.'] : [`Llegamos${coma()}. ${g.lugar}: ${g.d} `, el('b', {}, `Al final te espera ${JEFES[g.id].n}.`)]))));
+    m.ratos.forEach((x, r) => {
+      const sec = el('section', { class: 'parte', id: `parte-${r + 1}` }, el('div', { class: 'parte-c' }, el('span', { class: 'np' }, icono(x.id)), el('div', {}, el('b', {}, `Parte ${r + 1}: ${x.n.toLowerCase()}`), el('small', {}, `Unos ${x.min} minutos`))));
+      x.pasos.forEach(k => { const c = el('section', { class: 'paso' }); todos[k].forEach(b => { if (typeof b === 'string') c.append(...el('div', { html: b }).childNodes); else { cajas[b.id] = c; c.append(BLOQUES_EXTRA[b.tipo](b, m)); } }); sec.append(c); nP++; });
+      if (T && r === 0) sec.append(formas(T, id === 'm13' ? 'Lo que ya sabes decir' : 'Cómo se arma')); if (T && r === 1) sec.append(ojos(T));
+      premio[r] = tapa(estampas(m)[r]); sec.append(premio[r]); hoja.append(sec);
     });
-    if (G.ruta.length > n) hoja('papel fin-p', el('div', { class: 'emblema', html: marca }), el('p', {}, `Quedan ${G.ruta.length - n} escalas por abrir en este viaje. Cada una trae estampas y postales de otro lugar.`));
-    const paso = (t, r, d) => el('button', { class: 'btn', type: 'button', 'aria-label': r, onclick: () => pon(i + d) }, t), atras = paso('‹', 'Hoja anterior', -1), sig = paso('›', 'Hoja siguiente', 1), libro = el('div', { class: 'libro' }, hojas);
-    let i = 0, x0 = null;
-    const pon = (k, quieto) => {
-      if (k < 0 || k >= hojas.length) return;
-      if (!quieto) { sonido('hoja'); vibra(8); }
-      i = k; E.hoja = k; guardaSolo(); libro.classList.toggle('quieto', !!quieto);
-      hojas.forEach((h, q) => { h.style.zIndex = hojas.length - q; h.classList.toggle('pasada', q < k); h.classList.toggle('lejos', q < k - 1 || q > k + 1); h.inert = q !== k; });
-      atras.disabled = !k; sig.disabled = k === hojas.length - 1; donde.textContent = k ? `Hoja ${k} de ${hojas.length - 1}` : 'Tapa';
+    const fin = el('section', { class: 'cierre' }); hoja.append(fin);
+    const cierra = () => {
+      const p = postales(m), otro = g.temas[i + 1] && mision(g.temas[i + 1].m);
+      fin.replaceChildren(p.length ? el('div', {}, el('h2', {}, completaM(m) ? 'Correo para ti' : 'Al terminar el tema'), el('div', { class: 'correo' }, p.map(x => tarjeta(m, x)))) : '',
+        el('a', { class: 'grande', href: otro ? `#tema-${otro.id}` : `#jefe-${g.id}` }, el('span', {}, el('b', {}, otro ? 'Siguiente tema' : `Enfrentar a ${JEFES[g.id].n}`), el('small', {}, otro ? `${num(otro.id)} · ${otro.titulo}` : 'El jefe final de esta guía')), icono('sig')));
     };
-    libro.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    libro.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 45) pon(i + (d < 0 ? 1 : -1)); });
-    const im = G.modulos.findIndex(m => m.id === cual); pon(im >= 0 ? 2 + im * 2 : Math.min(E.hoja || 0, hojas.length - 1), true);
-    return el('div', { class: 'pag pasap' }, libro, el('div', { class: 'pasa' }, atras, donde, sig));
+    const marca1 = () => { Object.entries(cajas).forEach(([k, c]) => c.classList.toggle('hecho', !!E.w[k])); };
+    const alHacer = () => {
+      if (!hoja.isConnected) { document.removeEventListener('paso-hecho', alHacer); return; } marca1();
+      m.ratos.forEach((x, r) => { if (hecho(id, r) || !juegosDe(m, r).every(b => E.w[b.id])) return;
+        E.ratos[`${id}-${r}`] = Date.now(); guarda(); const s = estampas(m)[r], n = tapa(s); premio[r].replaceWith(n); premio[r] = n; const ya = completaM(m); cierra(); document.querySelector('.menu').replaceWith(menu(g, id));
+        setTimeout(() => { if (!hoja.isConnected) return; const c = ya && postales(m)[0], d = dialogo('gana-d', el('div', { class: 'gana' }, pega(s)), el('small', {}, ya ? 'Última estampa del tema' : 'Estampa nueva'), el('h2', {}, s.n), el('p', {}, x.cierre), c ? el('a', { class: 'btn prim', href: `#postal-${id}-0`, onclick: () => d.close() }, `Leer la postal de ${c.de}`) : null, el('button', { class: 'btn' + (c ? '' : ' prim'), onclick: () => d.close() }, 'Seguir')); sonido('logro'); vibra([20, 60, 20]); fiesta(); }, 1100); });
+    };
+    document.addEventListener('paso-hecho', alHacer); marca1(); cierra();
+    return el('div', { class: 'guia-v' }, tope(g), menu(g, id), hoja);
   }
 
   /* ——— postal: un texto corto para leer ——— */
+  const tarjeta = (m, p) => (p.tiene ? el('a', { class: 'tarj' + (leida(p) ? '' : ' nueva'), href: `#postal-${m.id}-${p.k}` }, pega(p), el('span', {}, p.n, el('small', {}, leida(p) ? 'Leída' : `De ${p.de}, sin leer`))) : el('div', { class: 'tarj no' }, pega(p), el('span', {}, icono('candado'), p.falta)));
   function postal(idM, k) {
-    const m = mision(idM), p = m && postales(m)[k]; if (!p || !p.tiene) { location.hash = BASE + '/album'; return el('div'); }
-    prepara(p);
-    const lineas = p.t.map(f => { const b = el('button', { class: 'id-tr', type: 'button', onclick: () => b.replaceWith(el('span', { class: 'id-es' }, f.es)) }, '¿qué dice?'); return el('div', { class: 'linea' }, el('button', { class: 'frase', type: 'button', onclick: () => di(f.t, null, false, p.voz || 0) }, f.t), b); });
+    const m = mision(idM), p = m && postales(m)[k]; if (!p || !p.tiene) { location.hash = '#pasaporte'; return el('div'); }
+    const g = guiaDe(idM); prepara(p);
+    const lineas = p.t.map(f => { const b = quedice(f.es); return el('div', { class: 'linea' }, el('button', { class: 'frase', type: 'button', onclick: () => di(f.t, null, false, p.voz || 0) }, f.t), b); });
     const lee = q => { lineas.forEach((l, j) => l.classList.toggle('suena', j === q)); if (q >= lineas.length) return; di(p.t[q].t, null, false, p.voz || 0); trasAudio = () => setTimeout(() => { if (caja.isConnected) lee(q + 1); }, 350); };
     const zona = el('div', { class: 'preg' }); let bien = 0;
     const acaba = () => {
       const nueva = !leida(p), otra = postales(m)[k + 1]; E.post[p.img] = Date.now(); actividad(); guarda();
-      zona.append(el('p', { class: 'estampa' }, otra && nueva ? `¡La entendiste! Te llegó otra postal: ${otra.n}` : '¡La entendiste!'),
-        el('div', { class: 'fila centro' }, otra ? el('a', { class: 'btn prim', href: `${BASE}/postal/${m.id}/${k + 1}` }, 'Leer la otra postal') : null, el('a', { class: 'btn', href: `${BASE}/album/${m.id}` }, 'Guardar en el pasaporte')));
+      zona.append(el('p', { class: 'estampa' }, otra && nueva ? `¡La entendiste! Te llegó otra postal: ${otra.n}.` : '¡La entendiste!'), el('div', { class: 'fila centro' }, otra ? el('a', { class: 'btn prim', href: `#postal-${m.id}-${k + 1}` }, 'Leer la otra postal') : null, el('a', { class: 'btn', href: `#pasaporte-${m.id}` }, 'Verla en el pasaporte')));
       if (nueva) { sonido('logro'); fiesta(); }
     };
     p.preg.forEach(x => {   // la correcta viene de primera en los datos; aquí se barajan
@@ -790,135 +833,137 @@
       baraja(x.ops).forEach(o => { const b = el('button', { class: 'btn', type: 'button', onclick: () => { if (lista) return; if (o === ok) { lista = true; b.classList.add('bien'); sonido('ok'); if (++bien === p.preg.length) acaba(); } else { b.classList.add('mal'); b.disabled = true; sonido('mal'); } } }, o); ops.append(b); });
       zona.append(el('p', {}, el('b', {}, x.q)), ops);
     });
-    const caja = el('div', { class: 'pag postal' }, el('a', { class: 'volver', href: `${BASE}/album/${m.id}` }, '‹ Pasaporte'), el('div', { class: 'vista' + (dorado(m) ? ' brilla' : '') }, pega(p)),
+    const caja = el('div', { class: 'hoja-t postal' }, el('div', { class: 'vista' + (dorado(m) ? ' brilla' : '') }, pega(p)),
       el('div', { class: 'carta' }, el('div', { class: 'enc' }, el('div', {}, el('small', {}, `De ${p.de}${E.nombre ? ` para ${E.nombre}` : ''}`), el('h1', {}, p.n)), el('span', { class: 'estampilla', html: marca })), ...lineas),
-      el('div', { class: 'fila' }, el('button', { class: 'btn prim', type: 'button', onclick: () => lee(0) }, '🔊 Oír toda la postal')),
+      el('div', { class: 'fila' }, el('button', { class: 'btn prim', type: 'button', onclick: () => lee(0) }, 'Oír toda la postal')),
       el('details', {}, el('summary', {}, `Palabras de esta postal (${p.glos.length})`), el('dl', { class: 'glos' }, p.glos.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]))), el('h2', {}, '¿Qué entendiste?'), zona);
-    return caja;
+    return el('div', { class: 'guia-v' }, tope(g), menu(g, idM), caja);
   }
 
-  /* ——— teoría: todo lo de la misión en una página, para repasar cuando se quiera ——— */
-  function teoria(idM) {
-    const m = mision(idM); if (!m || !m.teoria) { location.hash = BASE; return el('div'); }
-    prepara(m);
-    const T = m.teoria, R = m.bloques.find(b => b && b.tipo === 'radar'), molde = m.bloques.find(b => typeof b === 'string' && b.includes('<h3>')) || '';
-    return el('div', { class: 'pag teoria' }, el('a', { class: 'volver', href: BASE }, '‹ Ruta'), el('h1', {}, el('small', {}, 'Teoría'), m.titulo),
-      el('h2', {}, 'Cómo se escribe y cómo suena'), el('p', { class: 'instr' }, 'La sílaba en mayúsculas va más fuerte. Lo que va entre comillas es una ayuda aproximada: si suena distinto, hazle caso al audio.'),
-      el('div', { class: 'lista-t' }, m.palabras.map(p => el('div', {}, el('span', { class: 'say' }, p.t), p.suena ? el('span', { class: 'pron' }, `«${p.suena}»`) : null, el('span', { class: 'id-es' }, p.es)))),
-      molde ? el('div', { class: 'utiles', html: molde.slice(molde.indexOf('<h3>')).replace(/<details>[\s\S]*?<\/details>/g, '') }) : null,
-      el('h2', {}, 'Cómo se arma'), (T.formas || []).map(f => el('div', { class: 'forma' }, el('div', { class: 'f', html: f.f }), el('p', { html: f.e }), el('div', { class: 'ej' }, el('span', { class: 'say' }, f.t), el('span', { class: 'id-es' }, f.es)))),
-      m.bloques.filter(b => b && (b.tipo === 'tablero' || b.tipo === 'letreros')).map(b => [el('h2', {}, b.titulo), el('div', { class: 'id-teclas' }, b.items.map(x => el('button', { class: 'id-tec' + (String(x.v).length > 5 ? ' larga' : ''), type: 'button', onclick: () => di(x.t, null, false, b.voz) }, x.c && x.c[0] === '#' ? el('i', { style: 'background:' + x.c }) : null, x.v, el('small', {}, b.tipo === 'letreros' ? x.es : x.t === x.v ? x.es || '' : x.t))))]).flat(),
-      R ? [el('h2', {}, 'El sonido de esta misión'), el('div', { html: R.ayuda }), el('div', { class: 'pares' }, R.pares.map(([a, b]) => el('p', {}, el('span', { class: 'say' }, a.t), ` ${a.es} · `, el('span', { class: 'say' }, b.t), ` ${b.es}`)))] : null,
-      el('h2', {}, 'Ojo con esto'), el('ul', { class: 'ojo' }, T.ojo.map(x => el('li', { html: x }))), el('a', { class: 'btn prim', href: `${BASE}/leccion/${m.id}/0` }, 'Ir a la misión'));
+  /* ——— jefe final: 10 preguntas del banco repartidas entre los temas; con 8 buenas cae ——— */
+  const N = 10, META = 8;
+  function escoge(g, vistas) {   // primero las que no salieron la vez pasada, y un tema a la vez; al menos dos para escribir y tres para oír
+    const orden = baraja(g.preg).sort((a, b) => vistas.includes(g.preg.indexOf(a)) - vistas.includes(g.preg.indexOf(b))), out = [], van = t => out.filter(q => q.m === t).length;
+    const toma = (l, tope) => { while (out.length < tope) { const q = l.filter(x => !out.includes(x)).sort((a, b) => van(a.m) - van(b.m))[0]; if (!q) return; out.push(q); } };
+    toma(orden.filter(q => q.k === 'escribe'), 2); toma(orden.filter(q => q.k === 'oye'), 6); toma(orden, N); return baraja(out);
   }
-  function fiesta() {   // estrellas y aviones que caen un momento
-    const f = el('div', { class: 'fiesta', 'aria-hidden': 'true' });
-    for (let i = 0; i < 26; i++) f.append(el('i', { style: `left:${(i * 37) % 100}%;animation-delay:${(i % 9) * 0.09}s;--g:${(i * 71) % 360}deg;--c:var(--${['oro', 'cian', 'verde', 'rojo'][i % 4]})`, html: i % 5 ? '★' : `<svg viewBox="0 0 24 24"><path d="${AVION}"/></svg>` }));
-    document.body.append(f); setTimeout(() => f.remove(), 3200);
+  function jefe(id) {
+    const g = GS.find(x => x.id === id), j = JEFES[id], antes = E.jefes[id] || {}, qs = escoge(g, antes.vistas || []), res = [], zona = el('div', { class: 'zona' }), cv = el('canvas', { class: 'arena', role: 'img', 'aria-label': j.n }), duelo = el('div', { class: 'duelo' }); let i = 0, pelea = null, seguir = false, guardada = false, acabo = false;
+    prepara(g.preg);
+    const buenas = () => res.filter(r => r.ok).length, malas = () => res.length - buenas();
+    const marca1 = () => duelo.replaceChildren(el('b', {}, j.n), el('span', { class: 'vida', role: 'img', 'aria-label': `Le quedan ${Math.max(0, META - buenas())} golpes` }, Array.from({ length: META }, (_, k) => el('i', { class: k < META - buenas() ? '' : 'no' }))), el('small', {}, acabo ? `${buenas()} buenas de ${res.length}` : seguir ? 'Práctica: ya no cuenta para vencerlo' : `Pregunta ${Math.min(N, res.length + 1)} de ${N} · ${malas() ? `${malas()} ${malas() === 1 ? 'fallo' : 'fallos'} de 2 permitidos` : 'puedes fallar 2'}`));
+    const punto = x => (/[.!?]$/.test(x) ? '' : '.'), solu = r => { const q = r.q, ok = q.ops ? q.ops[0] : q.t; return el('div', { class: 'solu' }, r.ok ? null : el('p', {}, r.dio == null ? 'La respuesta es ' : 'Escogiste ', r.dio == null ? el('b', {}, ok) : el('s', {}, r.dio), r.dio == null ? punto(ok) : punto(r.dio) + ' La respuesta es ', r.dio == null ? null : el('b', {}, ok), r.dio == null ? null : punto(ok)), el('p', { html: q.por }), q.t ? el('div', { class: 'fila' }, el('span', { class: 'id-grande' }, q.t), altavoz(q.t, q.voz)) : null); };
+    function pregunta() {
+      const q = qs[i], pie = el('div', { 'aria-live': 'polite' }); let listo = false; marca1(); calla();
+      const responde = (dio, ok) => {
+        if (listo) return; listo = true; const r = { q, dio, ok }; res.push(r); actividad(); nose.remove(); if (inp) { inp.disabled = true; rev.remove(); } bs.forEach(b => { b.disabled = true; if (b.textContent === q.ops[0]) b.classList.add('bien'); else if (b.textContent === dio) b.classList.add('mal'); }); marca1();
+        if (ok) { sonido('ok'); vibra(15); pelea.golpe(Math.max(0, META - buenas()) / META, () => sonido('golpe')); } else { sonido('mal'); pelea.ataca(); } if (q.t && q.k !== 'oye') setTimeout(() => i < qs.length && qs[i] === q && di(q.t, null, false, q.voz), 500);
+        const fin = (!seguir && (buenas() >= META || malas() > N - META)) || res.length === N, sig = boton(fin ? 'Ver el resultado' : 'Siguiente', () => { if (fin) final(); else { i++; pregunta(); } }, true);
+        pie.append(el('p', { class: 'dicho ' + (ok ? 'si' : 'no') }, ok ? '¡Golpe! Está bien.' : dio == null ? 'Se responde así:' : 'Esta no. Mira por qué.'), solu(r), sig); sig.focus({ preventScroll: true });
+      };
+      const bs = q.ops ? baraja(q.ops).map(o => boton(o, () => responde(o, o === q.ops[0]))) : [], nose = el('button', { class: 'btn nose', type: 'button', onclick: () => responde(null, false) }, 'No sé');
+      const va = () => { if (inp.value.trim()) responde(inp.value.trim(), aceptada(inp.value, q)); }, inp = q.ops ? null : campo(va), rev = q.ops ? null : boton('Responder', va, true);
+      zona.replaceChildren(el('section', { class: 'paso' }, el('small', { class: 'nota' }, mision(q.m).titulo), q.k === 'oye' ? el('div', { class: 'fila' }, boton('Oír', () => di(q.t, null, false, q.voz), true), boton('Más lento', () => di(q.t, null, true, q.voz))) : null, q.txt ? el('div', { class: 'id-nota', html: q.txt }) : null, el('p', { class: 'enun' }, q.k === 'escribe' ? `Escribe en inglés: «${q.es}»` : q.q), q.ops ? el('div', { class: 'ops' }, bs) : el('div', {}, inp, el('div', { class: 'fila' }, rev)), nose, pie)); scrollTo(0, 0);
+      if (q.k === 'oye' && res.length) setTimeout(() => !listo && qs[i] === q && zona.isConnected && di(q.t, null, false, q.voz), 350);
+    }
+    function final() {
+      const paso = !seguir && buenas() >= META, a = E.jefes[id] || { n: 0, mejor: 0 }, primera = paso && !a.ok; if (!guardada) a.n++; guardada = true; a.mejor = Math.max(a.mejor, Math.round(100 * buenas() / Math.max(res.length, paso ? 1 : N))); a.ok = a.ok || paso; a.vistas = res.map(r => g.preg.indexOf(r.q)); E.jefes[id] = a; guarda(); acabo = true; marca1(); calla();
+      if (paso) { pelea.gana(); sonido('logro'); fiesta(); } else pelea.pierde();
+      const mal = res.filter(r => !r.ok), flojo = [...new Set(mal.map(r => r.q.m))], sigG = GS[GS.indexOf(g) + 1], c = el('canvas', { class: 'carta-j' }); RETRATO(c, j);
+      zona.replaceChildren(el('section', { class: 'paso final' }, el('h1', {}, paso ? `¡Lo venciste${coma()}!` : seguir ? 'Práctica terminada' : 'Todavía no'), paso ? el('div', { class: 'jefe-c' }, c, el('b', {}, j.n)) : null, el('p', {}, paso ? `Tuviste ${buenas()} buenas de ${res.length}. ${primera ? `La carta de ${j.n} ya está en tu pasaporte.` : 'Otra victoria para tu cuenta.'}` : `Tuviste ${buenas()} buenas de ${res.length}. Se vence con ${META} de ${N}, y puedes volver las veces que quieras.`),
+        el('div', { class: 'fila' }, paso ? [sigG ? el('a', { class: 'btn prim', href: `#guia-${sigG.id}` }, `Seguir con ${sigG.t}`) : null, el('a', { class: 'btn', href: '#pasaporte' }, 'Ver el pasaporte')] : [flojo.length ? el('a', { class: 'btn prim', href: `#tema-${flojo[0]}` }, `Repasar «${mision(flojo[0]).titulo}»`) : null, res.length < N ? boton('Terminar las que faltan', () => { seguir = true; acabo = false; i++; pregunta(); }) : null, boton('Intentar otra vez', () => ruta())])),
+        mal.length ? el('section', { class: 'paso' }, el('h2', {}, 'Lo que fallaste, explicado'), mal.map(r => el('details', {}, el('summary', {}, r.q.k === 'escribe' ? r.q.es : r.q.q), solu(r)))) : ''); scrollTo(0, 0);
+    }
+    const hoja = el('div', { class: 'hoja-t' }, cv, duelo, zona); setTimeout(() => { if (cv.isConnected) { pelea = ARENA(cv, j); pregunta(); } }, 0);
+    return el('div', { class: 'guia-v' }, tope(g), menu(g, 'jefe'), hoja);
   }
 
-  function inicio() {
-    const n = aprendidas(), v = vencidas().length, s = siguienteRato(), caja = el('div', { class: 'pag' });
-    const D = C.destino, hechos = Object.keys(E.ratos).length;
-    caja.append(el('div', { class: 'miga' }, el('a', { class: 'volver', href: '#/' }, '‹ Salidas'), el('a', { class: 'ficha-curso', href: '#/' + C.codigo }, `${C.nombre} · ${BASE.split('/')[2].toUpperCase()}`)), el('div', { class: 'mapa', html: vuelo(hechos, G.ruta.length * 3, D.ciudad) }));
-    caja.append(el('div', { class: 'cifras' }, el('div', {}, el('b', {}, String(n)), el('small', {}, 'en tu equipaje')), el('a', { href: BASE + '/album' }, el('b', {}, `${cuenta()}/${total()}`), el('small', {}, 'en el pasaporte')), el('a', { href: BASE + '/repaso' }, el('b', {}, String(v)), el('small', {}, 'por repasar'))));
-    if (s) { const [m, r] = s, i = G.modulos.indexOf(m) + 1; caja.append(el('a', { class: 'pase', href: `${BASE}/leccion/${m.id}/${r}` }, el('div', { class: 'cuerpo-p' }, el('small', {}, r || n ? 'Tu próximo vuelo' : 'Tu primer vuelo'), el('b', {}, m.titulo), el('span', { class: 'datos' }, el('span', {}, el('i', {}, 'Escala'), String(i)), el('span', {}, el('i', {}, 'Tramo'), m.ratos[r].n), el('span', {}, el('i', {}, 'Dura'), `${m.ratos[r].min} min`))), el('div', { class: 'talon' }, icono('avion'), 'Abordar'))); }
-    const lista = el('ol', { class: 'ruta' }), resto = el('ol', { class: 'ruta' }), hechas = el('ol', { class: 'ruta' }), va = s ? G.modulos.indexOf(s[0]) : G.modulos.length - 1, cerca = va + 4;   // lo que falta va plegado
-    G.ruta.forEach((t, i) => {
-      const m = G.modulos[i];
-      (i < va - 1 ? hechas : i < cerca ? lista : resto).append(el('li', { class: m ? '' : 'pronto' }, el('span', { class: 'nro' + (m && m.ratos.every((x, r) => hecho(m.id, r)) ? ' sellado' : '') }, m && m.ratos.every((x, r) => hecho(m.id, r)) ? '✓' : String(i + 1)), el('div', {}, el('div', { class: 'fila-t' }, el('b', {}, t), m && m.teoria ? el('a', { class: 'teo', href: `${BASE}/teoria/${m.id}` }, icono('libro'), 'Teoría') : null), m ? el('div', { class: 'ratos' }, m.ratos.map((x, r) => el('a', { href: `${BASE}/leccion/${m.id}/${r}`, class: hecho(m.id, r) ? 'ya' : '' }, icono(hecho(m.id, r) ? 'ya' : x.id), x.n)), postales(m).filter(p => p.tiene && !leida(p)).map(p => el('a', { class: 'correo', href: `${BASE}/postal/${m.id}/${p.k}` }, icono('postal'), `Postal de ${p.de}`))) : el('small', {}, 'Pronto'))));
+  /* ——— hoja de la guía: palabras, moldes y sonidos de todos sus temas ——— */
+  function hojaG(id) {
+    const g = GS.find(x => x.id === id); return el('div', { class: 'guia-v' }, tope(g), menu(g), el('div', { class: 'hoja-t teoria' }, el('h1', {}, 'Hoja de la guía'), el('p', { class: 'nota' }, 'Toca una frase para oírla; otra vez, más lento. La sílaba en mayúsculas va más fuerte. Lo que va entre comillas es una ayuda aproximada: si suena distinto, hazle caso al audio.'),
+      g.temas.map(t => { const m = mision(t.m), T = m.teoria; return el('details', { class: 'paso', open: '' }, el('summary', {}, el('h2', {}, `${num(m.id)} ${m.titulo}`)),
+        m.palabras.length ? el('div', { class: 'lista-t' }, m.palabras.map(p => el('div', {}, el('span', { class: 'say' }, p.t), el('span', { class: 'id-es' }, p.es), p.suena ? el('span', { class: 'pron' }, `«${p.suena}»`) : null))) : null,
+        T.formas.map(f => el('div', { class: 'forma' }, el('div', { class: 'f', html: f.f }), el('div', { class: 'ej' }, el('span', { class: 'say' }, f.t), el('span', { class: 'id-es' }, f.es)))),
+        m.bloques.filter(b => b && (b.tipo === 'tablero' || b.tipo === 'letreros')).map(b => el('div', {}, el('h3', {}, b.titulo), el('div', { class: 'id-teclas' }, b.items.map(x => el('button', { class: 'id-tec' + (String(x.v).length > 5 ? ' larga' : ''), type: 'button', onclick: () => di(x.t, null, false, b.voz) }, x.c && x.c[0] === '#' ? el('i', { style: 'background:' + x.c }) : null, x.v, el('small', {}, x.es || (x.t === x.v ? '' : x.t))))))),
+        el('ul', { class: 'ojo' }, T.ojo.map(x => el('li', { html: x })))); })));
+  }
+
+  /* ——— pasaporte: todo a la vista, por guía ——— */
+  function pasaporte(cual) {
+    const oye = el('div', { class: 'oye-e', role: 'status', hidden: '' }), dice = (a, b) => { oye.hidden = false; oye.replaceChildren(el('b', {}, a), el('span', {}, b)); clearTimeout(oye._t); oye._t = setTimeout(() => { oye.hidden = true; }, 4200); };
+    const limpio = (E.nombre || 'viajero').normalize('NFD').replace(/[^A-Za-z ]/g, '').trim().toUpperCase().replace(/ +/g, '<') || 'VIAJERO', caja = el('div', { class: 'pag pasap' }, el('h1', {}, 'Tu pasaporte'),
+      el('section', { class: 'libreta' }, el('div', { class: 'emblema', html: marca }), el('div', {}, el('small', {}, 'Nombre'), el('b', {}, E.nombre || 'Sin nombre todavía'), el('small', {}, 'Destino'), el('b', {}, C.destino.ciudad), el('small', {}, 'Colección'), el('b', {}, `${cuenta()} de ${total()}`)), el('code', { 'aria-hidden': 'true' }, `P<EN<<${limpio}`.padEnd(30, '<').slice(0, 30) + '\n' + `A0${C.destino.codigo}${String(cuenta()).padStart(3, '0')}`.padEnd(30, '<'))),
+      el('p', { class: 'nota' }, 'Cada parte que terminas te da una estampa; cada tema, una postal; cada jefe, su carta. El sello dorado sale cuando las palabras del tema te duran una semana en la memoria.'));
+    GS.forEach(g => {
+      const c = el('canvas', { class: 'carta-j' }); RETRATO(c, JEFES[g.id]);
+      caja.append(el('section', { class: 'papel', id: 'pas-' + g.id }, el('h2', {}, g.t, el('small', {}, g.lugar)), g.temas.map(t => { const m = mision(t.m); return el('div', { class: 'fila-p', id: 'pas-' + m.id }, el('h3', {}, `${num(m.id)} ${m.titulo}`),
+        el('div', { class: 'cromos' }, estampas(m).map(s => (s.tiene ? el('button', { class: 'cromo', type: 'button', 'aria-label': s.n, onclick: () => { di(s.t, null, false, s.voz || 0); dice(s.t, s.es); } }, pega(s)) : el('div', { class: 'cromo no', title: s.falta }, pega(s)))),
+          el('button', { class: 'cromo dor' + (dorado(m) ? '' : ' no'), type: 'button', 'aria-label': 'Sello dorado', onclick: () => dice(dorado(m) ? 'Sello dorado' : 'Sello dorado: todavía no', dorado(m) ? 'Estas palabras ya son tuyas.' : m.palabras.length ? `Llevas ${firmes(m)} de ${m.palabras.length} palabras firmes. Se logran con el repaso.` : 'Sale cuando tengas los demás sellos dorados.') }, sello(m))),
+        el('div', { class: 'correo' }, postales(m).map(p => tarjeta(m, p)))); }),
+        el('div', { class: 'jefe-c' + (vencido(g) ? '' : ' no') }, c, el('b', {}, vencido(g) ? JEFES[g.id].n : 'Falta vencer al jefe'), el('small', {}, vencido(g) ? JEFES[g.id].r : JEFES[g.id].n))));
     });
-    caja.append(el('h2', {}, 'Itinerario'), hechas.children.length ? el('details', { class: 'toda' }, el('summary', {}, `Ver las ${hechas.children.length} escalas anteriores`), hechas) : '', lista, resto.children.length ? el('details', { class: 'toda' }, el('summary', {}, `Ver las ${resto.children.length} que siguen`), resto) : ''); return caja;
+    caja.append(oye); if (cual) setTimeout(() => { const x = $('#pas-' + cual); if (x) x.scrollIntoView({ block: 'start' }); }, 60); return caja;
   }
 
-  /* ——— lección: una cosa por pantalla ——— */
-  function leccion(idM, r) {
-    const m = mision(idM), rato = m && m.ratos[r]; if (!rato) { location.hash = BASE; return el('div'); }
-    prepara(m);
-    const todos = pasosDe(m), pasos = rato.pasos.map(i => todos[i]), caja = el('div', { class: 'lec' }), barra = el('div', { class: 'tramos' }, pasos.map(() => el('i'))), cuerpo = el('div', { class: 'cuerpo' }), bot = el('button', { class: 'btn prim seguir', type: 'button' });
-    let i = 0;
-    const listo = () => pasos[i].every(b => typeof b === 'string' || E.w[b.id]);
-    const pintaBoton = () => { const ya = listo(), hay = pasos[i].some(b => typeof b !== 'string'); bot.textContent = ya ? 'Continuar' : 'Saltar por ahora'; bot.classList.toggle('prim', ya || !hay); };
-    const pon = () => {
-      calla(); cuerpo.innerHTML = ''; [...barra.children].forEach((x, k) => { x.className = k < i ? 'ya' : k === i ? 'act' : ''; });
-      pasos[i].forEach(b => { if (typeof b === 'string') cuerpo.append(...el('div', { html: b }).childNodes); else if (BLOQUES_EXTRA[b.tipo]) cuerpo.append(BLOQUES_EXTRA[b.tipo](b, m)); });
-      pintaBoton(); window.scrollTo(0, 0);
-    };
-    const oye = () => { if (!caja.isConnected) document.removeEventListener('paso-hecho', oye); else if (i < pasos.length) pintaBoton(); };
-    document.addEventListener('paso-hecho', oye);
-    bot.addEventListener('click', () => { i++; if (i < pasos.length) pon(); else fin(); });
-    const fin = () => {
-      calla(); E.ratos[`${m.id}-${r}`] = Date.now(); actividad(); guarda(); sonido('logro');
-      const sig = m.ratos[r + 1]; caja.innerHTML = '';
-      const est = estampas(m)[r], correo = !sig && postales(m).find(p => p.tiene && !leida(p)); fiesta();
-      caja.append(el('div', { class: 'pag fin' }, est ? el('div', { class: 'gana' }, pega(est)) : null, est ? el('p', { class: 'estampa' }, 'Estampa nueva en tu pasaporte') : null, el('h1', {}, frase()), el('p', {}, rato.cierre || 'Terminaste este rato.'),
-        correo ? el('a', { class: 'gran', href: `${BASE}/postal/${m.id}/${correo.k}` }, el('small', {}, 'Te llegó una postal'), el('b', {}, correo.n), el('span', {}, `${correo.de} te escribió · 2 min`)) : sig ? el('a', { class: 'gran', href: `${BASE}/leccion/${m.id}/${r + 1}` }, el('small', {}, 'Si te queda tiempo'), el('b', {}, sig.n), el('span', {}, `${sig.min} min`)) : el('a', { class: 'gran', href: BASE + '/repaso' }, el('small', {}, 'Para que no se te olvide'), el('b', {}, 'Repasar ahora')),
-        el('div', { class: 'fila centro' }, el('a', { class: 'btn', href: `${BASE}/album/${m.id}` }, 'Ver el pasaporte'), el('a', { class: 'btn', href: BASE }, 'Hasta aquí por hoy'))));
-    };
-    caja.append(el('header', { class: 'tope' }, el('a', { href: BASE, class: 'cerrar', 'aria-label': 'Salir' }, '✕'), barra), cuerpo, el('footer', { class: 'pie' }, bot)); setTimeout(pon, 0);
-    return caja;
+  /* ——— perfil, repaso y ajustes ——— */
+  function perfil() {
+    const p = puntos(), nv = nivel(p), r = racha(), hoy = new Date(), cal = el('div', { class: 'cal', role: 'img', 'aria-label': `${Object.keys(E.dias).length} días de estudio en total` }), ini = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate(), 12);
+    ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(x => cal.append(el('small', {}, x))); ini.setDate(ini.getDate() - 28 - ((ini.getDay() + 6) % 7));
+    for (let i = 0; i < 35; i++) { const d = new Date(ini); d.setDate(ini.getDate() + i); cal.append(el('span', { class: (E.dias[clave(d)] ? 'si' : '') + (clave(d) === clave(hoy) ? ' hoy' : '') + (d > hoy && clave(d) !== clave(hoy) ? ' fut' : '') }, String(d.getDate()))); }
+    const v = vencidas().length;
+    return el('div', { class: 'pag' }, el('h1', {}, E.nombre || 'Tu perfil'), el('section', { class: 'caja nivel' }, PX.icono('coo_feliz', 80), el('div', {}, el('small', {}, `Nivel ${nv.i + 1}`), el('b', {}, nv.n), barra(nv.sig ? (p - nv.desde) / (nv.sig - nv.desde) : 1, 'Nivel'), el('small', {}, nv.sig ? `${mil(p)} puntos · faltan ${mil(nv.sig - p)} para el siguiente` : `${mil(p)} puntos`))),
+      el('section', {}, el('h2', {}, 'Días de estudio'), el('p', { class: 'nota' }, r.n ? (r.n === 1 ? 'Llevas 1 día. Mañana puede ser el segundo.' : `Llevas ${r.n} días seguidos.`) : 'Termina un juego hoy y empieza la racha.'), cal),
+      el('section', {}, el('h2', {}, 'Tu memoria'), el('p', { class: 'nota' }, `Has conocido ${aprendidas()} palabras y frases. ${v ? `Hay ${v} para repasar hoy.` : 'Hoy no hay nada por repasar.'}`), el('a', { class: 'btn' + (v ? ' prim' : ''), href: '#repaso' }, icono('repaso'), 'Ir al repaso')));
   }
-  const repaso = () => el('div', { class: 'pag' }, el('h1', {}, 'Repaso'), BLOQUES_EXTRA.dia({ id: 'repaso', titulo: '', copia: false, instr: 'Trata de recordar <b>antes</b> de mirar. Cada palabra vuelve el día que toca.' }));
-  function ajustes() {
-    const c = copiaAvance(), pone = (k, v) => { AJ[k] = v; aplica(); };
-    const fila = (t, d, ...x) => el('div', { class: 'fila-aj' }, el('div', {}, el('b', {}, t), d ? el('small', {}, d) : null), ...x);
+  const repaso = () => el('div', { class: 'pag' }, atras('Guías', '#'), el('h1', {}, 'Repaso'), BLOQUES_EXTRA.dia({ id: 'repaso', titulo: '', copia: false, instr: 'Trata de recordar <b>antes</b> de mirar. Cada palabra vuelve el día que toca.' }));
+  function controles(corto) {
+    const pone = (k, v) => { AJ[k] = v; aplica(); }, fila = (t, d, x) => el('div', { class: 'fila-aj' }, el('div', {}, el('b', {}, t), d ? el('small', {}, d) : null), x), ejemplo = () => di('I’d like a coffee, please.');
     const llave = (k, t, d) => { const i = el('input', { type: 'checkbox', role: 'switch', class: 'llave', 'aria-label': t, onchange: () => { pone(k, i.checked); if (k === 'vib') vibra(25); if (k === 'son') sonido('ok'); } }); i.checked = !!AJ[k]; return el('label', { class: 'fila-aj' }, el('div', {}, el('b', {}, t), d ? el('small', {}, d) : null), i); };
     const escoge1 = (k, t, d, ops, oye) => { const g = el('div', { class: 'tira', role: 'radiogroup', 'aria-label': t }, ops.map(([v, r]) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(AJ[k] === v), onclick: e => { pone(k, v); [...g.children].forEach(x => x.setAttribute('aria-checked', String(x === e.currentTarget))); if (oye) ejemplo(); } }, r))); return el('div', { class: 'grupo' }, el('b', {}, t), d ? el('small', {}, d) : null, g); };
-    const muestra = G.modulos[0].palabras.find(p => p.t.includes(' ')) || G.modulos[0].palabras[0], ejemplo = () => di(muestra.t);
     const vol = el('input', { type: 'range', min: '0', max: '100', step: '5', 'aria-label': 'Volumen de las voces', oninput: () => pone('vol', vol.value / 100), onchange: ejemplo }); vol.value = Math.round(AJ.vol * 100);
-    let seguro = false; const borra = el('button', { class: 'btn peligro', type: 'button', onclick: () => { if (!seguro) { seguro = true; borra.textContent = 'Toca otra vez para borrar todo'; setTimeout(() => { seguro = false; borra.textContent = 'Empezar de cero'; }, 5000); return; } localStorage.removeItem(CLAVE); location.hash = BASE; location.reload(); } }, 'Empezar de cero');
-    return el('div', { class: 'pag ajustes' }, el('h1', {}, 'Ajustes'),
-      el('h2', {}, 'Sonido'), fila('Volumen de las voces', null, vol), escoge1('vel', 'Velocidad de las voces', 'El botón 🐢 siempre va más lento que esto.', [[0.8, 'Lenta'], [1, 'Normal'], [1.12, 'Rápida']], true), escoge1('voz', 'Voz de los ejemplos', null, [[0, 'Emma'], [1, 'Leo'], [2, 'Ruth']], true), llave('son', 'Sonidos de acierto y error'), llave('vib', 'Vibración'),
-      el('h2', {}, 'Cómo se ve'), escoge1('letra', 'Tamaño de la letra', null, [[0.9, 'A−'], [1, 'A'], [1.12, 'A+'], [1.25, 'A++']]), escoge1('ancho', 'Ancho', 'En una tableta o un computador se nota más.', [['normal', 'Normal'], ['amplio', 'Amplio']]), escoge1('cielo', 'Color del cielo', null, [['noche', 'Noche'], ['aurora', 'Aurora'], ['atardecer', 'Atardecer'], ['violeta', 'Violeta']]), escoge1('mov', 'Animaciones', 'Con menos, gasta menos batería.', [['todas', 'Todas'], ['pocas', 'Pocas'], ['nada', 'Ninguna']]),
-      el('h2', {}, 'Estudio'), llave('trad', 'Traducción a la vista', 'Sin tocar «¿qué dice?».'), llave('tec', 'Hablar con el micrófono del teclado', 'En vez del botón 🎙️.'), escoge1('tope', 'Tarjetas por repaso', null, [[10, '10'], [20, '20'], [40, '40']]),
-      el('h2', {}, 'La app'), comoInstalar(), c, borra, el('p', { class: 'instr' }, 'Borra el avance de este idioma. Antes saca tu código, por si te arrepientes.'),
-      el('p', { class: 'cred', html: 'Voces: Kokoro-82M (Apache 2.0). Repaso: ts-fsrs (MIT). Ilustraciones generadas con IA.' }));
+    return el('div', {}, fila('Volumen de las voces', null, vol), escoge1('vel', 'Velocidad de las voces', null, [[0.8, 'Lenta'], [1, 'Normal'], [1.12, 'Rápida']], true), llave('trad', 'Traducción a la vista', 'Sin tocar «¿qué dice?».'), escoge1('letra', 'Tamaño de la letra', null, [[1, 'Normal'], [1.12, 'Grande'], [1.25, 'Más grande']]), llave('son', 'Sonidos de acierto y error'),
+      ...(corto ? [] : [escoge1('voz', 'Voz de los ejemplos', null, [[0, 'Emma'], [1, 'Leo'], [2, 'Ruth']], true), 'vibrate' in navigator ? llave('vib', 'Vibración') : '', escoge1('mov', 'Animaciones', 'Con menos, gasta menos batería.', [['todas', 'Todas'], ['pocas', 'Pocas'], ['nada', 'Ninguna']]), llave('tec', 'Hablar con el micrófono del teclado', 'Por si el botón de hablar no te funciona.'), escoge1('tope', 'Tarjetas por repaso', null, [[10, '10'], [20, '20'], [40, '40']])]));
   }
+  function ajustes() {
+    let seguro = false; const borra = el('button', { class: 'btn peligro', type: 'button', onclick: () => { if (!seguro) { seguro = true; borra.textContent = 'Toca otra vez para borrar todo'; setTimeout(() => { seguro = false; borra.textContent = 'Empezar de cero'; }, 5000); return; } localStorage.removeItem(CLAVE); location.hash = ''; location.reload(); } }, 'Empezar de cero');
+    return el('div', { class: 'pag' }, el('h1', {}, 'Ajustes'), el('section', {}, el('h2', {}, 'Tu nombre'), el('p', { class: 'nota' }, 'Así te saludan la app y las postales.'), ponNombre(() => aviso('Guardado.'))), el('section', {}, el('h2', {}, 'Cómo suena y cómo se ve'), controles()),
+      el('section', {}, el('h2', {}, 'Copia de tu avance'), el('p', { class: 'nota' }, 'Todo se guarda solo en este equipo. Si cambias de celular o borras los datos del navegador, se pierde: saca tu código de vez en cuando.'), copiaAvance()),
+      instalada() || enMarco ? null : el('section', {}, el('h2', {}, 'Instalar'), el('p', { class: 'nota' }, 'Queda con su ícono, abre en su propia ventana y funciona sin internet.'), boton('Instalar la app', instala, true)),
+      enMarco ? null : el('section', {}, el('h2', {}, 'Compartir'), el('p', { class: 'nota' }, 'Envía el enlace a quien quieras. Cada persona guarda su propio avance: el tuyo no se comparte.'), boton('Compartir la app', comparte, true)),
+      el('section', { class: 'pie-a' }, borra, el('p', { class: 'nota' }, 'Voces: Kokoro-82M (Apache 2.0). Repaso: ts-fsrs (MIT). Ilustraciones generadas con IA.')));
+  }
+
+  /* ——— instalar y compartir ——— */
+  const UA = navigator.userAgent, esAndroid = /Android/.test(UA), enOtraApp = /; wv\)|FBAN|FBAV|Instagram|Line\//.test(UA);
+  const bIns = el('button', { class: 'instalar', type: 'button', hidden: '', onclick: () => instala() }, icono('baja'), 'Instalar la app'), bCom = el('button', { class: 'compartir', type: 'button', 'aria-label': 'Compartir la app', title: 'Compartir la app', hidden: '', onclick: () => comparte() }, icono('comparte')); document.body.append(bCom, bIns);
+  async function pide() { const q = window.INSTALAR; window.INSTALAR = null; try { await q.prompt(); const r = await q.userChoice; if (r.outcome === 'accepted') aviso('Instalando. En un momento la ves entre tus aplicaciones.'); } catch (e) { pasosIns(); } }
+  function instala() { window.INSTALAR ? pide() : pasosIns(); }
+  function pasosIns() {
+    const li = (...l) => el('ol', { class: 'pasos-ins' }, l.map(t => el('li', { html: t }))), chrome = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
+    const cuerpo = esIOS ? [enOtraApp ? el('p', {}, 'Primero abre esta página en Safari. Después:') : null, li('Toca <b>Compartir</b>, el cuadro con la flecha hacia arriba.', 'Escoge <b>Agregar a inicio</b>.', 'Toca <b>Agregar</b>.'), el('p', { class: 'nota' }, 'Hazlo antes de empezar: el iPhone no pasa a la app lo que ya estudiaste en Safari. Si ya empezaste, saca tu código en Ajustes y recupéralo en la app.')]
+      : esAndroid && enOtraApp ? [el('p', {}, 'La abriste dentro de otra aplicación, y desde ahí no se puede instalar. Ábrela en Chrome y toca otra vez «Instalar la app».'), el('a', { class: 'btn prim', href: chrome }, 'Abrir en Chrome')]
+      : [el('p', { class: 'espera', role: 'status' }, 'El navegador todavía la está preparando. Espera aquí medio minuto: si aparece el botón, tócalo. Si no, hazlo así:'), esAndroid ? li('Abre el menú del navegador, los <b>tres puntos</b>.', 'Escoge <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.', 'Toca <b>Instalar</b>.') : li('En Chrome o Edge, busca el <b>ícono de instalar</b> al final de la barra de direcciones.', 'Toca <b>Instalar</b>.'), el('p', { class: 'nota' }, 'Si ya la instalaste, búscala entre tus aplicaciones.')];
+    const d = dialogo('ins', el('h2', {}, 'Instalar la app'), ...cuerpo.filter(Boolean), el('button', { class: 'btn', onclick: () => d.close() }, 'Cerrar'));
+    const lista = () => { const e = $('.espera', d); if (!e) return; e.replaceWith(el('button', { class: 'btn prim', onclick: () => { d.close(); pide(); } }, 'Instalar ahora')); d.querySelectorAll('ol').forEach(x => x.remove()); }; addEventListener('instalable', lista); d.addEventListener('close', () => removeEventListener('instalable', lista));
+  }
+  addEventListener('appinstalled', () => { window.INSTALADA = true; verBotones(''); aviso('¡Lista! Ábrela desde su ícono.'); });
+  const ENLACE = location.origin + location.pathname.replace(/index\.html$/, ''), INVITA = 'Mira esta app para aprender inglés desde cero, viajando por Nueva York. Es gratis.';
+  async function comparte() {
+    if (navigator.share && (esAndroid || esIOS)) { try { await navigator.share({ title: document.title, text: INVITA, url: ENLACE }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const c = el('input', { type: 'text', class: 'id-campo', readonly: '', value: ENLACE, 'aria-label': 'Enlace de la app', onclick: () => c.select() }), copiar = el('button', { class: 'btn', onclick: async () => { try { await navigator.clipboard.writeText(ENLACE); copiar.textContent = '¡Enlace copiado!'; } catch (e) { c.focus(); c.select(); copiar.textContent = 'Cópialo del cuadro'; } } }, 'Copiar el enlace');
+    const d = dialogo('ins', el('h2', {}, 'Compartir la app'), c, el('a', { class: 'btn prim', href: 'https://wa.me/?text=' + encodeURIComponent(INVITA + ' ' + ENLACE), target: '_blank', rel: 'noopener' }, 'Enviar por WhatsApp'), copiar, el('button', { class: 'btn', onclick: () => d.close() }, 'Cerrar'));
+  }
+  const verBotones = v => { const dentro = ['tema', 'postal', 'jefe', 'hoja'].includes(v); bIns.hidden = enMarco || instalada() || !!window.INSTALADA || !!v; bCom.hidden = enMarco || dentro; document.body.classList.toggle('con-instalar', !bIns.hidden); };
+
+  /* ——— navegación: #guia-g1, #tema-m01, #jefe-g1, #hoja-g1, #postal-m01-0, #pasaporte, #repaso, #perfil, #ajustes ——— */
   function ruta() {
-    calla(); const [, , , a, b, c] = location.hash.split('/'), enLec = a === 'leccion';
-    document.body.classList.toggle('en-leccion', enLec);
-    vista.replaceChildren(enLec ? leccion(b, +c) : a === 'repaso' ? repaso() : a === 'album' ? album(b) : a === 'teoria' ? teoria(b) : a === 'postal' ? postal(b, +c) : a === 'ajustes' ? ajustes() : inicio());
-    document.querySelectorAll('nav a').forEach(x => { x.href = BASE + (x.dataset.ir ? '/' + x.dataset.ir : ''); x.classList.toggle('act', x.dataset.ir === (a || '')); });
-    const v = vencidas().length, g = $('#globo'); g.hidden = !v; g.textContent = v; window.scrollTo(0, 0);
+    calla(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); const [v, a, b] = location.hash.slice(1).split('-'), esG = GS.some(g => g.id === a), esM = !!mision(a);
+    const hay = { guia: esG, jefe: esG, hoja: esG, tema: esM, postal: esM, pasaporte: 1, repaso: 1, perfil: 1, ajustes: 1 }[v], x = hay ? { guia, jefe, hoja: hojaG, tema, postal: i => postal(i, +b), pasaporte, repaso, perfil, ajustes }[v](a) : inicio(), dentro = hay && ['tema', 'postal', 'jefe', 'hoja'].includes(v);
+    const lugar = !hay ? '' : esG ? a : esM && dentro ? guiaDe(a).id : ''; document.documentElement.dataset.lugar = lugar; document.body.classList.toggle('en-guia', !!dentro); vista.replaceChildren(x);
+    document.querySelectorAll('nav a').forEach(n => { const mio = { guia: '', repaso: '' }[v]; (n.dataset.ir === (hay ? (mio != null ? mio : v) : '')) ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'); }); verBotones(hay ? v : ''); if (!(v === 'pasaporte' && a)) scrollTo(0, 0);
   }
-  ruta.calla = calla;
-  return ruta;
-  }
-
-  /* ——— entrada: idioma y nivel ——— */
-  const avanceDe = c => { try { const g = JSON.parse(localStorage.getItem('app-idiomas-' + c.codigo + '-v1') || '{}'), r = Object.keys(g.ratos || {}); return { ratos: r.length, sellos: [...new Set(r.map(x => x.split('-')[0]))].filter(m => [0, 1, 2].every(i => r.includes(`${m}-${i}`))).length }; } catch (e) { return { ratos: 0, sellos: 0 }; } };
-  function escoge() {
-    const p = el('div', { class: 'pag' }, el('header', { class: 'cabina' }, el('img', { src: 'img/entrada.jpg', alt: '' }), el('h1', {}, '¿A dónde viajas hoy?'), el('p', {}, 'Cada destino es un idioma, desde cero.')));
-    CURSOS.forEach(c => {
-      const a = avanceDe(c), hay = c.niveles.some(n => n.archivo);
-      p.append(el('a', { class: 'pais', href: '#/' + c.codigo }, el('img', { src: c.portada, alt: '', loading: 'lazy' }), el('div', {}, el('small', {}, c.saludo), el('b', {}, c.nombre), el('span', { class: 'tramo' }, 'CASA', icono('avion'), c.destino.codigo), el('span', { class: 'estado' + (hay ? '' : ' no') }, !hay ? 'Próximamente' : a.ratos ? 'Continuar el viaje' : 'Embarcando'))));
-    });
-    if (!instalada()) p.append(comoInstalar());
-    return p;
-  }
-  function niveles(c) {
-    const p = el('div', { class: 'pag' }, el('a', { class: 'volver', href: '#/' }, '‹ Salidas'), el('div', { class: 'pais fijo' }, el('img', { src: c.portada, alt: '' }), el('div', {}, el('small', {}, c.saludo), el('b', {}, c.nombre))), el('h2', {}, 'Escoge tu nivel'));
-    c.niveles.forEach(n => p.append(el(n.archivo ? 'a' : 'div', Object.assign({ class: 'nivel' + (n.archivo ? '' : ' pronto') }, n.archivo ? { href: `#/${c.codigo}/${n.id}` } : {}), el('b', { class: 'sello' }, n.n), el('div', {}, el('b', {}, n.t), el('small', {}, n.archivo ? n.d : 'Pronto')))));
-    return p;
-  }
-
-  // el cielo de fondo: estrellas que titilan, una fugaz y un avión que pasa de vez en cuando
-  document.body.prepend(el('div', { id: 'cielo', 'aria-hidden': 'true', html: Array.from({ length: 46 }, (_, i) => `<i style="left:${((i * 61.8) % 100).toFixed(1)}%;top:${((i * 38.2 + (i % 7) * 3) % 100).toFixed(1)}%;--t:${i % 6 ? 2 : 3}px;animation-duration:${3 + (i % 5)}s;animation-delay:-${((i * 1.3) % 7).toFixed(1)}s"></i>`).join('') + `<b></b><svg viewBox="0 0 24 24"><path d="${AVION}"/></svg>` }));
-
-  let abierto = null, rutaCurso = null;
-  const carga = src => new Promise((ok, mal) => { const s = el('script', { src }); s.onload = ok; s.onerror = mal; document.head.append(s); });
-  async function navega() {
-    const [, cod, niv] = location.hash.split('/'), c = CURSOS.find(x => x.codigo === cod), n = c && c.niveles.find(x => x.id === niv && x.archivo);
-    if (abierto && abierto !== (n ? cod + niv : abierto)) { location.reload(); return; }   // otro curso: página limpia
-    document.body.classList.toggle('en-curso', !!n);
-    if (!n) { if (rutaCurso) rutaCurso.calla(); document.body.classList.remove('en-leccion'); vista.replaceChildren(c ? niveles(c) : escoge()); window.scrollTo(0, 0); return; }
-    if (!abierto) {
-      abierto = cod + niv;
-      try { await carga(n.archivo); } catch (e) { abierto = null; vista.replaceChildren(el('div', { class: 'pag' }, el('p', {}, 'No se pudo abrir el curso. Revisa tu internet e inténtalo otra vez.'), el('a', { class: 'btn', href: '#/' }, 'Volver'))); return; }
-      rutaCurso = arranca(c, window.GUIA, `#/${cod}/${niv}`);
-    }
-    rutaCurso();
-  }
-  window.addEventListener('hashchange', navega); navega();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('hashchange', ruta); ruta();
+  if (!E.nombre && !E.hola) { const d = dialogo('hola', PX.icono('coo_feliz', 96), el('h2', {}, '¿Cómo te llamas?'), el('p', {}, 'Soy Coo, tu paloma mensajera. Así sé a nombre de quién van las postales.'), ponNombre(() => d.close(), 'Empezar'), el('button', { class: 'luego', onclick: () => d.close() }, 'Seguir sin nombre')); d.addEventListener('close', () => { E.hola = 1; guarda(); ruta(); }); $('input', d).focus(); }
+  let guardaOk = true; try { localStorage.setItem('app-idiomas-prueba', '1'); localStorage.removeItem('app-idiomas-prueba'); } catch (e) { guardaOk = false; } if (!guardaOk) aviso('Este navegador no deja guardar el avance. Ábrela en una ventana normal.');
+  if ('serviceWorker' in navigator && !enMarco && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
