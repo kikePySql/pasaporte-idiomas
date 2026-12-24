@@ -846,7 +846,8 @@
 },
 "sorry? can you repeat that, please?": {
 "0": "fa1cd76d69fe.mp3",
-"1": "b93e063a702f.mp3"
+"1": "b93e063a702f.mp3",
+"2": "6043f05c4663.mp3"
 },
 "twenty. two, zero. would you like it?": {
 "2": "b88fd21d9811.mp3"
@@ -3070,5 +3071,311 @@
 },
 "see you there!": {
 "1": "2e0a5d336235.mp3"
+},
+"good morning!": {
+"0": "f0db9dff8f70.mp3",
+"1": "fe57b02910dc.mp3",
+"2": "7f7c4ed17c56.mp3"
+},
+"good afternoon!": {
+"0": "b35e3cc540d2.mp3",
+"1": "17e0e4576146.mp3",
+"2": "ee512562408a.mp3"
+},
+"good evening!": {
+"0": "c4a762f1ca9d.mp3",
+"1": "71172b588192.mp3",
+"2": "faaccd80aa8e.mp3"
+},
+"good night!": {
+"0": "1bfa735f3302.mp3",
+"1": "cbe94ec3190d.mp3",
+"2": "202890ad01d2.mp3"
+},
+"how are you?": {
+"0": "88385714df8b.mp3",
+"1": "b8565da0e7f2.mp3",
+"2": "d05820960776.mp3"
+},
+"i'm fine, thank you.": {
+"0": "b98cc657904a.mp3",
+"1": "629d4b29627d.mp3",
+"2": "2d202f8539bc.mp3"
+},
+"and you?": {
+"0": "8b4cc6f93cd4.mp3",
+"1": "006873b5265c.mp3",
+"2": "2709564ebe0f.mp3"
+},
+"see you later!": {
+"0": "89966f888e54.mp3",
+"1": "97846c648f44.mp3",
+"2": "c49641fe48c3.mp3"
+},
+"he's sam.": {
+"0": "c8f902a4ed5e.mp3",
+"1": "f01b9d9e5ef2.mp3",
+"2": "a141784d6866.mp3"
+},
+"she's grace.": {
+"0": "b20b0f08b9eb.mp3",
+"1": "045a194064ca.mp3",
+"2": "0c80fbac63cf.mp3"
+},
+"she's nina.": {
+"0": "f04fd85f950a.mp3",
+"1": "d4c2e7a71586.mp3",
+"2": "0b320f718a79.mp3"
+},
+"he's ben.": {
+"0": "9b5bf383c462.mp3",
+"1": "82e0125d4001.mp3",
+"2": "5d0acb15f854.mp3"
+},
+"they're my friends.": {
+"0": "3b07cb38b19e.mp3",
+"1": "ac14ed2c04fd.mp3",
+"2": "802613d1f754.mp3"
+},
+"we're from colombia.": {
+"0": "1b745c4a555f.mp3",
+"1": "f1fef7351614.mp3",
+"2": "4626064244f8.mp3"
+},
+"are you a student?": {
+"0": "8a34a51defc5.mp3",
+"1": "6dca5469aab9.mp3",
+"2": "56c14cb202b6.mp3"
+},
+"no, i'm not.": {
+"0": "da5f8a5fc918.mp3",
+"1": "06fb07f1ad75.mp3",
+"2": "7f10303dedac.mp3"
+},
+"hear": {
+"0": "2b633f9479f4.mp3",
+"1": "48a765126b12.mp3",
+"2": "f765caadfaaf.mp3"
+},
+"ear": {
+"0": "ff7c832e0f5e.mp3",
+"1": "1beb875984ae.mp3",
+"2": "9de443d59dc9.mp3"
+},
+"hair": {
+"0": "3c1d4a0b00fe.mp3",
+"1": "708403c18b1f.mp3",
+"2": "8ab3a361411d.mp3"
+},
+"air": {
+"0": "48719febf148.mp3",
+"1": "122c5f78cd36.mp3",
+"2": "b79560ab7c05.mp3"
+},
+"heat": {
+"0": "93b7ad6221a1.mp3",
+"1": "512a3d019cc2.mp3",
+"2": "24e7c9d4ca94.mp3"
+},
+"i'm fine. and you?": {
+"0": "09745848eeca.mp3"
+},
+"good morning! how are you?": {
+"0": "37efca0c7280.mp3"
+},
+"i'm fine, thank you. and you?": {
+"0": "7740aea3ead2.mp3",
+"1": "c116d98537a7.mp3"
+},
+"hello! good morning!": {
+"0": "dd9a76f49bfc.mp3"
+},
+"how are you today?": {
+"0": "b5b55a1021ad.mp3"
+},
+"i'm fine too, thank you!": {
+"0": "99889abb515b.mp3"
+},
+"bye! see you later!": {
+"1": "fb89a7918b33.mp3"
+},
+"see you later! come back soon!": {
+"0": "ff9a9ef55659.mp3"
+},
+"good! have a nice day!": {
+"0": "e2aa734dd8fd.mp3"
+},
+"thank you! bye!": {
+"1": "2fb14bf20da4.mp3"
+},
+"bye! see you!": {
+"0": "df677ad31691.mp3"
+},
+"hi!": {
+"1": "1300840d10d5.mp3"
+},
+"good morning from new york!": {
+"0": "e56c52bb0c01.mp3"
+},
+"i'm emma, and this is my café.": {
+"0": "e1356235ef34.mp3"
+},
+"i'm fine, thank you!": {
+"0": "e6bacaa02449.mp3"
+},
+"i'm": {
+"0": "cfcbdc6a37d9.mp3"
+},
+"you're": {
+"0": "2cf52677ff56.mp3"
+},
+"she's": {
+"0": "a7965149a7fb.mp3"
+},
+"we're": {
+"0": "9a9a32891e16.mp3"
+},
+"they're": {
+"0": "cedf64b151a2.mp3"
+},
+"he's a student.": {
+"0": "b6f0739747ba.mp3",
+"1": "080b6b58e9bf.mp3",
+"2": "b7682452753d.mp3"
+},
+"she's a student.": {
+"0": "e0f6542929cb.mp3",
+"1": "b3cac425c91c.mp3",
+"2": "7e70bd5afe61.mp3"
+},
+"he's from colombia.": {
+"0": "f65c8d250583.mp3",
+"1": "f9345e4c3427.mp3",
+"2": "f4207c082592.mp3"
+},
+"she's from colombia.": {
+"0": "f05662c9c9a6.mp3",
+"1": "8687ee65f082.mp3",
+"2": "c55073fceb58.mp3"
+},
+"i'm not a student.": {
+"0": "1e07c5703fa5.mp3"
+},
+"she's my friend.": {
+"0": "92ff8e546460.mp3"
+},
+"hi, alex! she's grace, and he's sam.": {
+"1": "3c6a81dfe37f.mp3"
+},
+"nice to meet you! i'm alex.": {
+"0": "3dc1d0e78a9c.mp3"
+},
+"sam is from chicago. are you from chicago too?": {
+"1": "e5a0f2994d03.mp3"
+},
+"no, i'm not. i'm from colombia.": {
+"0": "48049769a288.mp3"
+},
+"look, that's nina. is she a student?": {
+"1": "61e7c1039c44.mp3"
+},
+"yes, she is.": {
+"0": "2cd7f937e42f.mp3"
+},
+"no, she's not! she works in the subway.": {
+"1": "69a088ff6bef.mp3"
+},
+"oh! and you? are you a teacher?": {
+"0": "c125a93f92ae.mp3"
+},
+"yes, i am! and now we're friends too.": {
+"1": "37837f7c0635.mp3"
+},
+"ok. good night, leo!": {
+"0": "b28ba212d863.mp3"
+},
+"good night, alex! see you later!": {
+"1": "f12e173717f1.mp3"
+},
+"no, she's not.": {
+"0": "74e0239f5ff1.mp3"
+},
+"right! she works in the subway.": {
+"1": "43c37cd0269e.mp3"
+},
+"and you? are you a teacher?": {
+"0": "14c53319853b.mp3"
+},
+"hi! are you friends?": {
+"0": "71457973917c.mp3"
+},
+"yes, we are! we're good friends.": {
+"1": "f529d9d8f2eb.mp3"
+},
+"yes, i am.": {
+"0": "4eddc4acad26.mp3"
+},
+"hello! i'm grace.": {
+"0": "ce4d85970c66.mp3"
+},
+"i'm from new york.": {
+"0": "7b37770b63b3.mp3"
+},
+"this is my library. it's very old.": {
+"0": "3afb40d9af4c.mp3"
+},
+"sam and nina are my friends.": {
+"0": "39898bd0dee6.mp3"
+},
+"we're here every day. are you a student?": {
+"0": "b4fe8a3f6d32.mp3"
+},
+"no, he's not.": {
+"0": "12b98e917deb.mp3"
+},
+"teacher": {
+"0": "a6686ee744d4.mp3"
+},
+"good evening! how are you?": {
+"2": "a1d0549e6821.mp3"
+},
+"hi! my name is leo, and i'm from new york.": {
+"1": "66b79b94dfc3.mp3"
+},
+"she's my friend. she's from chicago.": {
+"1": "4a05e3a4d571.mp3"
+},
+"are you a teacher?": {
+"0": "a08e263ff63d.mp3"
+},
+"i'd like a tea with milk, please.": {
+"0": "3deb45c917db.mp3"
+},
+"my number is five, five, five, zero, one, two, nine.": {
+"1": "4909a8d5cf0f.mp3"
+},
+"it's g, r, a, c, e.": {
+"0": "9fa98cb90740.mp3"
+},
+"go straight and turn right. it's next to the park.": {
+"1": "bec86eb7941e.mp3"
+},
+"it's on the left, next to the store.": {
+"0": "2468390677e6.mp3"
+},
+"it's thirty dollars.": {
+"1": "51ccc64ac9b2.mp3"
+},
+"a blue hat": {
+"0": "57c8f383113f.mp3"
+},
+"it's cold and windy today.": {
+"0": "137254c38c44.mp3"
+},
+"where is the airport?": {
+"0": "1ae67b05e6c7.mp3"
+},
+"can i have your last name, please?": {
+"2": "77479dc3c9b3.mp3"
 }
 }

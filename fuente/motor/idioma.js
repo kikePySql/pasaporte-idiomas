@@ -158,7 +158,7 @@
     const ofrece = () => { pie.innerHTML = ''; pie.append(boton('▶ Ahora sin ayuda: toca lo que oyes', jugar, true)); };
     const ver = () => {
       modo = 'ver'; meta = null; info.innerHTML = ''; pie.innerHTML = ''; lienzo.classList.remove('jugando');
-      instr.innerHTML = 'Toca cada círculo: oye la palabra y mírala.'; bar.pon(vistos.size, bots.length);
+      instr.innerHTML = `Toca cada ${foto ? 'círculo' : 'dibujo'}: oye la palabra y mírala.`; bar.pon(vistos.size, bots.length);
       if (vistos.size === bots.length) ofrece();
     };
     const jugar = () => {

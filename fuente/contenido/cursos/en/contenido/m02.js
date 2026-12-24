@@ -22,11 +22,11 @@ GUIA.modulos.push({
   postales: [   // lectura: la primera sale al terminar la misión; la segunda, al leer y responder la primera. En preg, la correcta va de primera
     { img: 'postal-parque', n: 'Central Park en otoño', de: 'Leo', voz: 1,
       t: [{ t: 'Hello! I’m Leo, from the party.', es: '¡Hola! Soy Leo, el de la fiesta.' }, { t: 'This is Central Park.', es: 'Este es Central Park.' }, { t: 'My friends and I walk here.', es: 'Mis amigos y yo caminamos por aquí.' }, { t: 'The trees are red and yellow.', es: 'Los árboles están rojos y amarillos.' }, { t: 'It’s fall in New York!', es: '¡Es otoño en Nueva York!' }],
-      glos: [['party', 'fiesta'], ['trees', 'árboles'], ['red', 'rojo'], ['yellow', 'amarillo'], ['fall', 'otoño']],
+      glos: [['party', 'fiesta'], ['trees', 'árboles'], ['red', 'rojo'], ['yellow', 'amarillo'], ['fall', 'otoño'], ['walk', 'caminar'], ['here', 'aquí']],
       preg: [{ q: '¿Con quién camina Leo?', ops: ['Con sus amigos', 'Con Emma', 'Solo'] }, { q: '¿De qué color están los árboles?', ops: ['Rojos y amarillos', 'Verdes', 'Blancos'] }] },
     { img: 'postal-nieve', n: 'Central Park con nieve', de: 'Leo', voz: 1,
       t: [{ t: 'Now it’s winter in Central Park.', es: 'Ahora es invierno en Central Park.' }, { t: 'The park is white, and it’s very cold.', es: 'El parque está blanco y hace mucho frío.' }, { t: 'I’m happy with my hot coffee.', es: 'Estoy feliz con mi café caliente.' }, { t: 'Is it cold in Colombia?', es: '¿Hace frío en Colombia?' }, { t: 'See you later, my friend!', es: '¡Nos vemos!' }],
-      glos: [['now', 'ahora'], ['winter', 'invierno'], ['white', 'blanco'], ['cold', 'frío'], ['hot', 'caliente'], ['happy', 'feliz']],
+      glos: [['now', 'ahora'], ['winter', 'invierno'], ['white', 'blanco'], ['cold', 'frío'], ['hot', 'caliente'], ['happy', 'feliz'], ['very', 'muy'], ['with my coffee', 'con mi café'], ['it', 'eso (en el clima no se traduce)'], ['it’s cold', 'hace frío']],
       preg: [{ q: '¿Cómo está el parque?', ops: ['Blanco y frío', 'Rojo y amarillo', 'Verde y caliente'] }, { q: '¿Cómo se siente Leo?', ops: ['Feliz', 'Enfermo', 'Perdido'] }] }],
   palabras: [
     { id: 'man', t: 'man', suena: 'man', es: 'hombre', img: '👨' },

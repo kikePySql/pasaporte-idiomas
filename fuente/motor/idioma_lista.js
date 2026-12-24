@@ -66,4 +66,6 @@ G.modulos.forEach(m => {
   // los <span class="say"> de cualquier texto
   sueltas.forEach(h => { for (const x of h.matchAll(/<span class="say"([^>]*)>([\s\S]*?)<\/span>/g)) { const d = /data-say="([^"]*)"/.exec(x[1]), l = /lang="/.test(x[1]); if (!l) suena(d ? d[1] : plano(x[2]), 0); } });
 });
+// las preguntas del jefe final de cada guía
+(G.guias || []).forEach(g => { actual = 'jefe-' + g.id; const v = []; (g.preg || []).forEach(x => { if (x.t) suena(x.t, x.voz || 0); if (!x.por || !x.m || !g.temas.some(t => t.m === x.m)) v.push(x.q || x.es); if (x.ops && new Set(x.ops).size !== 3) v.push(x.q); }); if (v.length) avisos.push(`${g.id} (jefe): les falta explicación, tema u opciones: ${v.join(' · ')}`); g.temas.forEach(t => { if (!G.modulos.some(m => m.id === t.m)) avisos.push(`${g.id}: no existe el tema ${t.m}`); }); });
 console.log(JSON.stringify({ textos: [...textos.entries()].map(([k, v]) => ({ k, t: v.t, voces: v.voces, m: v.m })), avisos, resumen, pares }));
